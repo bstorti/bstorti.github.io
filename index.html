@@ -112,22 +112,23 @@
     .sb-label { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; display: block; }
     .sb-value { font-size: .88rem; color: var(--ink); line-height: 1.5; }
 
-    /* RESEARCH EXPERTISE — CIRCOS CHORD DIAGRAM & QUARTER-CIRCLE MOBILE LAYOUT */
+    /* RESEARCH EXPERTISE — ELLIPTICAL CIRCOS DIAGRAM & 360° MOBILE CALLOUT LAYOUT
+       Inherits exact .section-wrap (max-width: 1100px; margin: 0 auto; padding: 5rem 4rem)
+       so left and right edges align strictly flush with #about and #portfolio. */
     .skills-bg { background: var(--paper); }
-    #skills .section-wrap { max-width: 1140px; }
-    #skills .section-header { margin-bottom: 1.4rem; }
+    #skills .section-header { margin-bottom: 1.5rem; }
 
     .cc-wrapper {
       display: flex;
       flex-direction: column;
       gap: 0.9rem;
+      width: 100%;
     }
 
-    /* Desktop Full-Circle Circos Stage (> 820px) */
+    /* Desktop True Elliptical Circos Stage (> 820px) */
     .cc-desktop-stage {
       width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
+      margin: 0;
       background: transparent;
       user-select: none;
     }
@@ -144,50 +145,151 @@
     .cc-topic,
     .cc-ribbon,
     .cc-mob-topic,
-    .cc-mob-stub,
-    .cc-mob-domain {
+    .cc-ov-quad {
       transition: opacity 0.22s ease;
-    }
-    .cc-domain,
-    .cc-topic,
-    .cc-ribbon,
-    .cc-mob-topic {
       cursor: pointer;
       outline: none;
+    }
+    .cc-mob-subarc,
+    .cc-mob-callout,
+    .cc-mob-shelf,
+    .cc-mob-hint,
+    .cc-desk-leader {
+      transition: stroke-width 0.2s ease, stroke-opacity 0.2s ease;
     }
     .cc-ribbon { opacity: 0.36; }
     .cc-ribbon.is-active { opacity: 0.85; }
     .cc-domain.is-dimmed,
     .cc-topic.is-dimmed,
-    .cc-ribbon.is-dimmed,
-    .cc-mob-topic.is-dimmed,
-    .cc-mob-stub.is-dimmed,
-    .cc-mob-domain.is-dimmed {
+    .cc-ribbon.is-dimmed {
       opacity: 0.08;
+    }
+    /* Mobile sibling callouts dim slightly to 0.35 when an active sub-item is focused */
+    .cc-mob-topic.is-dimmed {
+      opacity: 0.35;
+    }
+    .cc-mob-hint.is-active {
+      stroke-opacity: 0.28;
+      stroke-width: 1.5px;
+    }
+    .cc-mob-hint.is-dimmed {
+      stroke-opacity: 0.04;
     }
     .cc-topic.is-focus text,
     .cc-mob-topic.is-focus text {
       font-weight: 600;
     }
-    .cc-mob-topic.is-pulse path:nth-of-type(2) {
-      stroke: var(--ink);
-      stroke-width: 2px;
+    .cc-topic.is-focus .cc-desk-leader {
+      stroke-width: 1.85px;
+      stroke-opacity: 1;
     }
-    .cc-mob-stub.is-active { opacity: 1; }
+    .cc-mob-topic.is-focus .cc-mob-subarc {
+      stroke-width: 8.2px;
+    }
+    .cc-mob-topic.is-focus .cc-mob-callout {
+      stroke-width: 1.75px;
+      stroke-opacity: 1;
+    }
+    .cc-mob-topic.is-focus .cc-mob-shelf {
+      stroke-width: 1.3px;
+      stroke-opacity: 0.85;
+    }
+    .cc-mob-topic.is-pulse .cc-mob-subarc {
+      stroke-width: 9.2px;
+    }
 
-    /* Mobile Quarter-Circle Split Layout (<= 820px) */
+    /* Mobile-Only 4-Domain Mini Circular Overview Card (<= 820px) */
+    .cc-mobile-overview {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 0.9rem 0.85rem;
+      background: rgba(245, 240, 232, 0.55);
+      border: 1px solid #DDD5C7;
+      border-radius: 6px;
+    }
+    .cc-overview-svg-wrap {
+      width: 162px;
+      height: 162px;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .cc-overview-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cc-ov-quad:hover {
+      opacity: 0.82;
+    }
+    .cc-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      width: 100%;
+    }
+    .cc-overview-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.55rem;
+      background: rgba(250, 247, 242, 0.88);
+      border: 1px solid #DDD5C7;
+      border-radius: 4px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .cc-overview-item:hover,
+    .cc-overview-item:focus-visible {
+      border-color: var(--ink);
+      background: var(--paper);
+      outline: none;
+    }
+    .cc-overview-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cc-overview-name {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      flex: 1;
+    }
+    .cc-overview-jump {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .cc-overview-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Mobile Full-Circle Inverted-Ring & Interior Callout Layout (<= 820px) */
     .cc-mobile-stack {
       display: none;
       flex-direction: column;
-      gap: 1.6rem;
+      gap: 1.45rem;
     }
     .cc-quarter-card {
-      padding: 0.9rem 0 1.35rem;
+      padding: 0.85rem 0 1.25rem;
       border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 4.2rem;
     }
     .cc-quarter-card:last-child {
       border-bottom: none;
-      padding-bottom: 0.4rem;
+      padding-bottom: 0.35rem;
     }
     .cc-quarter-head {
       display: flex;
@@ -196,7 +298,7 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 0 0 0.45rem;
+      padding: 0 0 0.4rem;
       text-align: left;
       cursor: pointer;
     }
@@ -216,7 +318,8 @@
     }
     .cc-quarter-svg-wrap {
       width: 100%;
-      margin: 0.15rem 0 0.55rem;
+      max-width: 370px;
+      margin: 0.15rem auto 0.5rem;
       user-select: none;
     }
     .cc-quarter-svg-wrap svg {
@@ -226,32 +329,33 @@
       background: transparent;
     }
     .cc-quarter-chords {
-      padding-top: 0.35rem;
+      padding-top: 0.25rem;
     }
     .cc-quarter-chords-label {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.56rem;
+      font-size: 0.55rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
     }
     .cc-chord-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.38rem;
+      gap: 6px;
     }
     .cc-chord-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.36rem;
-      background: transparent;
-      border: 1px solid var(--rule);
+      gap: 0.32rem;
+      background: rgba(250, 247, 242, 0.7);
+      border: 1px solid #DDD5C7;
       border-radius: 3px;
-      padding: 0.24rem 0.55rem;
+      padding: 4px 9px;
       font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      line-height: 1.25;
       color: var(--ink2);
       cursor: pointer;
       transition: opacity 0.22s ease, border-color 0.2s ease, background 0.2s ease;
@@ -260,13 +364,14 @@
     .cc-chord-chip.is-active {
       border-color: var(--ink);
       background: var(--cream);
+      color: var(--ink);
     }
     .cc-chord-chip.is-dimmed {
-      opacity: 0.22;
+      opacity: 0.25;
     }
     .cc-chip-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -277,7 +382,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      padding: 0.55rem 0.1rem;
+      padding: 0.55rem 0;
       min-height: 2.1rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
@@ -330,17 +435,17 @@
     .cc-footer {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 0.85rem 2rem;
-      padding-top: 1.15rem;
+      gap: 0.65rem 1.5rem;
+      padding-top: 1.1rem;
       border-top: 1px solid #D4C9B8;
     }
     .cc-stack-group {
       display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.85rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
     }
     .cc-stack-kicker {
       font-family: 'JetBrains Mono', monospace;
@@ -623,6 +728,7 @@
     #publications.skills-bg { background: var(--cream); }
     @media (max-width: 820px) {
       .cc-desktop-stage { display: none; }
+      .cc-mobile-overview { display: flex; }
       .cc-mobile-stack { display: flex; }
       .cc-status-bar {
         position: sticky;
@@ -714,12 +820,15 @@
       <div class="section-header fade"><span class="section-num">ii.</span><h2 class="section-title">Research Expertise &amp; Computational Stack</h2><div class="section-rule"></div></div>
 
       <div class="cc-wrapper fade" id="circos-expertise">
-        <!-- Desktop (> 820px): Publication-Grade Circular Chord Diagram (Circos Style) -->
+        <!-- Desktop (> 820px): Publication-Grade Elliptical Chord Diagram with Horizontal Callouts -->
         <div class="cc-desktop-stage" id="cc-desktop-stage">
-          <svg id="cc-desktop-svg" viewBox="0 0 1120 820" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Interactive circular chord diagram of research domains, sub-topics, and multidisciplinary couplings"></svg>
+          <svg id="cc-desktop-svg" viewBox="0 0 972 588" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Interactive elliptical chord diagram of research domains, horizontal sub-topic callouts, and multidisciplinary couplings"></svg>
         </div>
 
-        <!-- Mobile (<= 820px): 4 Stacked Quarter-Circle Arch Modules -->
+        <!-- Mobile (<= 820px): Compact 4-Domain Mini Circular Overview Card -->
+        <div class="cc-mobile-overview" id="cc-mobile-overview"></div>
+
+        <!-- Mobile (<= 820px): 4 Stacked Full-Circle Inverted-Ring & Interior Callout Cards -->
         <div class="cc-mobile-stack" id="cc-mobile-stack"></div>
 
         <!-- Single-Line Dynamic Status / Coupling Insight Bar -->
@@ -1016,11 +1125,12 @@
       domains: [
         {
           id: 'comp-mech',
+          shortTitle: 'Computational Mechanics',
           title: 'COMPUTATIONAL MECHANICS',
           color: '#1D4B7A',
-          quadrant: 1, // Top-Left (180° -> 270°)
-          startDeg: 182.25,
-          endDeg: 267.75,
+          quadrant: 1, // Top-Left (180° -> 270°, ~5° quadrant gaps)
+          startDeg: 182.5,
+          endDeg: 267.5,
           topics: [
             { id: 'fem',           label: 'FEM',             weight: 4.0 },
             { id: 'fe2',           label: 'FE² Multiscale',  weight: 3.0 },
@@ -1032,11 +1142,12 @@
         },
         {
           id: 'adv-manuf',
+          shortTitle: 'Advanced Manufacturing',
           title: 'ADVANCED MANUFACTURING',
           color: '#9C3A14',
-          quadrant: 2, // Top-Right (270° -> 360°)
-          startDeg: 272.25,
-          endDeg: 357.75,
+          quadrant: 2, // Top-Right (270° -> 360°, ~5° quadrant gaps)
+          startDeg: 272.5,
+          endDeg: 357.5,
           topics: [
             { id: 'afp',           label: 'Automated Fiber Placement', weight: 4.0 },
             { id: 'additive',      label: 'Additive Manufacturing',    weight: 3.0 },
@@ -1048,11 +1159,12 @@
         },
         {
           id: 'data-algo',
+          shortTitle: 'Data-Driven & Algorithms',
           title: 'DATA-DRIVEN & ALGORITHMS',
           color: '#5B507A',
-          quadrant: 3, // Bottom-Right (0° -> 90°)
-          startDeg: 2.25,
-          endDeg: 87.75,
+          quadrant: 3, // Bottom-Right (0° -> 90°, ~5° quadrant gaps)
+          startDeg: 2.5,
+          endDeg: 87.5,
           topics: [
             { id: 'ml-surrogates',  label: 'ML Surrogates',             weight: 4.0 },
             { id: 'rnn',            label: 'Recurrent Neural Networks', weight: 3.0 },
@@ -1063,11 +1175,12 @@
         },
         {
           id: 'opt-thermal',
+          shortTitle: 'Optimization & Thermal',
           title: 'OPTIMIZATION & THERMAL',
           color: '#2A6F68',
-          quadrant: 4, // Bottom-Left (90° -> 180°)
-          startDeg: 92.25,
-          endDeg: 177.75,
+          quadrant: 4, // Bottom-Left (90° -> 180°, ~5° quadrant gaps)
+          startDeg: 92.5,
+          endDeg: 177.5,
           topics: [
             { id: 'top-opt',       label: 'Topology Optimization',  weight: 4.0 },
             { id: 'tes',           label: 'Thermal Energy Storage', weight: 2.5 },
@@ -1116,6 +1229,7 @@
 
       const wrapper = document.getElementById('circos-expertise');
       const desktopSvg = document.getElementById('cc-desktop-svg');
+      const mobileOverview = document.getElementById('cc-mobile-overview');
       const mobileStack = document.getElementById('cc-mobile-stack');
       const statusMain = document.getElementById('cc-status-main');
       const resetBtn = document.getElementById('cc-reset-btn');
@@ -1139,47 +1253,75 @@
         return el;
       }
 
-      function polar(cx, cy, r, deg) {
+      // Parametric ellipse point & native SVG elliptical arc helpers (zero CSS/SVG scale distortion)
+      function ellipsePt(cx, cy, rx, ry, deg) {
         const rad = deg * D2R;
-        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+        return [cx + rx * Math.cos(rad), cy + ry * Math.sin(rad)];
       }
 
-      function annularSectorPath(cx, cy, rIn, rOut, a0, a1) {
+      function ellipticalSectorPath(cx, cy, rxIn, ryIn, rxOut, ryOut, a0, a1) {
         const large = (a1 - a0) > 180 ? 1 : 0;
-        const p0 = polar(cx, cy, rOut, a0);
-        const p1 = polar(cx, cy, rOut, a1);
-        const p2 = polar(cx, cy, rIn, a1);
-        const p3 = polar(cx, cy, rIn, a0);
+        const p0 = ellipsePt(cx, cy, rxOut, ryOut, a0);
+        const p1 = ellipsePt(cx, cy, rxOut, ryOut, a1);
+        const p2 = ellipsePt(cx, cy, rxIn, ryIn, a1);
+        const p3 = ellipsePt(cx, cy, rxIn, ryIn, a0);
         return 'M ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
-               ' A ' + rOut.toFixed(2) + ' ' + rOut.toFixed(2) + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+               ' A ' + rxOut.toFixed(2) + ' ' + ryOut.toFixed(2) + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
                ' L ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) +
-               ' A ' + rIn.toFixed(2) + ' ' + rIn.toFixed(2) + ' 0 ' + large + ' 0 ' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) + ' Z';
+               ' A ' + rxIn.toFixed(2) + ' ' + ryIn.toFixed(2) + ' 0 ' + large + ' 0 ' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) + ' Z';
       }
 
-      function arcOnlyPath(cx, cy, r, a0, a1, ccw) {
+      function ellipticalArcOnly(cx, cy, rx, ry, a0, a1, ccw) {
         const large = (a1 - a0) > 180 ? 1 : 0;
         if (!ccw) {
-          const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1);
+          const p0 = ellipsePt(cx, cy, rx, ry, a0), p1 = ellipsePt(cx, cy, rx, ry, a1);
           return 'M ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
-                 ' A ' + r.toFixed(2) + ' ' + r.toFixed(2) + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+                 ' A ' + rx.toFixed(2) + ' ' + ry.toFixed(2) + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
         }
-        const p0 = polar(cx, cy, r, a1), p1 = polar(cx, cy, r, a0);
+        const p0 = ellipsePt(cx, cy, rx, ry, a1), p1 = ellipsePt(cx, cy, rx, ry, a0);
         return 'M ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
-               ' A ' + r.toFixed(2) + ' ' + r.toFixed(2) + ' 0 ' + large + ' 0 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+               ' A ' + rx.toFixed(2) + ' ' + ry.toFixed(2) + ' 0 ' + large + ' 0 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
       }
 
-      function wrapLabelLines(text, maxChars) {
-        if (text.length <= maxChars) return [text];
-        const words = text.split(/\s+/);
-        if (words.length <= 1) return [text];
-        let bestK = 1, bestDiff = 999;
-        for (let k = 1; k < words.length; k++) {
-          const l1 = words.slice(0, k).join(' ');
-          const l2 = words.slice(k).join(' ');
-          const diff = Math.abs(l1.length - l2.length);
-          if (diff < bestDiff) { bestDiff = diff; bestK = k; }
+      function estimateSerifWidth(label, fontSize) {
+        let w = 0;
+        for (let i = 0; i < label.length; i++) {
+          const ch = label[i];
+          if ("iIl.,:;'!| ".indexOf(ch) >= 0) w += 0.27;
+          else if ('ftjr-()'.indexOf(ch) >= 0) w += 0.34;
+          else if ('mwMW'.indexOf(ch) >= 0) w += 0.78;
+          else if ((ch >= 'A' && ch <= 'Z') || ch === '&') w += 0.64;
+          else if (ch === '²') w += 0.38;
+          else w += 0.48;
         }
-        return [words.slice(0, bestK).join(' '), words.slice(bestK).join(' ')];
+        return w * fontSize * 1.075;
+      }
+
+      function relaxVerticalPositions(items, minGap, yMin, yMax) {
+        const ys = items.map(function (it) { return it.y1Raw; });
+        for (let iter = 0; iter < 60; iter++) {
+          for (let i = 0; i < ys.length - 1; i++) {
+            const diff = ys[i + 1] - ys[i];
+            if (diff < minGap) {
+              const push = (minGap - diff) * 0.5;
+              ys[i] -= push;
+              ys[i + 1] += push;
+            }
+          }
+          if (ys.length && ys[0] < yMin) {
+            ys[0] = yMin;
+            for (let i = 0; i < ys.length - 1; i++) {
+              if (ys[i + 1] - ys[i] < minGap) ys[i + 1] = ys[i] + minGap;
+            }
+          }
+          if (ys.length && ys[ys.length - 1] > yMax) {
+            ys[ys.length - 1] = yMax;
+            for (let i = ys.length - 1; i > 0; i--) {
+              if (ys[i] - ys[i - 1] < minGap) ys[i - 1] = ys[i] - minGap;
+            }
+          }
+        }
+        items.forEach(function (it, idx) { it.y1 = ys[idx]; });
       }
 
       // Build Domain, Sub-Topic & Incident Chord Registries
@@ -1249,15 +1391,22 @@
       });
 
       /* -----------------------------------------------------------------------
-         1. RENDER DESKTOP CIRCOS CHORD DIAGRAM (viewBox="0 0 1120 820")
+         1. RENDER DESKTOP ELLIPTICAL CIRCOS DIAGRAM (viewBox="0 0 972 588")
+            Tightly framed ~1.31:1 parametric ellipse matching .section-wrap
+            (1100px max-width - 2*4rem padding = 972px) + horizontal callouts
          ----------------------------------------------------------------------- */
-      const CX = 560, CY = 410;
-      const R_CHORD = 204;
-      const R_DOM_IN = 210, R_DOM_OUT = 234;
-      const R_TOP_IN = 240, R_TOP_OUT = 250;
-      const R_LABEL = 262;
+      const DW = 972, DH = 588;
+      const CX = 476, CY = 294;
+      const RX_CHORD = 276, RY_CHORD = 204;
+      const RX_DOM_IN = 283, RY_DOM_IN = 210;
+      const RX_DOM_OUT = 305, RY_DOM_OUT = 230;
+      const RX_TOP_IN = 311, RY_TOP_IN = 236;
+      const RX_TOP_OUT = 320, RY_TOP_OUT = 244;
+      const DESK_FONT = 12.4;
+      const L_DIAG = 17;
+      const L_SHELF = 14;
 
-      const bgHit = svgEl('rect', { x: 0, y: 0, width: 1120, height: 820, fill: '#000000', 'fill-opacity': '0', class: 'cc-bg-hit' });
+      const bgHit = svgEl('rect', { x: 0, y: 0, width: DW, height: DH, fill: '#000000', 'fill-opacity': '0', class: 'cc-bg-hit' });
       const defs = svgEl('defs', {});
       const gRibbons = svgEl('g', { class: 'cc-layer-ribbons' });
       const gDomains = svgEl('g', { class: 'cc-layer-domains' });
@@ -1269,15 +1418,15 @@
       desktopSvg.appendChild(gDomains);
       desktopSvg.appendChild(gTopics);
 
-      // Build True Slot-Based Quadratic Bezier Chord Ribbons
+      // Build Slot-Based Quadratic Bezier Chord Ribbons along the Inner Chord Ellipse
       data.chords.forEach(function (ch, idx) {
         const sSlot = chordSlots[idx + '|' + ch.source];
         const tSlot = chordSlots[idx + '|' + ch.target];
         const ts = topicMap[ch.source], tt = topicMap[ch.target];
         if (!sSlot || !tSlot || !ts || !tt) return;
 
-        const psMid = polar(CX, CY, R_CHORD, (sSlot[0] + sSlot[1]) * 0.5);
-        const ptMid = polar(CX, CY, R_CHORD, (tSlot[0] + tSlot[1]) * 0.5);
+        const psMid = ellipsePt(CX, CY, RX_CHORD, RY_CHORD, (sSlot[0] + sSlot[1]) * 0.5);
+        const ptMid = ellipsePt(CX, CY, RX_CHORD, RY_CHORD, (tSlot[0] + tSlot[1]) * 0.5);
         const gradId = 'cc-grad-' + idx;
         const grad = svgEl('linearGradient', {
           id: gradId,
@@ -1291,14 +1440,14 @@
         grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': tt.color }));
         defs.appendChild(grad);
 
-        const pa1 = polar(CX, CY, R_CHORD, sSlot[0]);
-        const pa2 = polar(CX, CY, R_CHORD, sSlot[1]);
-        const pb1 = polar(CX, CY, R_CHORD, tSlot[0]);
-        const pb2 = polar(CX, CY, R_CHORD, tSlot[1]);
+        const pa1 = ellipsePt(CX, CY, RX_CHORD, RY_CHORD, sSlot[0]);
+        const pa2 = ellipsePt(CX, CY, RX_CHORD, RY_CHORD, sSlot[1]);
+        const pb1 = ellipsePt(CX, CY, RX_CHORD, RY_CHORD, tSlot[0]);
+        const pb2 = ellipsePt(CX, CY, RX_CHORD, RY_CHORD, tSlot[1]);
         const d = 'M ' + pa1[0].toFixed(2) + ' ' + pa1[1].toFixed(2) +
-                  ' A ' + R_CHORD + ' ' + R_CHORD + ' 0 0 1 ' + pa2[0].toFixed(2) + ' ' + pa2[1].toFixed(2) +
+                  ' A ' + RX_CHORD + ' ' + RY_CHORD + ' 0 0 1 ' + pa2[0].toFixed(2) + ' ' + pa2[1].toFixed(2) +
                   ' Q ' + CX + ' ' + CY + ' ' + pb1[0].toFixed(2) + ' ' + pb1[1].toFixed(2) +
-                  ' A ' + R_CHORD + ' ' + R_CHORD + ' 0 0 1 ' + pb2[0].toFixed(2) + ' ' + pb2[1].toFixed(2) +
+                  ' A ' + RX_CHORD + ' ' + RY_CHORD + ' 0 0 1 ' + pb2[0].toFixed(2) + ' ' + pb2[1].toFixed(2) +
                   ' Q ' + CX + ' ' + CY + ' ' + pa1[0].toFixed(2) + ' ' + pa1[1].toFixed(2) + ' Z';
 
         const rPath = svgEl('path', {
@@ -1317,14 +1466,16 @@
         gRibbons.appendChild(rPath);
       });
 
-      // Build Inner Domain Ring (radius 210-234) with Upright Curved White <textPath>
+      // Build Inner Elliptical Domain Ring with Upright Curved White <textPath>
       data.domains.forEach(function (dom) {
         const isBottom = dom.quadrant === 3 || dom.quadrant === 4;
-        const rTp = isBottom ? 225.6 : 218.6;
+        const tpOffset = isBottom ? 2.5 : -3.2;
+        const rxTp = (RX_DOM_IN + RX_DOM_OUT) * 0.5 + tpOffset;
+        const ryTp = (RY_DOM_IN + RY_DOM_OUT) * 0.5 + tpOffset;
         const tpId = 'cc-dom-tp-' + dom.id;
         defs.appendChild(svgEl('path', {
           id: tpId,
-          d: arcOnlyPath(CX, CY, rTp, dom.startDeg, dom.endDeg, isBottom),
+          d: ellipticalArcOnly(CX, CY, rxTp, ryTp, dom.startDeg, dom.endDeg, isBottom),
           fill: 'none'
         }));
 
@@ -1336,7 +1487,7 @@
           'aria-label': 'Domain: ' + dom.title
         });
         dg.appendChild(svgEl('path', {
-          d: annularSectorPath(CX, CY, R_DOM_IN, R_DOM_OUT, dom.startDeg, dom.endDeg),
+          d: ellipticalSectorPath(CX, CY, RX_DOM_IN, RY_DOM_IN, RX_DOM_OUT, RY_DOM_OUT, dom.startDeg, dom.endDeg),
           fill: dom.color
         }));
         const txt = svgEl('text', {
@@ -1344,7 +1495,7 @@
           'font-family': "'JetBrains Mono', monospace",
           'font-size': '10.1',
           'font-weight': '600',
-          'letter-spacing': '1.9'
+          'letter-spacing': '2.0'
         });
         const tp = svgEl('textPath', {
           href: '#' + tpId,
@@ -1358,94 +1509,124 @@
         gDomains.appendChild(dg);
       });
 
-      // Build Outer Sub-Topic Ring (radius 240-250) + Radial Ticks + Upright Radial Labels (radius 262)
+      // Precompute & Vertically Relax Horizontal Callout Labels (Left & Right Hemispheres)
+      const leftDeskItems = [];
+      const rightDeskItems = [];
       Object.keys(topicMap).forEach(function (tid) {
         const t = topicMap[tid];
+        const rad = t.amid * D2R;
+        const p0 = ellipsePt(CX, CY, RX_TOP_OUT, RY_TOP_OUT, t.amid);
+        const gx = Math.cos(rad) / RX_TOP_OUT;
+        const gy = Math.sin(rad) / RY_TOP_OUT;
+        const gn = Math.hypot(gx, gy) || 1;
+        const nx = gx / gn, ny = gy / gn;
+        const isLeft = Math.cos(rad) < 0;
+        const item = {
+          tid: tid,
+          t: t,
+          x0: p0[0],
+          y0: p0[1],
+          x1Raw: p0[0] + L_DIAG * nx,
+          y1Raw: p0[1] + L_DIAG * ny,
+          isLeft: isLeft
+        };
+        if (isLeft) leftDeskItems.push(item);
+        else rightDeskItems.push(item);
+      });
+
+      leftDeskItems.sort(function (a, b) { return a.y0 - b.y0; });
+      rightDeskItems.sort(function (a, b) { return a.y0 - b.y0; });
+      relaxVerticalPositions(leftDeskItems, 24, 20, 568);
+      relaxVerticalPositions(rightDeskItems, 24, 20, 568);
+
+      leftDeskItems.concat(rightDeskItems).forEach(function (it) {
+        const t = it.t;
+        const y1 = it.y1;
+        const dyNorm = (y1 - CY) / (RY_TOP_OUT + 8);
+        const dxEll = Math.abs(dyNorm) < 1 ? (RX_TOP_OUT + 11) * Math.sqrt(1 - dyNorm * dyNorm) : 0;
+        let x1, x2, lx, anchor;
+        const estW = estimateSerifWidth(t.label, DESK_FONT);
+        if (it.isLeft) {
+          x1 = Math.min(it.x1Raw, it.x0 - 7);
+          if (dxEll > 0) x1 = Math.min(x1, CX - dxEll);
+          x2 = x1 - L_SHELF;
+          lx = x2 - 5;
+          anchor = 'end';
+        } else {
+          x1 = Math.max(it.x1Raw, it.x0 + 7);
+          if (dxEll > 0) x1 = Math.max(x1, CX + dxEll);
+          x2 = x1 + L_SHELF;
+          lx = x2 + 5;
+          anchor = 'start';
+        }
+
         const tg = svgEl('g', {
           class: 'cc-topic',
-          'data-topic': tid,
+          'data-topic': it.tid,
           'data-domain': t.domainId,
           tabindex: '0',
           role: 'button',
           'aria-label': t.label + ' (' + t.domainTitle + ')'
         });
 
-        // Outer sub-arc + generous invisible hit arc
         tg.appendChild(svgEl('path', {
-          d: annularSectorPath(CX, CY, R_TOP_IN - 3, R_LABEL + 4, t.a0, t.a1),
+          d: ellipticalSectorPath(CX, CY, RX_TOP_IN - 4, RY_TOP_IN - 4, RX_TOP_OUT + 8, RY_TOP_OUT + 8, t.a0, t.a1),
           fill: '#000000',
           'fill-opacity': '0'
         }));
         tg.appendChild(svgEl('path', {
-          d: annularSectorPath(CX, CY, R_TOP_IN, R_TOP_OUT, t.a0, t.a1),
+          d: ellipticalSectorPath(CX, CY, RX_TOP_IN, RY_TOP_IN, RX_TOP_OUT, RY_TOP_OUT, t.a0, t.a1),
           fill: t.color
         }));
 
-        const t0 = polar(CX, CY, R_TOP_OUT + 2, t.amid);
-        const t1 = polar(CX, CY, R_LABEL - 4, t.amid);
-        tg.appendChild(svgEl('line', {
-          x1: t0[0].toFixed(1),
-          y1: t0[1].toFixed(1),
-          x2: t1[0].toFixed(1),
-          y2: t1[1].toFixed(1),
+        const pts = it.x0.toFixed(1) + ',' + it.y0.toFixed(1) + ' ' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y1.toFixed(1);
+        tg.appendChild(svgEl('polyline', {
+          points: pts,
+          fill: 'none',
+          stroke: '#000000',
+          'stroke-opacity': '0',
+          'stroke-width': '12'
+        }));
+        tg.appendChild(svgEl('polyline', {
+          points: pts,
+          fill: 'none',
           stroke: t.color,
           'stroke-width': '1.1',
-          'stroke-opacity': '0.48'
+          'stroke-opacity': '0.65',
+          class: 'cc-desk-leader'
+        }));
+        tg.appendChild(svgEl('circle', {
+          cx: it.x0.toFixed(1),
+          cy: it.y0.toFixed(1),
+          r: '2',
+          fill: t.color,
+          class: 'cc-desk-dot'
         }));
 
-        const lp = polar(CX, CY, R_LABEL, t.amid);
-        const isLeft = Math.cos(t.amid * D2R) < -1e-6;
-        const rot = isLeft ? (t.amid - 180) : (t.amid > 180 ? t.amid - 360 : t.amid);
-        const anchor = isLeft ? 'end' : 'start';
-        const lines = wrapLabelLines(t.label, 20);
-        const maxLen = lines.reduce(function (m, s) { return Math.max(m, s.length); }, 0);
-        const boxW = maxLen * 7.2 + 8;
-        const boxH = lines.length * 15 + 6;
-
-        const lg = svgEl('g', {
-          transform: 'translate(' + lp[0].toFixed(2) + ',' + lp[1].toFixed(2) + ') rotate(' + rot.toFixed(2) + ')'
-        });
-        lg.appendChild(svgEl('rect', {
-          x: isLeft ? (-boxW).toFixed(1) : '0',
-          y: (-boxH * 0.5).toFixed(1),
-          width: boxW.toFixed(1),
-          height: boxH.toFixed(1),
+        const hitX = it.isLeft ? (lx - estW - 6) : (lx - 4);
+        tg.appendChild(svgEl('rect', {
+          x: hitX.toFixed(1),
+          y: (y1 - 11).toFixed(1),
+          width: (estW + 10).toFixed(1),
+          height: '20',
           fill: '#000000',
           'fill-opacity': '0'
         }));
-
-        if (lines.length === 1) {
-          const tx = svgEl('text', {
-            x: '0',
-            y: '4.1',
-            'text-anchor': anchor,
-            fill: '#18150F',
-            'font-family': "'Source Serif 4', Georgia, serif",
-            'font-size': '12.5'
-          });
-          tx.textContent = lines[0];
-          lg.appendChild(tx);
-        } else {
-          const tx = svgEl('text', {
-            'text-anchor': anchor,
-            fill: '#18150F',
-            'font-family': "'Source Serif 4', Georgia, serif",
-            'font-size': '12.1'
-          });
-          const ts1 = svgEl('tspan', { x: '0', y: '-2.2' });
-          ts1.textContent = lines[0];
-          const ts2 = svgEl('tspan', { x: '0', y: '11.4' });
-          ts2.textContent = lines[1];
-          tx.appendChild(ts1);
-          tx.appendChild(ts2);
-          lg.appendChild(tx);
-        }
-        tg.appendChild(lg);
+        const tx = svgEl('text', {
+          x: lx.toFixed(1),
+          y: (y1 + 4.3).toFixed(1),
+          'text-anchor': anchor,
+          fill: '#18150F',
+          'font-family': "'Source Serif 4', Georgia, serif",
+          'font-size': String(DESK_FONT)
+        });
+        tx.textContent = t.label;
+        tg.appendChild(tx);
         gTopics.appendChild(tg);
       });
 
       /* -----------------------------------------------------------------------
-         2. RENDER MOBILE 4-CARD QUARTER-CIRCLE SPLIT (viewBox="0 0 380 215")
+         2. RENDER MOBILE-ONLY 4-DOMAIN MINI OVERVIEW & 4 FULL-CIRCLE CARDS
          ----------------------------------------------------------------------- */
       function buildQuarterIconSvg(activeQuad, activeColor) {
         const icon = svgEl('svg', { viewBox: '0 0 24 24', class: 'cc-quarter-icon', 'aria-hidden': 'true' });
@@ -1458,29 +1639,199 @@
         quads.forEach(function (qd) {
           const isAct = qd.q === activeQuad;
           icon.appendChild(svgEl('path', {
-            d: annularSectorPath(12, 12, isAct ? 5.2 : 6.0, isAct ? 10.8 : 9.8, qd.a0, qd.a1),
+            d: ellipticalSectorPath(12, 12, isAct ? 5.2 : 6.0, isAct ? 5.2 : 6.0, isAct ? 10.8 : 9.8, isAct ? 10.8 : 9.8, qd.a0, qd.a1),
             fill: isAct ? activeColor : '#D4C9B8'
           }));
         });
         return icon;
       }
 
-      const MCX = 190, MCY = 200;
-      const MR_STUB = 84;
-      const MR_DOM_IN = 88, MR_DOM_OUT = 101;
-      const MR_TOP_IN = 105, MR_TOP_OUT = 113;
+      const MCX = 180, MCY = 180;
+      const MR_OUTER = 162;      // Main Topic outer arc (stroke-width: 7, flat butt caps)
+      const MR_INNER = 148;      // Sub-Items inner segmented arcs (stroke-width: 6, flat butt caps)
+      const MR_DOT = 144.8;      // Anchor dot at inner edge of sub-arc (r = 2.2)
+      const MR_HAIR = 136;       // Faint concentric reference hair-ring
+      const MR_SAFE = 132.8;     // Strict interior circle boundary for shelves & text
+      const MOB_GAP_DEG = 2.5;
+      const MOB_FONT = 11.5;
+      const INACTIVE_GRAY = '#C8C3B8';
 
-      function archPolar(r, phiDeg) {
-        return polar(MCX, MCY, r, 270 + phiDeg);
+      // Precompute mobile sub-arcs (2.5° gaps) across all 4 quadrants
+      const mobSubMap = {};
+      const mobileQuads = data.domains.map(function (dom) {
+        const n = dom.topics.length;
+        const avail = (dom.endDeg - dom.startDeg) - MOB_GAP_DEG * (n - 1);
+        let totW = 0;
+        dom.topics.forEach(function (t) { totW += t.weight; });
+        let cur = dom.startDeg;
+        const subArcs = dom.topics.map(function (t) {
+          const sp = avail * (t.weight / totW);
+          const sa = {
+            id: t.id,
+            label: t.label,
+            weight: t.weight,
+            domainId: dom.id,
+            color: dom.color,
+            a0: cur,
+            a1: cur + sp,
+            amid: cur + sp * 0.5,
+            span: sp
+          };
+          mobSubMap[t.id] = sa;
+          cur += sp + MOB_GAP_DEG;
+          return sa;
+        });
+        return { dom: dom, subArcs: subArcs };
+      });
+
+      function scrollToMobileDomainCard(domainId) {
+        const targetCard = document.getElementById('cc-card-' + domainId);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
-      data.domains.forEach(function (dom) {
+      // 2A. Mobile-Only 4-Domain Mini Circular Overview Card (viewBox="0 0 220 220", rendered ~162px)
+      if (mobileOverview) {
+        const OCX = 110, OCY = 110, OR_OUT = 98, OR_IN = 87.5, OR_CHORD = 81.5;
+        const ovSvgWrap = document.createElement('div');
+        ovSvgWrap.className = 'cc-overview-svg-wrap';
+        const ovSvg = svgEl('svg', {
+          viewBox: '0 0 220 220',
+          role: 'img',
+          'aria-label': 'Four-domain circular research overview — tap any quadrant to jump to that domain'
+        });
+        const ovDefs = svgEl('defs', {});
+        const ovChordsG = svgEl('g', { 'aria-hidden': 'true' });
+        const ovQuadsG = svgEl('g', {});
+        ovSvg.appendChild(ovDefs);
+        ovSvg.appendChild(ovChordsG);
+        ovSvg.appendChild(ovQuadsG);
+
+        // Delicate low-opacity (~0.28) cross-domain Bezier chords arching across the center
+        data.chords.forEach(function (ch, idx) {
+          const su = mobSubMap[ch.source], sv = mobSubMap[ch.target];
+          if (!su || !sv || su.domainId === sv.domainId) return;
+          const pu = ellipsePt(OCX, OCY, OR_CHORD, OR_CHORD, su.amid);
+          const pv = ellipsePt(OCX, OCY, OR_CHORD, OR_CHORD, sv.amid);
+          const gid = 'cc-ov-grad-' + idx;
+          const grad = svgEl('linearGradient', {
+            id: gid,
+            gradientUnits: 'userSpaceOnUse',
+            x1: pu[0].toFixed(1),
+            y1: pu[1].toFixed(1),
+            x2: pv[0].toFixed(1),
+            y2: pv[1].toFixed(1)
+          });
+          grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': su.color }));
+          grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': sv.color }));
+          ovDefs.appendChild(grad);
+
+          const halfAng = 0.8 + ch.weight * 0.55;
+          const pa1 = ellipsePt(OCX, OCY, OR_CHORD, OR_CHORD, su.amid - halfAng);
+          const pa2 = ellipsePt(OCX, OCY, OR_CHORD, OR_CHORD, su.amid + halfAng);
+          const pb1 = ellipsePt(OCX, OCY, OR_CHORD, OR_CHORD, sv.amid - halfAng);
+          const pb2 = ellipsePt(OCX, OCY, OR_CHORD, OR_CHORD, sv.amid + halfAng);
+          const dRib = 'M ' + pa1[0].toFixed(2) + ' ' + pa1[1].toFixed(2) +
+                       ' A ' + OR_CHORD + ' ' + OR_CHORD + ' 0 0 1 ' + pa2[0].toFixed(2) + ' ' + pa2[1].toFixed(2) +
+                       ' Q ' + OCX + ' ' + OCY + ' ' + pb1[0].toFixed(2) + ' ' + pb1[1].toFixed(2) +
+                       ' A ' + OR_CHORD + ' ' + OR_CHORD + ' 0 0 1 ' + pb2[0].toFixed(2) + ' ' + pb2[1].toFixed(2) +
+                       ' Q ' + OCX + ' ' + OCY + ' ' + pa1[0].toFixed(2) + ' ' + pa1[1].toFixed(2) + ' Z';
+          ovChordsG.appendChild(svgEl('path', { d: dRib, fill: 'url(#' + gid + ')', opacity: '0.28' }));
+        });
+
+        // All 4 colored quadrants (outer domain arcs + inner sub-topic segments + tappable wedge)
+        mobileQuads.forEach(function (mq) {
+          const qDom = mq.dom;
+          const qg = svgEl('g', {
+            class: 'cc-ov-quad',
+            'data-domain': qDom.id,
+            tabindex: '0',
+            role: 'button',
+            'aria-label': 'Jump to ' + (qDom.shortTitle || qDom.title)
+          });
+          qg.appendChild(svgEl('path', {
+            d: ellipticalSectorPath(OCX, OCY, 18, 18, 106, 106, qDom.startDeg, qDom.endDeg),
+            fill: '#000000',
+            'fill-opacity': '0'
+          }));
+          qg.appendChild(svgEl('path', {
+            d: ellipticalArcOnly(OCX, OCY, OR_OUT, OR_OUT, qDom.startDeg, qDom.endDeg, false),
+            fill: 'none',
+            stroke: qDom.color,
+            'stroke-width': '6.5',
+            'stroke-linecap': 'butt'
+          }));
+          mq.subArcs.forEach(function (sa) {
+            qg.appendChild(svgEl('path', {
+              d: ellipticalArcOnly(OCX, OCY, OR_IN, OR_IN, sa.a0, sa.a1, false),
+              fill: 'none',
+              stroke: qDom.color,
+              'stroke-width': '4.5',
+              'stroke-linecap': 'butt',
+              'stroke-opacity': '0.88'
+            }));
+          });
+          qg.addEventListener('click', function () {
+            scrollToMobileDomainCard(qDom.id);
+          });
+          qg.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              scrollToMobileDomainCard(qDom.id);
+            }
+          });
+          ovQuadsG.appendChild(qg);
+        });
+
+        ovSvgWrap.appendChild(ovSvg);
+        mobileOverview.appendChild(ovSvgWrap);
+
+        // Interactive 2x2 Spatial Legend: Top-Left (Q1), Top-Right (Q2), Bottom-Left (Q4), Bottom-Right (Q3)
+        const ovGrid = document.createElement('div');
+        ovGrid.className = 'cc-overview-grid';
+        const spatialQuadOrder = [1, 2, 4, 3];
+        spatialQuadOrder.forEach(function (qNum) {
+          const matchDom = data.domains.find(function (d) { return d.quadrant === qNum; });
+          if (!matchDom) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cc-overview-item';
+          btn.setAttribute('data-domain', matchDom.id);
+          const sw = document.createElement('span');
+          sw.className = 'cc-overview-swatch';
+          sw.style.background = matchDom.color;
+          const nm = document.createElement('span');
+          nm.className = 'cc-overview-name';
+          nm.textContent = matchDom.shortTitle || matchDom.title;
+          const ar = document.createElement('span');
+          ar.className = 'cc-overview-jump';
+          ar.textContent = '↓';
+          btn.appendChild(sw);
+          btn.appendChild(nm);
+          btn.appendChild(ar);
+          btn.addEventListener('click', function () {
+            scrollToMobileDomainCard(matchDom.id);
+          });
+          ovGrid.appendChild(btn);
+        });
+        mobileOverview.appendChild(ovGrid);
+
+        const ovCap = document.createElement('p');
+        ovCap.className = 'cc-overview-caption';
+        ovCap.textContent = 'Four coupled research pillars — tap a domain to jump directly to its topics';
+        mobileOverview.appendChild(ovCap);
+      }
+
+      // 2B. 4 Detailed Mobile Full-Circle Cards (viewBox="0 0 360 360")
+      mobileQuads.forEach(function (activeQ) {
+        const dom = activeQ.dom;
         const card = document.createElement('div');
         card.className = 'cc-quarter-card';
         card.id = 'cc-card-' + dom.id;
         card.setAttribute('data-domain', dom.id);
 
-        // 1. Header strip with miniature 4-quadrant ring icon + uppercase domain title
+        // 1. Preserved compact header with miniature 4-quadrant ring icon + uppercase domain title
         const headBtn = document.createElement('button');
         headBtn.type = 'button';
         headBtn.className = 'cc-quarter-head';
@@ -1493,185 +1844,232 @@
         headBtn.appendChild(titleSpan);
         card.appendChild(headBtn);
 
-        // 2. Quarter-Circle Arch SVG (viewBox="0 0 380 215")
+        // 2. Full 360° Double-Ring SVG with Reference Hair-Ring, Faint Chord Hints & Gentle Callouts
         const svgWrap = document.createElement('div');
         svgWrap.className = 'cc-quarter-svg-wrap';
         const mSvg = svgEl('svg', {
-          viewBox: '0 0 380 215',
+          viewBox: '0 0 360 360',
           role: 'img',
-          'aria-label': dom.title + ' quarter-circle chord arch'
+          'aria-label': dom.title + ' full-circle research domain breakdown'
         });
-        mSvg.appendChild(svgEl('rect', { x: 0, y: 0, width: 380, height: 215, fill: '#000000', 'fill-opacity': '0', class: 'cc-bg-hit' }));
+        mSvg.appendChild(svgEl('rect', { x: 0, y: 0, width: 360, height: 360, fill: '#000000', 'fill-opacity': '0', class: 'cc-bg-hit' }));
 
-        const mDefs = svgEl('defs', {});
-        const mGradId = 'cc-mgrad-' + dom.id;
-        const mGrad = svgEl('linearGradient', { id: mGradId, x1: '0', y1: '0', x2: '0', y2: '1' });
-        mGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': dom.color, 'stop-opacity': '0.38' }));
-        mGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': dom.color, 'stop-opacity': '0.02' }));
-        mDefs.appendChild(mGrad);
-        mSvg.appendChild(mDefs);
+        const gBackdrop = svgEl('g', { 'aria-hidden': 'true' });
+        const gInactive = svgEl('g', { 'aria-hidden': 'true' });
+        const gActiveOuter = svgEl('g', {});
+        const gActiveTopics = svgEl('g', {});
+        mSvg.appendChild(gBackdrop);
+        mSvg.appendChild(gInactive);
+        mSvg.appendChild(gActiveOuter);
+        mSvg.appendChild(gActiveTopics);
 
-        const phi0 = -48, phi1 = 48;
-        const mStubG = svgEl('g', {});
-        const mDomPath = svgEl('path', {
-          d: annularSectorPath(MCX, MCY, MR_DOM_IN, MR_DOM_OUT, 270 + phi0, 270 + phi1),
-          fill: dom.color,
-          class: 'cc-mob-domain',
-          'data-domain': dom.id
+        // Faint concentric reference hair-ring (r = 136, #D8D1C4, 0.7px, dash 2 3)
+        gBackdrop.appendChild(svgEl('circle', {
+          cx: MCX,
+          cy: MCY,
+          r: MR_HAIR,
+          fill: 'none',
+          stroke: '#D8D1C4',
+          'stroke-width': '0.7',
+          'stroke-dasharray': '2 3'
+        }));
+
+        // Ultra-subtle faint interior chord hints (opacity 0.12) anchoring hollow interior space
+        data.chords.forEach(function (ch) {
+          const su = mobSubMap[ch.source], sv = mobSubMap[ch.target];
+          if (!su || !sv || su.domainId === sv.domainId) return;
+          if (su.domainId !== dom.id && sv.domainId !== dom.id) return;
+          const actSub = su.domainId === dom.id ? su : sv;
+          const remSub = su.domainId === dom.id ? sv : su;
+          const pAct = ellipsePt(MCX, MCY, MR_HAIR, MR_HAIR, actSub.amid);
+          const pRem = ellipsePt(MCX, MCY, MR_HAIR, MR_HAIR, remSub.amid);
+          gBackdrop.appendChild(svgEl('path', {
+            d: 'M ' + pAct[0].toFixed(1) + ' ' + pAct[1].toFixed(1) + ' Q ' + MCX + ' ' + MCY + ' ' + pRem[0].toFixed(1) + ' ' + pRem[1].toFixed(1),
+            fill: 'none',
+            stroke: dom.color,
+            'stroke-width': (0.7 + ch.weight * 0.35).toFixed(2),
+            'stroke-opacity': '0.12',
+            class: 'cc-mob-hint',
+            'data-domain': dom.id,
+            'data-topic': actSub.id
+          }));
         });
-        const mTopicG = svgEl('g', {});
-        mSvg.appendChild(mStubG);
-        mSvg.appendChild(mDomPath);
-        mSvg.appendChild(mTopicG);
 
-        const n = dom.topics.length;
-        const mGap = 1.5;
-        const avail = (phi1 - phi0) - mGap * (n - 1);
-        let totW = 0;
-        dom.topics.forEach(function (t) { totW += t.weight; });
-        let cur = phi0;
-        const mTopics = [];
-        dom.topics.forEach(function (t) {
-          const sp = avail * (t.weight / totW);
-          mTopics.push({ t: t, a0: cur, a1: cur + sp, pmid: cur + sp * 0.5 });
-          cur += sp + mGap;
+        // Render all 4 quadrants' outer main-topic arc (r=162, sw=7) and inner sub-arcs (r=148, sw=6)
+        const subGroupMap = {};
+        mobileQuads.forEach(function (mq) {
+          const qDom = mq.dom;
+          const isAct = qDom.id === dom.id;
+          const strokeCol = isAct ? qDom.color : INACTIVE_GRAY;
+          const outerPath = svgEl('path', {
+            d: ellipticalArcOnly(MCX, MCY, MR_OUTER, MR_OUTER, qDom.startDeg, qDom.endDeg, false),
+            fill: 'none',
+            stroke: strokeCol,
+            'stroke-width': '7',
+            'stroke-linecap': 'butt'
+          });
+          if (isAct) gActiveOuter.appendChild(outerPath);
+          else gInactive.appendChild(outerPath);
+
+          mq.subArcs.forEach(function (sa) {
+            if (!isAct) {
+              gInactive.appendChild(svgEl('path', {
+                d: ellipticalArcOnly(MCX, MCY, MR_INNER, MR_INNER, sa.a0, sa.a1, false),
+                fill: 'none',
+                stroke: INACTIVE_GRAY,
+                'stroke-width': '6',
+                'stroke-linecap': 'butt'
+              }));
+            } else {
+              const tg = svgEl('g', {
+                class: 'cc-mob-topic',
+                'data-topic': sa.id,
+                'data-domain': dom.id,
+                tabindex: '0',
+                role: 'button',
+                'aria-label': sa.label
+              });
+              tg.appendChild(svgEl('path', {
+                d: ellipticalSectorPath(MCX, MCY, MR_INNER - 9, MR_INNER - 9, MR_INNER + 8, MR_INNER + 8, sa.a0, sa.a1),
+                fill: '#000000',
+                'fill-opacity': '0'
+              }));
+              tg.appendChild(svgEl('path', {
+                d: ellipticalArcOnly(MCX, MCY, MR_INNER, MR_INNER, sa.a0, sa.a1, false),
+                fill: 'none',
+                stroke: dom.color,
+                'stroke-width': '6',
+                'stroke-linecap': 'butt',
+                class: 'cc-mob-subarc'
+              }));
+              gActiveTopics.appendChild(tg);
+              subGroupMap[sa.id] = tg;
+            }
+          });
         });
 
-        const topicGroupEls = {};
-        mTopics.forEach(function (mt) {
-          const incCnt = topicMap[mt.t.id].incidents.length;
-          const stubHalf = Math.min((mt.a1 - mt.a0) * 0.38, 2.0 + incCnt * 0.85);
-          const s0 = archPolar(MR_STUB, mt.pmid - stubHalf);
-          const s1 = archPolar(MR_STUB, mt.pmid + stubHalf);
-          const tx0 = MCX + Math.sin((mt.pmid - stubHalf) * D2R) * 12;
-          const tx1 = MCX + Math.sin((mt.pmid + stubHalf) * D2R) * 12;
-          const ty = MCY - 12;
-          const ctrlX = MCX + Math.sin(mt.pmid * D2R) * 28;
-          const ctrlY = MCY - 46;
-          const sd = 'M ' + s0[0].toFixed(1) + ' ' + s0[1].toFixed(1) +
-                     ' A ' + MR_STUB + ' ' + MR_STUB + ' 0 0 1 ' + s1[0].toFixed(1) + ' ' + s1[1].toFixed(1) +
-                     ' Q ' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + tx1.toFixed(1) + ' ' + ty.toFixed(1) +
-                     ' L ' + tx0.toFixed(1) + ' ' + ty.toFixed(1) +
-                     ' Q ' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + s0[0].toFixed(1) + ' ' + s0[1].toFixed(1) + ' Z';
-          mStubG.appendChild(svgEl('path', {
-            d: sd,
-            fill: 'url(#' + mGradId + ')',
-            class: 'cc-mob-stub',
-            'data-topic': mt.t.id,
-            'data-domain': dom.id
+        // Build Central Balanced Interior Labels + Gentle Horizontal-Tangent Bezier Connectors
+        const q = dom.quadrant;
+        const extendRight = (q === 1 || q === 4);
+        const calloutItems = activeQ.subArcs.map(function (sa) {
+          let theta = sa.amid;
+          if (q === 2 && sa.id === 'afp') theta = sa.a0 + sa.span * 0.72;
+          const p0 = ellipsePt(MCX, MCY, MR_DOT, MR_DOT, theta);
+          const lw = estimateSerifWidth(sa.label, MOB_FONT);
+          return {
+            sa: sa,
+            x0: p0[0],
+            y0: p0[1],
+            lw: lw,
+            shelfW: lw + 3.5
+          };
+        });
+
+        calloutItems.sort(function (a, b) { return a.y0 - b.y0; });
+        const kCnt = calloutItems.length;
+        const yShelves = [];
+        for (let i = 0; i < kCnt; i++) {
+          if (kCnt === 6) {
+            if (q === 1) yShelves.push(112 + i * 27);
+            else if (q === 2) yShelves.push(131 + i * 25);
+            else yShelves.push(114 + i * 27.2);
+          } else {
+            yShelves.push(122 + i * 29);
+          }
+        }
+
+        calloutItems.forEach(function (it, idx) {
+          const ys = yShelves[idx];
+          const tg = subGroupMap[it.sa.id];
+          const dyMax = Math.max(Math.abs(ys - MCY), Math.abs((ys - 13.6) - MCY));
+          const halfChord = Math.sqrt(Math.max(1, MR_SAFE * MR_SAFE - dyMax * dyMax));
+          const xMinSafe = MCX - halfChord + 2;
+          const xMaxSafe = MCX + halfChord - 2;
+
+          let xEl;
+          if (q === 1) {
+            xEl = Math.max(it.x0 + 15, 172 - idx * 12.5);
+            xEl = Math.min(xEl, xMaxSafe - it.shelfW);
+          } else if (q === 2) {
+            xEl = Math.min(it.x0 - 12, 206 + idx * 10.5);
+            xEl = Math.max(xEl, xMinSafe + it.shelfW);
+            xEl = Math.min(xEl, xMaxSafe);
+          } else if (q === 3) {
+            xEl = Math.min(it.x0 - 12, 246 - idx * 15);
+            xEl = Math.max(xEl, xMinSafe + it.shelfW);
+            xEl = Math.min(xEl, xMaxSafe);
+          } else {
+            xEl = Math.max(it.x0 + 15, 106 + idx * 10.8);
+            xEl = Math.min(xEl, xMaxSafe - it.shelfW);
+            xEl = Math.max(xEl, xMinSafe);
+          }
+
+          const xEnd = extendRight ? Math.min(xMaxSafe, xEl + it.shelfW) : Math.max(xMinSafe, xEl - it.shelfW);
+          const dx = xEl - it.x0;
+          const dy = ys - it.y0;
+          const c1x = it.x0 + dx * 0.22;
+          const c1y = it.y0 + dy * 0.52;
+          const c2x = xEl - dx * 0.36;
+          const curveD = 'M ' + it.x0.toFixed(1) + ' ' + it.y0.toFixed(1) +
+                         ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' +
+                                 c2x.toFixed(1) + ' ' + ys.toFixed(1) + ', ' +
+                                 xEl.toFixed(1) + ' ' + ys.toFixed(1);
+
+          // Wide invisible hit path along connector + crisp r=2.2 anchor dot + 0.9px leader + 0.85px hairline shelf
+          tg.appendChild(svgEl('path', {
+            d: curveD,
+            fill: 'none',
+            stroke: '#000000',
+            'stroke-opacity': '0',
+            'stroke-width': '11'
+          }));
+          tg.appendChild(svgEl('circle', {
+            cx: it.x0.toFixed(1),
+            cy: it.y0.toFixed(1),
+            r: '2.2',
+            fill: dom.color
+          }));
+          tg.appendChild(svgEl('path', {
+            d: curveD,
+            fill: 'none',
+            stroke: dom.color,
+            'stroke-width': '0.9',
+            'stroke-opacity': '0.65',
+            class: 'cc-mob-callout'
+          }));
+          tg.appendChild(svgEl('line', {
+            x1: xEl.toFixed(1),
+            y1: ys.toFixed(1),
+            x2: xEnd.toFixed(1),
+            y2: ys.toFixed(1),
+            stroke: dom.color,
+            'stroke-width': '0.85',
+            'stroke-opacity': '0.45',
+            class: 'cc-mob-shelf'
           }));
 
-          const tg = svgEl('g', {
-            class: 'cc-mob-topic',
-            'data-topic': mt.t.id,
-            'data-domain': dom.id,
-            tabindex: '0',
-            role: 'button',
-            'aria-label': mt.t.label
-          });
-          tg.appendChild(svgEl('path', {
-            d: annularSectorPath(MCX, MCY, MR_TOP_IN - 4, MR_TOP_OUT + 6, 270 + mt.a0, 270 + mt.a1),
+          const shelfMinX = Math.min(xEl, xEnd);
+          const shelfSpan = Math.abs(xEnd - xEl);
+          tg.appendChild(svgEl('rect', {
+            x: (shelfMinX - 2).toFixed(1),
+            y: (ys - 16).toFixed(1),
+            width: (shelfSpan + 4).toFixed(1),
+            height: '20',
             fill: '#000000',
             'fill-opacity': '0'
           }));
-          tg.appendChild(svgEl('path', {
-            d: annularSectorPath(MCX, MCY, MR_TOP_IN, MR_TOP_OUT, 270 + mt.a0, 270 + mt.a1),
-            fill: dom.color
-          }));
-          mTopicG.appendChild(tg);
-          topicGroupEls[mt.t.id] = tg;
-        });
 
-        // Mathematically bounded non-overlapping horizontal callout labels (>= 11.5px, x in 8..372)
-        const archPts = [];
-        for (let p = -49; p <= 49; p += 2) archPts.push(archPolar(MR_TOP_OUT + 3, p));
-        const splitK = Math.floor(n / 2);
-        const leftList = mTopics.slice(0, splitK);
-        const rightList = mTopics.slice(splitK);
-
-        function placeArchSide(items, isLeft) {
-          const ordered = isLeft ? items.slice().reverse() : items.slice();
-          const kCnt = ordered.length;
-          const ySlots = [];
-          for (let i = 0; i < kCnt; i++) {
-            ySlots.push(kCnt >= 3 ? (26 + i * 36) : (36 + i * 42));
-          }
-          ordered.forEach(function (mt, idx) {
-            const tg = topicGroupEls[mt.t.id];
-            const ap = archPolar(MR_TOP_OUT + 1.5, mt.pmid);
-            const ty = ySlots[idx];
-            const lines = wrapLabelLines(mt.t.label, 14);
-            const maxChars = lines.reduce(function (m, s) { return Math.max(m, s.length); }, 0);
-            const lw = maxChars * 6.55;
-            let elbowX, lx, anchor;
-            if (isLeft) {
-              let archBound = ap[0] - 8;
-              archPts.forEach(function (pt) {
-                if (pt[0] <= MCX && pt[1] <= ty + 15) archBound = Math.min(archBound, pt[0]);
-              });
-              elbowX = Math.min(ap[0] - 4, archBound - 8);
-              elbowX = Math.max(elbowX, 9 + lw + 4);
-              lx = elbowX - 4;
-              anchor = 'end';
-            } else {
-              let archBound = ap[0] + 8;
-              archPts.forEach(function (pt) {
-                if (pt[0] >= MCX && pt[1] <= ty + 15) archBound = Math.max(archBound, pt[0]);
-              });
-              elbowX = Math.max(ap[0] + 4, archBound + 8);
-              elbowX = Math.min(elbowX, 371 - lw - 4);
-              lx = elbowX + 4;
-              anchor = 'start';
-            }
-
-            const midR = archPolar(MR_TOP_OUT + 7, mt.pmid);
-            tg.appendChild(svgEl('polyline', {
-              points: ap[0].toFixed(1) + ',' + ap[1].toFixed(1) + ' ' + midR[0].toFixed(1) + ',' + midR[1].toFixed(1) + ' ' + elbowX.toFixed(1) + ',' + ty.toFixed(1),
-              fill: 'none',
-              stroke: dom.color,
-              'stroke-width': '1.05',
-              'stroke-opacity': '0.58'
-            }));
-            tg.appendChild(svgEl('rect', {
-              x: (isLeft ? lx - lw - 2 : lx - 2).toFixed(1),
-              y: (ty - 12).toFixed(1),
-              width: (lw + 6).toFixed(1),
-              height: (lines.length * 13 + 8).toFixed(1),
-              fill: '#000000',
-              'fill-opacity': '0'
-            }));
-
-            if (lines.length === 1) {
-              const tx = svgEl('text', {
-                x: lx.toFixed(1),
-                y: (ty + 3.8).toFixed(1),
-                'text-anchor': anchor,
-                fill: '#18150F',
-                'font-family': "'Source Serif 4', Georgia, serif",
-                'font-size': '11.8'
-              });
-              tx.textContent = lines[0];
-              tg.appendChild(tx);
-            } else {
-              const tx = svgEl('text', {
-                'text-anchor': anchor,
-                fill: '#18150F',
-                'font-family': "'Source Serif 4', Georgia, serif",
-                'font-size': '11.6'
-              });
-              const ts1 = svgEl('tspan', { x: lx.toFixed(1), y: (ty - 1.8).toFixed(1) });
-              ts1.textContent = lines[0];
-              const ts2 = svgEl('tspan', { x: lx.toFixed(1), y: (ty + 10.8).toFixed(1) });
-              ts2.textContent = lines[1];
-              tx.appendChild(ts1);
-              tx.appendChild(ts2);
-              tg.appendChild(tx);
-            }
+          const tx = svgEl('text', {
+            x: (extendRight ? (xEl + 1.8) : (xEl - 1.8)).toFixed(1),
+            y: (ys - 4).toFixed(1),
+            'text-anchor': extendRight ? 'start' : 'end',
+            fill: '#18150F',
+            'font-family': "'Source Serif 4', Georgia, serif",
+            'font-size': String(MOB_FONT)
           });
-        }
-
-        placeArchSide(leftList, true);
-        placeArchSide(rightList, false);
+          tx.textContent = it.sa.label;
+          tg.appendChild(tx);
+        });
 
         svgWrap.appendChild(mSvg);
         card.appendChild(svgWrap);
@@ -1708,6 +2106,7 @@
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'cc-chord-chip';
+          chip.setAttribute('data-card-domain', dom.id);
           chip.setAttribute('data-chord-idxs', grp.pairs.map(function (p) { return String(p.idx); }).join(','));
           chip.setAttribute('data-local-topics', grp.pairs.map(function (p) { return p.localId; }).join(','));
           chip.setAttribute('data-remote-topic', remoteTopic.id);
@@ -1735,9 +2134,8 @@
       const desktopDomains = desktopSvg.querySelectorAll('.cc-domain');
       const desktopTopics = desktopSvg.querySelectorAll('.cc-topic');
       const desktopRibbons = desktopSvg.querySelectorAll('.cc-ribbon');
-      const mobDomains = mobileStack.querySelectorAll('.cc-mob-domain');
       const mobTopics = mobileStack.querySelectorAll('.cc-mob-topic');
-      const mobStubs = mobileStack.querySelectorAll('.cc-mob-stub');
+      const mobHints = mobileStack.querySelectorAll('.cc-mob-hint');
       const mobChips = mobileStack.querySelectorAll('.cc-chord-chip');
 
       let pinned = null; // { type: 'topic' | 'domain' | 'chord', id: string | number }
@@ -1771,9 +2169,8 @@
         desktopDomains.forEach(function (el) { el.classList.remove('is-dimmed'); });
         desktopTopics.forEach(function (el) { el.classList.remove('is-dimmed', 'is-focus'); });
         desktopRibbons.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
-        mobDomains.forEach(function (el) { el.classList.remove('is-dimmed'); });
         mobTopics.forEach(function (el) { el.classList.remove('is-dimmed', 'is-focus', 'is-pulse'); });
-        mobStubs.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
+        mobHints.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
         mobChips.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
         setStatus(null, null, DEFAULT_STATUS);
       }
@@ -1806,23 +2203,32 @@
           el.classList.toggle('is-dimmed', !hit);
         });
 
-        mobDomains.forEach(function (el) {
-          el.classList.toggle('is-dimmed', !activeDomains.has(el.getAttribute('data-domain')));
-        });
+        // Mobile: bold selected sub-item, accentuate its interior chord hints, and dim sibling callouts (0.35)
         mobTopics.forEach(function (el) {
           const id = el.getAttribute('data-topic');
+          const domId = el.getAttribute('data-domain');
           el.classList.toggle('is-focus', id === tid);
-          el.classList.toggle('is-dimmed', !partnerTopics.has(id));
+          el.classList.toggle('is-dimmed', domId === t.domainId && id !== tid);
         });
-        mobStubs.forEach(function (el) {
-          const id = el.getAttribute('data-topic');
-          el.classList.toggle('is-active', id === tid);
-          el.classList.toggle('is-dimmed', !partnerTopics.has(id));
+        mobHints.forEach(function (el) {
+          const domId = el.getAttribute('data-domain');
+          const topId = el.getAttribute('data-topic');
+          if (domId === t.domainId) {
+            el.classList.toggle('is-active', topId === tid);
+            el.classList.toggle('is-dimmed', topId !== tid);
+          } else {
+            el.classList.remove('is-active', 'is-dimmed');
+          }
         });
         mobChips.forEach(function (el) {
-          const hit = chipMatchesChordSet(el, activeChordIdxs);
-          el.classList.toggle('is-active', hit);
-          el.classList.toggle('is-dimmed', !hit);
+          const cardDom = el.getAttribute('data-card-domain');
+          if (cardDom === t.domainId) {
+            const hit = chipMatchesChordSet(el, activeChordIdxs);
+            el.classList.toggle('is-active', hit);
+            el.classList.toggle('is-dimmed', !hit);
+          } else {
+            el.classList.remove('is-active', 'is-dimmed');
+          }
         });
 
         if (t.incidents.length === 1) {
@@ -1875,23 +2281,21 @@
           el.classList.toggle('is-dimmed', !hit);
         });
 
-        mobDomains.forEach(function (el) {
-          el.classList.toggle('is-dimmed', !activeDomains.has(el.getAttribute('data-domain')));
-        });
         mobTopics.forEach(function (el) {
           const id = el.getAttribute('data-topic');
-          el.classList.toggle('is-focus', topicMap[id] && topicMap[id].domainId === did);
-          el.classList.toggle('is-dimmed', !activeTopics.has(id));
-        });
-        mobStubs.forEach(function (el) {
-          const d = el.getAttribute('data-domain');
-          el.classList.toggle('is-active', d === did);
-          el.classList.toggle('is-dimmed', !activeTopics.has(el.getAttribute('data-topic')));
+          const isDom = topicMap[id] && topicMap[id].domainId === did;
+          el.classList.toggle('is-focus', isDom);
+          el.classList.remove('is-dimmed');
         });
         mobChips.forEach(function (el) {
-          const hit = chipMatchesChordSet(el, activeChordIdxs);
-          el.classList.toggle('is-active', hit);
-          el.classList.toggle('is-dimmed', !hit);
+          const cardDom = el.getAttribute('data-card-domain');
+          if (cardDom === did) {
+            const hit = chipMatchesChordSet(el, activeChordIdxs);
+            el.classList.toggle('is-active', hit);
+            el.classList.toggle('is-dimmed', !hit);
+          } else {
+            el.classList.remove('is-active', 'is-dimmed');
+          }
         });
 
         setStatus(dom.color, dom.title, dom.topics.length + ' sub-topics · ' + activeChordIdxs.size + ' multidisciplinary chord couplings');
@@ -1922,18 +2326,12 @@
           el.classList.toggle('is-dimmed', !hit);
         });
 
-        mobDomains.forEach(function (el) {
-          el.classList.toggle('is-dimmed', !doms.has(el.getAttribute('data-domain')));
-        });
         mobTopics.forEach(function (el) {
-          const hit = ends.has(el.getAttribute('data-topic'));
+          const id = el.getAttribute('data-topic');
+          const domId = el.getAttribute('data-domain');
+          const hit = ends.has(id);
           el.classList.toggle('is-focus', hit);
-          el.classList.toggle('is-dimmed', !hit);
-        });
-        mobStubs.forEach(function (el) {
-          const hit = ends.has(el.getAttribute('data-topic'));
-          el.classList.toggle('is-active', hit);
-          el.classList.toggle('is-dimmed', !hit);
+          el.classList.toggle('is-dimmed', doms.has(domId) && !hit);
         });
         const singleSet = new Set([idxStr]);
         mobChips.forEach(function (el) {
