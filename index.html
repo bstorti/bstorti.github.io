@@ -112,203 +112,257 @@
     .sb-label { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; display: block; }
     .sb-value { font-size: .88rem; color: var(--ink); line-height: 1.5; }
 
-    /* RESEARCH EXPERTISE HYBRID SVG NETWORK */
-    .skills-bg { background: var(--cream); }
-    #skills .section-wrap { max-width: 1180px; }
-    #skills .section-header { margin-bottom: 1.8rem; }
+    /* RESEARCH EXPERTISE — CIRCOS CHORD DIAGRAM & QUARTER-CIRCLE MOBILE LAYOUT */
+    .skills-bg { background: var(--paper); }
+    #skills .section-wrap { max-width: 1140px; }
+    #skills .section-header { margin-bottom: 1.4rem; }
 
-    .rn-wrapper { display: flex; flex-direction: column; gap: 1.1rem; }
-
-    .rn-status-bar {
+    .cc-wrapper {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: .58rem .95rem;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--muted);
-      border-radius: 4px;
-      min-height: 2.35rem;
-      transition: border-left-color 0.25s ease;
+      flex-direction: column;
+      gap: 0.9rem;
     }
-    .rn-status-text {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .45rem;
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-size: .86rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .rn-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-      flex-shrink: 0;
-      transition: background 0.25s ease;
-    }
-    .rn-status-text strong { color: var(--ink); font-weight: 600; }
-    .rn-status-domain {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .62rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .rn-reset-btn {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--rule);
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .58rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: .2rem .55rem;
-      border-radius: 3px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .rn-reset-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .rn-wrapper.has-selection .rn-reset-btn { display: inline-block; }
 
-    /* Desktop 2x2 Hybrid Chord-Network Stage (> 860px) */
-    .rn-desktop-stage {
+    /* Desktop Full-Circle Circos Stage (> 820px) */
+    .cc-desktop-stage {
       width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
       background: transparent;
       user-select: none;
     }
-    .rn-desktop-stage svg {
+    .cc-desktop-stage svg {
       width: 100%;
       height: auto;
       display: block;
+      background: transparent;
       overflow: visible;
     }
 
-    /* Smooth Ego-Network Dimming & Highlighting */
-    .rn-node,
-    .rn-arc-group,
-    .rn-intra-edge,
-    .rn-ribbon {
-      transition: opacity 0.25s ease;
+    /* SVG Interactive Elements & Smooth 0.22s Transitions */
+    .cc-domain,
+    .cc-topic,
+    .cc-ribbon,
+    .cc-mob-topic,
+    .cc-mob-stub,
+    .cc-mob-domain {
+      transition: opacity 0.22s ease;
     }
-    .rn-node { cursor: pointer; outline: none; }
-    .rn-arc-group { cursor: pointer; outline: none; }
-    .rn-ribbon path { fill-opacity: 0.32; transition: fill-opacity 0.25s ease; }
-    .rn-intra-edge { stroke-opacity: 0.38; transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease; }
-    .rn-intra-edge.rn-intra-neighbor { stroke-opacity: 0.24; }
-
-    .rn-dimmed { opacity: 0.16 !important; }
-    .rn-ribbon.rn-active path { fill-opacity: 0.72 !important; }
-    .rn-intra-edge.rn-active { stroke-opacity: 0.88 !important; stroke-width: 2px; }
-    .rn-node.rn-focus circle.rn-node-circle { stroke-width: 2.4px; }
-    .rn-node.rn-focus text.rn-sat-label { font-weight: 600; }
-
-    /* Mobile 1x4 Stacked Cluster Modules (<= 860px) */
-    .rn-mobile-stack { display: none; flex-direction: column; gap: 1.25rem; }
-    .rn-mobile-card {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      overflow: hidden;
-      transition: border-color 0.25s ease, opacity 0.25s ease;
+    .cc-domain,
+    .cc-topic,
+    .cc-ribbon,
+    .cc-mob-topic {
+      cursor: pointer;
+      outline: none;
     }
-    .rn-mobile-card-bar { height: 4px; width: 100%; }
-    .rn-mobile-card-head {
+    .cc-ribbon { opacity: 0.36; }
+    .cc-ribbon.is-active { opacity: 0.85; }
+    .cc-domain.is-dimmed,
+    .cc-topic.is-dimmed,
+    .cc-ribbon.is-dimmed,
+    .cc-mob-topic.is-dimmed,
+    .cc-mob-stub.is-dimmed,
+    .cc-mob-domain.is-dimmed {
+      opacity: 0.08;
+    }
+    .cc-topic.is-focus text,
+    .cc-mob-topic.is-focus text {
+      font-weight: 600;
+    }
+    .cc-mob-topic.is-pulse path:nth-of-type(2) {
+      stroke: var(--ink);
+      stroke-width: 2px;
+    }
+    .cc-mob-stub.is-active { opacity: 1; }
+
+    /* Mobile Quarter-Circle Split Layout (<= 820px) */
+    .cc-mobile-stack {
+      display: none;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+    .cc-quarter-card {
+      padding: 0.9rem 0 1.35rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cc-quarter-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0.4rem;
+    }
+    .cc-quarter-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 0.65rem;
       width: 100%;
-      text-align: left;
       background: transparent;
       border: none;
-      border-bottom: 1px solid var(--rule);
-      padding: .75rem 1rem;
+      padding: 0 0 0.45rem;
+      text-align: left;
       cursor: pointer;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .1em;
+    }
+    .cc-quarter-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .cc-quarter-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      line-height: 1.3;
     }
-    .rn-mobile-svg-wrap { padding: .45rem .65rem .25rem; }
-    .rn-mobile-svg-wrap svg { width: 100%; height: auto; display: block; }
-    .rn-mobile-couplings {
-      padding: .65rem 1rem .85rem;
-      border-top: 1px solid var(--rule);
-      background: rgba(245, 240, 232, 0.55);
+    .cc-quarter-svg-wrap {
+      width: 100%;
+      margin: 0.15rem 0 0.55rem;
+      user-select: none;
     }
-    .rn-couplings-label {
+    .cc-quarter-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: transparent;
+    }
+    .cc-quarter-chords {
+      padding-top: 0.35rem;
+    }
+    .cc-quarter-chords-label {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: .56rem;
-      letter-spacing: .16em;
+      font-size: 0.56rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: .45rem;
+      margin-bottom: 0.45rem;
     }
-    .rn-couplings-chips { display: flex; flex-wrap: wrap; gap: .38rem; }
-    .rn-coupling-chip {
+    .cc-chord-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .cc-chord-chip {
       display: inline-flex;
       align-items: center;
-      gap: .35rem;
-      background: var(--paper);
+      gap: 0.36rem;
+      background: transparent;
       border: 1px solid var(--rule);
       border-radius: 3px;
-      padding: .24rem .55rem;
+      padding: 0.24rem 0.55rem;
       font-family: 'Source Serif 4', Georgia, serif;
-      font-size: .78rem;
+      font-size: 0.78rem;
       color: var(--ink2);
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, opacity 0.25s ease;
+      transition: opacity 0.22s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    .rn-coupling-chip:hover,
-    .rn-coupling-chip.rn-chip-active {
+    .cc-chord-chip:hover,
+    .cc-chord-chip.is-active {
       border-color: var(--ink);
-      background: #fff;
+      background: var(--cream);
     }
-    .rn-chip-dot {
+    .cc-chord-chip.is-dimmed {
+      opacity: 0.22;
+    }
+    .cc-chip-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    /* HTML/CSS Legend & Computational Stack Footer */
-    .rn-footer {
+    /* Single-Line Status / Insight Bar (Directly Below SVG) */
+    .cc-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.55rem 0.1rem;
+      min-height: 2.1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .cc-status-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .cc-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rule);
+      flex-shrink: 0;
+      transition: background 0.22s ease;
+    }
+    .cc-status-main strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .cc-reset-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.52rem;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .cc-reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cc-wrapper.has-pin .cc-reset-btn {
+      display: inline-block;
+    }
+
+    /* HTML/CSS Legend & Computational Stack Footer Bar */
+    .cc-footer {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 1.2rem 2rem;
-      margin-top: .5rem;
-      padding-top: 1.25rem;
+      gap: 0.85rem 2rem;
+      padding-top: 1.15rem;
       border-top: 1px solid #D4C9B8;
     }
-    .rn-legend {
+    .cc-stack-group {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: .9rem 1.8rem;
+      gap: 0.45rem 0.85rem;
     }
-    .rn-legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      font-size: .82rem;
-      color: var(--muted);
-    }
-    .rn-legend-item svg { flex-shrink: 0; display: block; }
-    .rn-stack {
+    .cc-stack-kicker {
       font-family: 'JetBrains Mono', monospace;
-      font-size: .7rem;
-      letter-spacing: .05em;
-      color: var(--ink2);
-      line-height: 1.65;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cc-stack-items {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .cc-legend-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
     /* TIMELINE PORTFOLIO */
@@ -565,11 +619,21 @@
       .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
       footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
     }
-    @media (max-width: 860px) {
-      .rn-desktop-stage { display: none; }
-      .rn-mobile-stack { display: flex; }
-      .rn-footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
-      .rn-legend { flex-direction: column; align-items: flex-start; gap: .6rem; }
+    /* Keep Publications section warm cream contrast */
+    #publications.skills-bg { background: var(--cream); }
+    @media (max-width: 820px) {
+      .cc-desktop-stage { display: none; }
+      .cc-mobile-stack { display: flex; }
+      .cc-status-bar {
+        position: sticky;
+        bottom: 0;
+        background: rgba(250, 247, 242, 0.96);
+        border-top: 1px solid var(--rule);
+        padding: 0.6rem 0.2rem;
+        z-index: 12;
+      }
+      .cc-footer { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+      .cc-stack-group { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     }
   </style>
 </head>
@@ -649,44 +713,31 @@
     <div class="section-wrap">
       <div class="section-header fade"><span class="section-num">ii.</span><h2 class="section-title">Research Expertise &amp; Computational Stack</h2><div class="section-rule"></div></div>
 
-      <div class="rn-wrapper fade" id="research-network">
-        <!-- Dynamic Single-Line Inspection Caption / Status Bar -->
-        <div class="rn-status-bar" id="rn-status-bar" aria-live="polite">
-          <div class="rn-status-text" id="rn-status-text">
-            <span class="rn-status-dot" id="rn-status-dot"></span>
-            <span>Hover or tap any node to inspect cross-domain research coupling</span>
-          </div>
-          <button type="button" class="rn-reset-btn" id="rn-reset-btn" aria-label="Reset network highlight">Reset ×</button>
+      <div class="cc-wrapper fade" id="circos-expertise">
+        <!-- Desktop (> 820px): Publication-Grade Circular Chord Diagram (Circos Style) -->
+        <div class="cc-desktop-stage" id="cc-desktop-stage">
+          <svg id="cc-desktop-svg" viewBox="0 0 1120 820" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Interactive circular chord diagram of research domains, sub-topics, and multidisciplinary couplings"></svg>
         </div>
 
-        <!-- Desktop (> 860px): 2x2 Hybrid Chord-Network Inline SVG -->
-        <div class="rn-desktop-stage" id="rn-desktop-stage">
-          <svg id="rn-desktop-svg" viewBox="0 0 1200 660" role="img" aria-label="Interactive hybrid chord-network mapping research expertise across computational mechanics, advanced manufacturing, optimization, and data-driven algorithms"></svg>
+        <!-- Mobile (<= 820px): 4 Stacked Quarter-Circle Arch Modules -->
+        <div class="cc-mobile-stack" id="cc-mobile-stack"></div>
+
+        <!-- Single-Line Dynamic Status / Coupling Insight Bar -->
+        <div class="cc-status-bar" id="cc-status-bar" aria-live="polite">
+          <div class="cc-status-main" id="cc-status-main">
+            <span class="cc-status-dot" id="cc-status-dot"></span>
+            <span>Hover or tap any topic, domain arc, or chord to inspect multidisciplinary coupling</span>
+          </div>
+          <button type="button" class="cc-reset-btn" id="cc-reset-btn" aria-label="Reset chord selection">Reset ×</button>
         </div>
 
-        <!-- Mobile (<= 860px): 1x4 Stacked High-Legibility Radial Domain Cards -->
-        <div class="rn-mobile-stack" id="rn-mobile-stack"></div>
-
-        <!-- Clean HTML/CSS Legend & Core Computational Stack Footer -->
-        <div class="rn-footer">
-          <div class="rn-legend">
-            <span class="rn-legend-item">
-              <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true">
-                <circle cx="6" cy="10" r="3.5" fill="#ECE5D8" stroke="#18150F" stroke-width="1.3" />
-                <circle cx="18" cy="10" r="5.5" fill="#ECE5D8" stroke="#18150F" stroke-width="1.3" />
-                <circle cx="34" cy="10" r="8" fill="#ECE5D8" stroke="#18150F" stroke-width="1.4" />
-              </svg>
-              <span>Node size: Publication &amp; R&amp;D weight</span>
-            </span>
-            <span class="rn-legend-item">
-              <svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
-                <path d="M 2 16 Q 16 8 30 4 L 30 7 Q 16 11 2 19 Z" fill="#1D4B7A" fill-opacity="0.45" />
-                <path d="M 2 3 Q 16 9 30 15 L 30 18 Q 16 12 2 6 Z" fill="#9C3A14" fill-opacity="0.45" />
-              </svg>
-              <span>Ribbon / Edge: Cross-domain co-occurrence &amp; coupling</span>
-            </span>
+        <!-- HTML/CSS Computational Stack & Legend Footer Bar -->
+        <div class="cc-footer">
+          <div class="cc-stack-group">
+            <span class="cc-stack-kicker">CORE COMPUTATIONAL STACK</span>
+            <span class="cc-stack-items" id="cc-stack-list">C++ · Python · Fortran · MATLAB · Abaqus · PETSc · OpenFOAM · FreeFEM · PyTorch</span>
           </div>
-          <div class="rn-stack" id="rn-stack-list">C++ · Python · Fortran · MATLAB · Abaqus · PETSc · OpenFOAM · FreeFEM · PyTorch</div>
+          <div class="cc-legend-note">Arc width: Research volume &nbsp;|&nbsp; Chords: Multidisciplinary coupling</div>
         </div>
       </div>
     </div>
@@ -955,115 +1006,120 @@
   </script>
   <script>
     /* =========================================================================
-       RESEARCH EXPERTISE & COMPUTATIONAL STACK — DATA-DRIVEN SVG NETWORK
-       Edit `clusters` (weights: 1=small, 2=medium, 3=hub), `intraEdges`,
-       `ribbons` (strength: 1=thin, 2=medium, 3=strong), or `stack` below.
-       Procedural layout math automatically positions all nodes and labels.
+       CIRCOS RESEARCH CHORD DIAGRAM & QUARTER-CIRCLE MOBILE ARCHES
+       Edit `domains` (topic weights control outer sub-arc angular width),
+       `chords` (weights 1-3 control ribbon thickness + 1-line description),
+       or `stack` below. All ring arcs, chord slots, and labels are computed
+       procedurally with zero external dependencies.
        ========================================================================= */
-    const RESEARCH_NETWORK_DATA = {
-      clusters: [
+    const CIRCOS_RESEARCH_DATA = {
+      domains: [
         {
           id: 'comp-mech',
-          title: 'COMPUTATIONAL MECHANICS & MULTISCALE',
-          titleLines: ['COMPUTATIONAL MECHANICS', '& MULTISCALE'],
+          title: 'COMPUTATIONAL MECHANICS',
           color: '#1D4B7A',
-          quadrant: 'tl',
-          hub: { id: 'fem', label: 'Finite Element Method (FEM)', weight: 3 },
-          satellites: [
-            { id: 'transient-ht', label: 'Transient Heat Transfer', weight: 2 },
-            { id: 'fe2',          label: 'FE² Homogenization',      weight: 2 },
-            { id: 'rve',          label: 'RVE Micromechanics',      weight: 2 },
-            { id: 'multiscale',   label: 'Multiscale Modeling',     weight: 2 },
-            { id: 'hpc-mpi',      label: 'HPC / MPI',               weight: 1 },
-            { id: 'chimera',      label: 'Chimera Overset Mesh',    weight: 1 }
+          quadrant: 1, // Top-Left (180° -> 270°)
+          startDeg: 182.25,
+          endDeg: 267.75,
+          topics: [
+            { id: 'fem',           label: 'FEM',             weight: 4.0 },
+            { id: 'fe2',           label: 'FE² Multiscale',  weight: 3.0 },
+            { id: 'rve',           label: 'RVE',             weight: 2.5 },
+            { id: 'chimera',       label: 'Chimera Overset', weight: 2.0 },
+            { id: 'hpc-mpi',       label: 'HPC & MPI',       weight: 2.0 },
+            { id: 'heat-transfer', label: 'Heat Transfer',   weight: 2.5 }
           ]
         },
         {
           id: 'adv-manuf',
-          title: 'ADVANCED MANUFACTURING & MATERIALS',
-          titleLines: ['ADVANCED MANUFACTURING', '& MATERIALS'],
+          title: 'ADVANCED MANUFACTURING',
           color: '#9C3A14',
-          quadrant: 'tr',
-          hub: { id: 'afp', label: 'Automated Fiber Placement (AFP)', weight: 3 },
-          satellites: [
-            { id: 'laser-matter',  label: 'Laser-Matter Interaction', weight: 1 },
-            { id: 'insitu',        label: 'In-situ Consolidation',    weight: 2 },
-            { id: 'thermoplastic', label: 'Thermoplastic Composites', weight: 2 },
-            { id: 'additive',      label: 'Additive Manufacturing',   weight: 2 },
-            { id: 'conformal',     label: 'Conformal Cooling',        weight: 1 },
-            { id: 'rapid-tooling', label: 'Rapid Tooling',            weight: 1 }
-          ]
-        },
-        {
-          id: 'opt-thermal',
-          title: 'OPTIMIZATION & THERMAL SYSTEMS',
-          titleLines: ['OPTIMIZATION &', 'THERMAL SYSTEMS'],
-          color: '#2A6F68',
-          quadrant: 'bl',
-          hub: { id: 'top-opt', label: 'Topology Optimization', weight: 3 },
-          satellites: [
-            { id: 'aero-opt',      label: 'Aerodynamic Optimization', weight: 1 },
-            { id: 'metamaterials', label: 'Metamaterials',            weight: 1 },
-            { id: 'multi-mat',     label: 'Multi-Material Design',    weight: 2 },
-            { id: 'porous-nano',   label: 'Porous Nanocomposites',    weight: 1 },
-            { id: 'tes',           label: 'Thermal Energy Storage',   weight: 2 },
-            { id: 'pcm',           label: 'Phase Change Materials',   weight: 2 }
+          quadrant: 2, // Top-Right (270° -> 360°)
+          startDeg: 272.25,
+          endDeg: 357.75,
+          topics: [
+            { id: 'afp',           label: 'Automated Fiber Placement', weight: 4.0 },
+            { id: 'additive',      label: 'Additive Manufacturing',    weight: 3.0 },
+            { id: 'thermoplastic', label: 'Thermoplastic Composites',  weight: 2.5 },
+            { id: 'insitu',        label: 'In-situ Consolidation',     weight: 2.0 },
+            { id: 'laser-matter',  label: 'Laser-Matter Physics',      weight: 2.0 },
+            { id: 'conformal',     label: 'Conformal Cooling',         weight: 2.0 }
           ]
         },
         {
           id: 'data-algo',
-          title: 'DATA-DRIVEN & NUMERICAL ALGORITHMS',
-          titleLines: ['DATA-DRIVEN &', 'NUMERICAL ALGORITHMS'],
+          title: 'DATA-DRIVEN & ALGORITHMS',
           color: '#5B507A',
-          quadrant: 'br',
-          hub: { id: 'ml-surrogates', label: 'ML Surrogates', weight: 3 },
-          satellites: [
-            { id: 'moving-bound',   label: 'Moving-Boundary Schemes',         weight: 1 },
-            { id: 'stochastic-opt', label: 'Stochastic Optimization',         weight: 1 },
-            { id: 'rnn',            label: 'Recurrent Neural Networks (RNN)', weight: 2 },
-            { id: 'comp-homog',     label: 'Computational Homogenization',    weight: 2 }
+          quadrant: 3, // Bottom-Right (0° -> 90°)
+          startDeg: 2.25,
+          endDeg: 87.75,
+          topics: [
+            { id: 'ml-surrogates',  label: 'ML Surrogates',             weight: 4.0 },
+            { id: 'rnn',            label: 'Recurrent Neural Networks', weight: 3.0 },
+            { id: 'homogenization', label: 'Homogenization',            weight: 2.5 },
+            { id: 'stochastic-opt', label: 'Stochastic Optimization',   weight: 2.0 },
+            { id: 'moving-bound',   label: 'Moving Boundaries',         weight: 2.0 }
+          ]
+        },
+        {
+          id: 'opt-thermal',
+          title: 'OPTIMIZATION & THERMAL',
+          color: '#2A6F68',
+          quadrant: 4, // Bottom-Left (90° -> 180°)
+          startDeg: 92.25,
+          endDeg: 177.75,
+          topics: [
+            { id: 'top-opt',       label: 'Topology Optimization',  weight: 4.0 },
+            { id: 'tes',           label: 'Thermal Energy Storage', weight: 2.5 },
+            { id: 'pcm',           label: 'Phase Change Materials', weight: 2.5 },
+            { id: 'multi-mat',     label: 'Multi-Material Design',  weight: 2.0 },
+            { id: 'metamaterials', label: 'Metamaterials',          weight: 2.0 },
+            { id: 'aerodynamics',  label: 'Aerodynamics',           weight: 2.0 }
           ]
         }
       ],
 
-      // Additional thematic neighbor links within clusters (hub->satellite & adjacent satellite links are generated automatically)
-      intraEdges: [
-        ['fe2', 'multiscale'],
-        ['insitu', 'thermoplastic'],
-        ['additive', 'rapid-tooling'],
-        ['metamaterials', 'porous-nano'],
-        ['tes', 'pcm']
-      ],
-
-      // Cross-domain Bezier ribbons (strength: 3 = strong, 2 = medium, 1 = thin cross-link)
-      ribbons: [
-        { source: 'fem',          target: 'afp',           strength: 3 },
-        { source: 'fem',          target: 'top-opt',       strength: 3 },
-        { source: 'fem',          target: 'ml-surrogates', strength: 3 },
-        { source: 'afp',          target: 'ml-surrogates', strength: 2 },
-        { source: 'afp',          target: 'top-opt',       strength: 2 },
-        { source: 'top-opt',      target: 'ml-surrogates', strength: 2 },
-        { source: 'fe2',          target: 'rnn',           strength: 1 },
-        { source: 'fe2',          target: 'comp-homog',    strength: 1 },
-        { source: 'rve',          target: 'rnn',           strength: 1 },
-        { source: 'rve',          target: 'comp-homog',    strength: 1 },
-        { source: 'transient-ht', target: 'laser-matter',  strength: 1 },
-        { source: 'transient-ht', target: 'pcm',           strength: 1 },
-        { source: 'chimera',      target: 'moving-bound',  strength: 1 }
+      chords: [
+        { source: 'fem',           target: 'afp',            weight: 3.0, desc: 'Coupled thermal-mechanical process simulation' },
+        { source: 'fem',           target: 'top-opt',        weight: 3.0, desc: 'Structural & multiphysics finite element optimization' },
+        { source: 'fem',           target: 'ml-surrogates',  weight: 2.5, desc: 'Accelerated constitutive & structural surrogate modeling' },
+        { source: 'fe2',           target: 'rnn',            weight: 3.0, desc: 'RNN/GRU data-driven multiscale surrogate constitutive laws' },
+        { source: 'fe2',           target: 'homogenization', weight: 2.5, desc: 'Two-scale computational homogenization' },
+        { source: 'rve',           target: 'thermoplastic',  weight: 2.0, desc: 'Microscale composite fiber-matrix RVE modeling' },
+        { source: 'rve',           target: 'homogenization', weight: 2.0, desc: 'Periodic boundary-condition microscale homogenization' },
+        { source: 'chimera',       target: 'moving-bound',   weight: 2.5, desc: 'Overlapping mesh formulations for moving heat sources & bodies' },
+        { source: 'chimera',       target: 'aerodynamics',   weight: 2.0, desc: 'Rotating turbine & fluid-structure overset simulations' },
+        { source: 'hpc-mpi',       target: 'top-opt',        weight: 2.0, desc: 'Parallel large-scale numerical optimization' },
+        { source: 'heat-transfer', target: 'laser-matter',   weight: 2.5, desc: 'Coupled radiative-conductive laser heating models' },
+        { source: 'heat-transfer', target: 'pcm',            weight: 2.5, desc: 'Transient latent-heat solidification & melting' },
+        { source: 'heat-transfer', target: 'conformal',      weight: 2.0, desc: '3D-printed mold thermal management' },
+        { source: 'afp',           target: 'insitu',         weight: 2.5, desc: 'Thermoplastic tape bonding & void dynamics' },
+        { source: 'afp',           target: 'laser-matter',   weight: 2.0, desc: 'Optical-thermal nip-point heat flux modeling' },
+        { source: 'afp',           target: 'ml-surrogates',  weight: 2.0, desc: 'Real-time digital-twin thermal prediction' },
+        { source: 'additive',      target: 'top-opt',        weight: 2.5, desc: 'Design for additive manufacturing & lattice structures' },
+        { source: 'additive',      target: 'conformal',      weight: 2.0, desc: '3D-printed conformal cooling channels' },
+        { source: 'thermoplastic', target: 'multi-mat',      weight: 2.0, desc: 'Tailored composite laminate architectures' },
+        { source: 'top-opt',       target: 'metamaterials',  weight: 2.0, desc: 'Inverse design of architected metamaterials' },
+        { source: 'top-opt',       target: 'stochastic-opt', weight: 2.0, desc: 'Robust optimization under uncertainty' },
+        { source: 'tes',           target: 'pcm',            weight: 2.5, desc: 'Latent heat storage systems' },
+        { source: 'ml-surrogates', target: 'rnn',            weight: 2.5, desc: 'History-dependent sequence surrogates' }
       ],
 
       stack: ['C++', 'Python', 'Fortran', 'MATLAB', 'Abaqus', 'PETSc', 'OpenFOAM', 'FreeFEM', 'PyTorch']
     };
 
-    (function initResearchNetwork(data) {
+    (function initCircosDiagram(data) {
       const SVG_NS = 'http://www.w3.org/2000/svg';
-      const wrapper = document.getElementById('research-network');
-      const desktopSvg = document.getElementById('rn-desktop-svg');
-      const mobileStack = document.getElementById('rn-mobile-stack');
-      const statusBar = document.getElementById('rn-status-bar');
-      const statusText = document.getElementById('rn-status-text');
-      const resetBtn = document.getElementById('rn-reset-btn');
-      const stackEl = document.getElementById('rn-stack-list');
+      const XLINK_NS = 'http://www.w3.org/1999/xlink';
+      const D2R = Math.PI / 180;
+      const DEFAULT_STATUS = 'Hover or tap any topic, domain arc, or chord to inspect multidisciplinary coupling';
+
+      const wrapper = document.getElementById('circos-expertise');
+      const desktopSvg = document.getElementById('cc-desktop-svg');
+      const mobileStack = document.getElementById('cc-mobile-stack');
+      const statusMain = document.getElementById('cc-status-main');
+      const resetBtn = document.getElementById('cc-reset-btn');
+      const stackEl = document.getElementById('cc-stack-list');
       if (!wrapper || !desktopSvg || !mobileStack) return;
 
       if (stackEl && Array.isArray(data.stack)) {
@@ -1073,804 +1129,838 @@
       function svgEl(tag, attrs) {
         const el = document.createElementNS(SVG_NS, tag);
         for (const k in attrs) {
-          if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, String(attrs[k]));
+          if (attrs[k] === undefined || attrs[k] === null) continue;
+          if (k === 'xlink:href') {
+            el.setAttributeNS(XLINK_NS, 'xlink:href', String(attrs[k]));
+          } else {
+            el.setAttribute(k, String(attrs[k]));
+          }
         }
         return el;
       }
 
-      function tintHex(hex, alpha, bgRgb) {
-        const h = hex.replace('#', '');
-        const r = parseInt(h.slice(0, 2), 16);
-        const g = parseInt(h.slice(2, 4), 16);
-        const b = parseInt(h.slice(4, 6), 16);
-        const tr = Math.round(r * alpha + bgRgb[0] * (1 - alpha));
-        const tg = Math.round(g * alpha + bgRgb[1] * (1 - alpha));
-        const tb = Math.round(b * alpha + bgRgb[2] * (1 - alpha));
-        return 'rgb(' + tr + ',' + tg + ',' + tb + ')';
+      function polar(cx, cy, r, deg) {
+        const rad = deg * D2R;
+        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
       }
 
-      function wrapHubLines(text, maxChars) {
+      function annularSectorPath(cx, cy, rIn, rOut, a0, a1) {
+        const large = (a1 - a0) > 180 ? 1 : 0;
+        const p0 = polar(cx, cy, rOut, a0);
+        const p1 = polar(cx, cy, rOut, a1);
+        const p2 = polar(cx, cy, rIn, a1);
+        const p3 = polar(cx, cy, rIn, a0);
+        return 'M ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
+               ' A ' + rOut.toFixed(2) + ' ' + rOut.toFixed(2) + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+               ' L ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) +
+               ' A ' + rIn.toFixed(2) + ' ' + rIn.toFixed(2) + ' 0 ' + large + ' 0 ' + p3[0].toFixed(2) + ' ' + p3[1].toFixed(2) + ' Z';
+      }
+
+      function arcOnlyPath(cx, cy, r, a0, a1, ccw) {
+        const large = (a1 - a0) > 180 ? 1 : 0;
+        if (!ccw) {
+          const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1);
+          return 'M ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
+                 ' A ' + r.toFixed(2) + ' ' + r.toFixed(2) + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+        }
+        const p0 = polar(cx, cy, r, a1), p1 = polar(cx, cy, r, a0);
+        return 'M ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) +
+               ' A ' + r.toFixed(2) + ' ' + r.toFixed(2) + ' 0 ' + large + ' 0 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+      }
+
+      function wrapLabelLines(text, maxChars) {
+        if (text.length <= maxChars) return [text];
         const words = text.split(/\s+/);
-        const lines = [];
-        let cur = '';
-        for (let i = 0; i < words.length; i++) {
-          const cand = cur ? cur + ' ' + words[i] : words[i];
-          if (cur && cand.length > maxChars) {
-            lines.push(cur);
-            cur = words[i];
-          } else {
-            cur = cand;
-          }
+        if (words.length <= 1) return [text];
+        let bestK = 1, bestDiff = 999;
+        for (let k = 1; k < words.length; k++) {
+          const l1 = words.slice(0, k).join(' ');
+          const l2 = words.slice(k).join(' ');
+          const diff = Math.abs(l1.length - l2.length);
+          if (diff < bestDiff) { bestDiff = diff; bestK = k; }
         }
-        if (cur) lines.push(cur);
-        return lines;
+        return [words.slice(0, bestK).join(' '), words.slice(bestK).join(' ')];
       }
 
-      function cubicPt(p0, p1, p2, p3, t) {
-        const u = 1 - t;
-        return [
-          u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
-          u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]
-        ];
-      }
+      // Build Domain, Sub-Topic & Incident Chord Registries
+      const domainMap = {};
+      const topicMap = {};
+      const TOPIC_GAP_DEG = 1.2;
 
-      function radiusForWeight(w, isMobile) {
-        if (isMobile) return w === 3 ? 39 : (w === 2 ? 9.0 : 6.2);
-        return w === 3 ? 52 : (w === 2 ? 11.5 : 7.5);
-      }
-
-      // Build node & adjacency registry
-      const nodeMeta = {};
-      const clusterMeta = {};
-      const adjacency = {};
-      const intraPairs = [];
-      const seenIntra = new Set();
-
-      function addIntraPair(a, b, clusterId, isNeighbor) {
-        const key = a < b ? a + '|' + b : b + '|' + a;
-        if (seenIntra.has(key)) return;
-        seenIntra.add(key);
-        intraPairs.push({ source: a, target: b, clusterId: clusterId, isNeighbor: !!isNeighbor });
-        adjacency[a].add(b);
-        adjacency[b].add(a);
-      }
-
-      data.clusters.forEach(function (cl) {
-        clusterMeta[cl.id] = cl;
-        const all = [cl.hub].concat(cl.satellites);
-        all.forEach(function (nd) {
-          nodeMeta[nd.id] = {
-            id: nd.id,
-            label: nd.label,
-            weight: nd.weight,
-            isHub: nd.id === cl.hub.id,
-            clusterId: cl.id,
-            clusterTitle: cl.title,
-            color: cl.color
+      data.domains.forEach(function (dom) {
+        domainMap[dom.id] = dom;
+        const n = dom.topics.length;
+        const avail = (dom.endDeg - dom.startDeg) - TOPIC_GAP_DEG * (n - 1);
+        let totW = 0;
+        dom.topics.forEach(function (t) { totW += t.weight; });
+        let cur = dom.startDeg;
+        dom.topics.forEach(function (t) {
+          const span = avail * (t.weight / totW);
+          topicMap[t.id] = {
+            id: t.id,
+            label: t.label,
+            weight: t.weight,
+            domainId: dom.id,
+            domainTitle: dom.title,
+            color: dom.color,
+            a0: cur,
+            a1: cur + span,
+            amid: cur + span * 0.5,
+            span: span,
+            incidents: []
           };
-          adjacency[nd.id] = new Set();
-        });
-        cl.satellites.forEach(function (sat, i) {
-          addIntraPair(cl.hub.id, sat.id, cl.id, false);
-          if (i + 1 < cl.satellites.length) {
-            addIntraPair(sat.id, cl.satellites[i + 1].id, cl.id, true);
-          }
+          cur += span + TOPIC_GAP_DEG;
         });
       });
 
-      (data.intraEdges || []).forEach(function (pair) {
-        const a = pair[0], b = pair[1];
-        if (nodeMeta[a] && nodeMeta[b] && nodeMeta[a].clusterId === nodeMeta[b].clusterId) {
-          addIntraPair(a, b, nodeMeta[a].clusterId, true);
+      data.chords.forEach(function (ch, idx) {
+        if (topicMap[ch.source] && topicMap[ch.target]) {
+          topicMap[ch.source].incidents.push({ idx: idx, other: ch.target, weight: ch.weight, desc: ch.desc });
+          topicMap[ch.target].incidents.push({ idx: idx, other: ch.source, weight: ch.weight, desc: ch.desc });
         }
       });
 
-      data.ribbons.forEach(function (rb) {
-        if (adjacency[rb.source] && adjacency[rb.target]) {
-          adjacency[rb.source].add(rb.target);
-          adjacency[rb.target].add(rb.source);
-        }
+      // Subdivide each sub-topic inner edge into proportional chord slots sorted by target angle
+      const chordSlots = {}; // key: idx + '|' + topicId -> [s0, s1]
+      const DEG_PER_WEIGHT = 1.60;
+      const SLOT_GAP = 0.22;
+
+      Object.keys(topicMap).forEach(function (tid) {
+        const t = topicMap[tid];
+        const inc = t.incidents.slice();
+        if (!inc.length) return;
+        inc.sort(function (a, b) {
+          const da = (topicMap[a.other].amid - t.amid + 360) % 360;
+          const db = (topicMap[b.other].amid - t.amid + 360) % 360;
+          return db - da;
+        });
+        let totW = 0;
+        inc.forEach(function (item) { totW += item.weight; });
+        const gaps = SLOT_GAP * (inc.length - 1);
+        const usable = Math.max(1.0, t.span - 0.6);
+        const k = Math.min(DEG_PER_WEIGHT, (usable - gaps) / totW);
+        const usedSpan = totW * k + gaps;
+        let cur = t.amid - usedSpan * 0.5;
+        inc.forEach(function (item) {
+          const sw = item.weight * k;
+          chordSlots[item.idx + '|' + tid] = [cur, cur + sw];
+          cur += sw + SLOT_GAP;
+        });
       });
 
       /* -----------------------------------------------------------------------
-         1. RENDER DESKTOP 2x2 HYBRID CHORD-NETWORK SVG (viewBox 0 0 1200 660)
+         1. RENDER DESKTOP CIRCOS CHORD DIAGRAM (viewBox="0 0 1120 820")
          ----------------------------------------------------------------------- */
-      const CX = 600, CY = 330;
-      const dPos = {};
-      const defs = svgEl('defs', {});
-      const gRibbons = svgEl('g', { class: 'rn-layer-ribbons' });
-      const gIntra = svgEl('g', { class: 'rn-layer-intra' });
-      const gArcs = svgEl('g', { class: 'rn-layer-arcs' });
-      const gNodes = svgEl('g', { class: 'rn-layer-nodes' });
+      const CX = 560, CY = 410;
+      const R_CHORD = 204;
+      const R_DOM_IN = 210, R_DOM_OUT = 234;
+      const R_TOP_IN = 240, R_TOP_OUT = 250;
+      const R_LABEL = 262;
 
-      // Background click target to reset highlight (SVG 1.1 + HTML5 safe invisible hit target)
-      const bgRect = svgEl('rect', { x: 0, y: 0, width: 1200, height: 660, fill: '#000000', 'fill-opacity': '0', class: 'rn-bg-hit' });
-      desktopSvg.appendChild(bgRect);
+      const bgHit = svgEl('rect', { x: 0, y: 0, width: 1120, height: 820, fill: '#000000', 'fill-opacity': '0', class: 'cc-bg-hit' });
+      const defs = svgEl('defs', {});
+      const gRibbons = svgEl('g', { class: 'cc-layer-ribbons' });
+      const gDomains = svgEl('g', { class: 'cc-layer-domains' });
+      const gTopics = svgEl('g', { class: 'cc-layer-topics' });
+
+      desktopSvg.appendChild(bgHit);
       desktopSvg.appendChild(defs);
       desktopSvg.appendChild(gRibbons);
-      desktopSvg.appendChild(gIntra);
-      desktopSvg.appendChild(gArcs);
-      desktopSvg.appendChild(gNodes);
+      desktopSvg.appendChild(gDomains);
+      desktopSvg.appendChild(gTopics);
 
-      data.clusters.forEach(function (cl) {
-        const sx = cl.quadrant.indexOf('l') !== -1 ? -1 : 1;
-        const sy = cl.quadrant.indexOf('t') !== -1 ? -1 : 1;
+      // Build True Slot-Based Quadratic Bezier Chord Ribbons
+      data.chords.forEach(function (ch, idx) {
+        const sSlot = chordSlots[idx + '|' + ch.source];
+        const tSlot = chordSlots[idx + '|' + ch.target];
+        const ts = topicMap[ch.source], tt = topicMap[ch.target];
+        if (!sSlot || !tSlot || !ts || !tt) return;
 
-        // Outer curved quadrant perimeter arc
-        const p0 = [CX + sx * 48,  CY + sy * 296];
-        const p1 = [CX + sx * 365, CY + sy * 296];
-        const p2 = [CX + sx * 566, CY + sy * 214];
-        const p3 = [CX + sx * 566, CY + sy * 30];
-        const arcSamples = [];
-        for (let k = 0; k <= 240; k++) arcSamples.push(cubicPt(p0, p1, p2, p3, k / 240));
-
-        const arcGroup = svgEl('g', {
-          class: 'rn-arc-group',
-          'data-cluster': cl.id,
-          tabindex: '0',
-          role: 'button',
-          'aria-label': 'Highlight domain: ' + cl.title
-        });
-        const arcD = 'M ' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) +
-                     ' C ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ', ' +
-                             p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ', ' +
-                             p3[0].toFixed(1) + ' ' + p3[1].toFixed(1);
-        // Wider invisible hit stroke for effortless arc clicking
-        arcGroup.appendChild(svgEl('path', { d: arcD, fill: 'none', stroke: '#000000', 'stroke-opacity': '0', 'stroke-width': 26 }));
-        arcGroup.appendChild(svgEl('path', { d: arcD, fill: 'none', stroke: cl.color, 'stroke-width': 13, 'stroke-linecap': 'butt' }));
-
-        // Outer corner uppercase editorial cluster title
-        const tx = sx < 0 ? 24 : 1176;
-        const ty1 = sy < 0 ? 27 : 619;
-        const anchor = sx < 0 ? 'start' : 'end';
-        const lines = cl.titleLines || [cl.title];
-        lines.forEach(function (line, idx) {
-          const tEl = svgEl('text', {
-            x: tx,
-            y: ty1 + idx * 17,
-            'text-anchor': anchor,
-            fill: cl.color,
-            'font-family': "'Playfair Display', Georgia, serif",
-            'font-size': '11.5',
-            'font-weight': '700',
-            'letter-spacing': '1.4'
-          });
-          tEl.textContent = line;
-          arcGroup.appendChild(tEl);
-        });
-        gArcs.appendChild(arcGroup);
-
-        // Hub position
-        const hx = CX + sx * 156;
-        const hy = CY + sy * 98;
-        const hr = radiusForWeight(cl.hub.weight, false);
-        dPos[cl.hub.id] = { x: hx, y: hy, r: hr, sx: sx, sy: sy, isHub: true };
-
-        // Procedural satellite fan along quadrant interior curve with automatic arc/hub clearance
-        const sats = cl.satellites;
-        const n = sats.length;
-        sats.forEach(function (sat, i) {
-          const u = n > 1 ? (i + 0.36) / (n - 0.24) : 0.5;
-          const y = sy < 0 ? (74 + u * 212) : (374 + u * 204);
-          const ty = sy < 0 ? u : (1 - u);
-          let dx = 122 + 322 * ty - 112 * ty * ty;
-
-          const r = radiusForWeight(sat.weight, false);
-          const estLabelW = sat.label.length * 7.15;
-          let bestArcDx = 562;
-          for (let k = 0; k < arcSamples.length; k++) {
-            if (Math.abs(arcSamples[k][1] - y) <= 11) {
-              bestArcDx = Math.min(bestArcDx, Math.abs(arcSamples[k][0] - CX));
-            }
-          }
-          const maxAllowedDx = bestArcDx - 32 - estLabelW - r - 9;
-          let minHubClearDx = 0;
-          if (Math.abs(y - hy) < hr + r + 16) {
-            const rem = Math.sqrt(Math.max(0, Math.pow(hr + r + 16, 2) - Math.pow(y - hy, 2)));
-            minHubClearDx = 156 + rem + 12;
-          }
-          dx = Math.max(minHubClearDx, Math.min(dx, maxAllowedDx));
-          dPos[sat.id] = { x: CX + sx * dx, y: y, r: r, sx: sx, sy: sy, isHub: false };
-        });
-      });
-
-      // Build tapered stroke-less filled Bezier ribbons with linearGradient
-      const ribbonWidth = { 3: 7.8, 2: 4.8, 1: 2.3 };
-      function buildRibbonPath(a, b, w) {
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const ux = dx / dist, uy = dy / dist;
-        const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
-        let cxp, cyp;
-        if (!a.isHub && !b.isHub) {
-          if (a.sy === b.sy) {
-            cxp = CX;
-            cyp = my + (a.sy < 0 ? 48 : -48);
-          } else {
-            const pull = a.sx === b.sx ? 0.72 : 0.62;
-            cxp = mx * (1 - pull) + CX * pull;
-            cyp = my * (1 - pull) + CY * pull;
-          }
-        } else {
-          const pull = 0.36;
-          cxp = mx * (1 - pull) + CX * pull;
-          cyp = my * (1 - pull) + CY * pull;
-        }
-
-        const d1x = cxp - a.x, d1y = cyp - a.y;
-        const L1 = Math.hypot(d1x, d1y) || 1;
-        const t1x = d1x / L1, t1y = d1y / L1;
-        const n1x = -t1y, n1y = t1x;
-        const sPt = [a.x + t1x * a.r, a.y + t1y * a.r];
-
-        const d2x = b.x - cxp, d2y = b.y - cyp;
-        const L2 = Math.hypot(d2x, d2y) || 1;
-        const t2x = d2x / L2, t2y = d2y / L2;
-        const n2x = -t2y, n2y = t2x;
-        const ePt = [b.x - t2x * b.r, b.y - t2y * b.r];
-
-        const nmx = -uy, nmy = ux;
-        const wm = w * 0.58;
-
-        const a1 = [sPt[0] + n1x * w, sPt[1] + n1y * w];
-        const b1 = [sPt[0] - n1x * w, sPt[1] - n1y * w];
-        const cTop = [cxp + nmx * wm, cyp + nmy * wm];
-        const cBot = [cxp - nmx * wm, cyp - nmy * wm];
-        const a2 = [ePt[0] + n2x * w, ePt[1] + n2y * w];
-        const b2 = [ePt[0] - n2x * w, ePt[1] - n2y * w];
-
-        return 'M ' + a1[0].toFixed(1) + ' ' + a1[1].toFixed(1) +
-               ' Q ' + cTop[0].toFixed(1) + ' ' + cTop[1].toFixed(1) + ' ' + a2[0].toFixed(1) + ' ' + a2[1].toFixed(1) +
-               ' L ' + b2[0].toFixed(1) + ' ' + b2[1].toFixed(1) +
-               ' Q ' + cBot[0].toFixed(1) + ' ' + cBot[1].toFixed(1) + ' ' + b1[0].toFixed(1) + ' ' + b1[1].toFixed(1) + ' Z';
-      }
-
-      data.ribbons.forEach(function (rb, idx) {
-        const pa = dPos[rb.source], pb = dPos[rb.target];
-        const ma = nodeMeta[rb.source], mb = nodeMeta[rb.target];
-        if (!pa || !pb || !ma || !mb) return;
-
-        const gradId = 'rn-grad-' + idx;
+        const psMid = polar(CX, CY, R_CHORD, (sSlot[0] + sSlot[1]) * 0.5);
+        const ptMid = polar(CX, CY, R_CHORD, (tSlot[0] + tSlot[1]) * 0.5);
+        const gradId = 'cc-grad-' + idx;
         const grad = svgEl('linearGradient', {
           id: gradId,
           gradientUnits: 'userSpaceOnUse',
-          x1: pa.x.toFixed(1),
-          y1: pa.y.toFixed(1),
-          x2: pb.x.toFixed(1),
-          y2: pb.y.toFixed(1)
+          x1: psMid[0].toFixed(1),
+          y1: psMid[1].toFixed(1),
+          x2: ptMid[0].toFixed(1),
+          y2: ptMid[1].toFixed(1)
         });
-        grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': ma.color }));
-        grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': mb.color }));
+        grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': ts.color }));
+        grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': tt.color }));
         defs.appendChild(grad);
 
-        const rg = svgEl('g', {
-          class: 'rn-ribbon',
-          'data-source': rb.source,
-          'data-target': rb.target,
-          'data-source-cluster': ma.clusterId,
-          'data-target-cluster': mb.clusterId
-        });
-        rg.appendChild(svgEl('path', {
-          d: buildRibbonPath(pa, pb, ribbonWidth[rb.strength] || 2.5),
-          fill: 'url(#' + gradId + ')'
-        }));
-        gRibbons.appendChild(rg);
-      });
+        const pa1 = polar(CX, CY, R_CHORD, sSlot[0]);
+        const pa2 = polar(CX, CY, R_CHORD, sSlot[1]);
+        const pb1 = polar(CX, CY, R_CHORD, tSlot[0]);
+        const pb2 = polar(CX, CY, R_CHORD, tSlot[1]);
+        const d = 'M ' + pa1[0].toFixed(2) + ' ' + pa1[1].toFixed(2) +
+                  ' A ' + R_CHORD + ' ' + R_CHORD + ' 0 0 1 ' + pa2[0].toFixed(2) + ' ' + pa2[1].toFixed(2) +
+                  ' Q ' + CX + ' ' + CY + ' ' + pb1[0].toFixed(2) + ' ' + pb1[1].toFixed(2) +
+                  ' A ' + R_CHORD + ' ' + R_CHORD + ' 0 0 1 ' + pb2[0].toFixed(2) + ' ' + pb2[1].toFixed(2) +
+                  ' Q ' + CX + ' ' + CY + ' ' + pa1[0].toFixed(2) + ' ' + pa1[1].toFixed(2) + ' Z';
 
-      // Render curved intra-cluster edges
-      intraPairs.forEach(function (edge) {
-        const pa = dPos[edge.source], pb = dPos[edge.target];
-        const cl = clusterMeta[edge.clusterId];
-        if (!pa || !pb || !cl) return;
-        const mx = (pa.x + pb.x) * 0.5, my = (pa.y + pb.y) * 0.5;
-        let qx, qy;
-        if (edge.isNeighbor) {
-          qx = mx + pb.sx * 7;
-          qy = my;
-        } else {
-          qx = mx + (pb.y - pa.y) * 0.12 * pb.sx;
-          qy = my - (pb.x - pa.x) * 0.08 * pb.sx;
-        }
-        const path = svgEl('path', {
-          d: 'M ' + pa.x.toFixed(1) + ' ' + pa.y.toFixed(1) + ' Q ' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + pb.x.toFixed(1) + ' ' + pb.y.toFixed(1),
-          fill: 'none',
-          stroke: cl.color,
-          'stroke-width': edge.isNeighbor ? '1.05' : '1.35',
-          'stroke-dasharray': edge.isNeighbor ? '2.5 2.5' : null,
-          class: 'rn-intra-edge' + (edge.isNeighbor ? ' rn-intra-neighbor' : ''),
-          'data-source': edge.source,
-          'data-target': edge.target,
-          'data-cluster': edge.clusterId
-        });
-        gIntra.appendChild(path);
-      });
-
-      // Render Desktop Nodes & Crisp Labels
-      Object.keys(dPos).forEach(function (nid) {
-        const p = dPos[nid];
-        const meta = nodeMeta[nid];
-        const ng = svgEl('g', {
-          class: 'rn-node',
-          'data-id': nid,
-          'data-cluster': meta.clusterId,
+        const rPath = svgEl('path', {
+          d: d,
+          fill: 'url(#' + gradId + ')',
+          class: 'cc-ribbon',
+          'data-chord-idx': idx,
+          'data-source': ch.source,
+          'data-target': ch.target,
+          'data-source-domain': ts.domainId,
+          'data-target-domain': tt.domainId,
           tabindex: '0',
           role: 'button',
-          'aria-label': meta.label + ' (' + meta.clusterTitle + ')'
+          'aria-label': ts.label + ' and ' + tt.label + ': ' + ch.desc
+        });
+        gRibbons.appendChild(rPath);
+      });
+
+      // Build Inner Domain Ring (radius 210-234) with Upright Curved White <textPath>
+      data.domains.forEach(function (dom) {
+        const isBottom = dom.quadrant === 3 || dom.quadrant === 4;
+        const rTp = isBottom ? 225.6 : 218.6;
+        const tpId = 'cc-dom-tp-' + dom.id;
+        defs.appendChild(svgEl('path', {
+          id: tpId,
+          d: arcOnlyPath(CX, CY, rTp, dom.startDeg, dom.endDeg, isBottom),
+          fill: 'none'
+        }));
+
+        const dg = svgEl('g', {
+          class: 'cc-domain',
+          'data-domain': dom.id,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': 'Domain: ' + dom.title
+        });
+        dg.appendChild(svgEl('path', {
+          d: annularSectorPath(CX, CY, R_DOM_IN, R_DOM_OUT, dom.startDeg, dom.endDeg),
+          fill: dom.color
+        }));
+        const txt = svgEl('text', {
+          fill: '#FAF7F2',
+          'font-family': "'JetBrains Mono', monospace",
+          'font-size': '10.1',
+          'font-weight': '600',
+          'letter-spacing': '1.9'
+        });
+        const tp = svgEl('textPath', {
+          href: '#' + tpId,
+          'xlink:href': '#' + tpId,
+          startOffset: '50%',
+          'text-anchor': 'middle'
+        });
+        tp.textContent = dom.title;
+        txt.appendChild(tp);
+        dg.appendChild(txt);
+        gDomains.appendChild(dg);
+      });
+
+      // Build Outer Sub-Topic Ring (radius 240-250) + Radial Ticks + Upright Radial Labels (radius 262)
+      Object.keys(topicMap).forEach(function (tid) {
+        const t = topicMap[tid];
+        const tg = svgEl('g', {
+          class: 'cc-topic',
+          'data-topic': tid,
+          'data-domain': t.domainId,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': t.label + ' (' + t.domainTitle + ')'
         });
 
-        if (p.isHub) {
-          ng.appendChild(svgEl('circle', {
-            cx: p.x.toFixed(1),
-            cy: p.y.toFixed(1),
-            r: p.r.toFixed(1),
-            fill: meta.color,
-            stroke: '#18150F',
-            'stroke-width': '1.5',
-            class: 'rn-node-circle'
-          }));
-          const lines = wrapHubLines(meta.label, 11);
-          const lh = 13.8;
-          const y0 = p.y - (lines.length - 1) * (lh / 2) + 3.8;
-          lines.forEach(function (ln, k) {
-            const t = svgEl('text', {
-              x: p.x.toFixed(1),
-              y: (y0 + k * lh).toFixed(1),
-              'text-anchor': 'middle',
-              fill: '#FAF7F2',
-              'font-family': "'Source Serif 4', Georgia, serif",
-              'font-size': '11.4',
-              'font-weight': '600'
-            });
-            t.textContent = ln;
-            ng.appendChild(t);
-          });
-        } else {
-          const estW = meta.label.length * 7.1 + p.r * 2 + 16;
-          const hxBox = p.sx < 0 ? (p.x - estW + p.r + 4) : (p.x - p.r - 4);
-          ng.appendChild(svgEl('rect', {
-            x: hxBox.toFixed(1),
-            y: (p.y - 13).toFixed(1),
-            width: estW.toFixed(1),
-            height: '26',
-            fill: '#000000',
-            'fill-opacity': '0'
-          }));
-          ng.appendChild(svgEl('circle', {
-            cx: p.x.toFixed(1),
-            cy: p.y.toFixed(1),
-            r: p.r.toFixed(1),
-            fill: tintHex(meta.color, 0.22, [245, 240, 232]),
-            stroke: meta.color,
-            'stroke-width': '1.5',
-            class: 'rn-node-circle'
-          }));
-          const lx = p.x + p.sx * (p.r + 9);
-          const t = svgEl('text', {
-            x: lx.toFixed(1),
-            y: (p.y + 4.3).toFixed(1),
-            'text-anchor': p.sx < 0 ? 'end' : 'start',
+        // Outer sub-arc + generous invisible hit arc
+        tg.appendChild(svgEl('path', {
+          d: annularSectorPath(CX, CY, R_TOP_IN - 3, R_LABEL + 4, t.a0, t.a1),
+          fill: '#000000',
+          'fill-opacity': '0'
+        }));
+        tg.appendChild(svgEl('path', {
+          d: annularSectorPath(CX, CY, R_TOP_IN, R_TOP_OUT, t.a0, t.a1),
+          fill: t.color
+        }));
+
+        const t0 = polar(CX, CY, R_TOP_OUT + 2, t.amid);
+        const t1 = polar(CX, CY, R_LABEL - 4, t.amid);
+        tg.appendChild(svgEl('line', {
+          x1: t0[0].toFixed(1),
+          y1: t0[1].toFixed(1),
+          x2: t1[0].toFixed(1),
+          y2: t1[1].toFixed(1),
+          stroke: t.color,
+          'stroke-width': '1.1',
+          'stroke-opacity': '0.48'
+        }));
+
+        const lp = polar(CX, CY, R_LABEL, t.amid);
+        const isLeft = Math.cos(t.amid * D2R) < -1e-6;
+        const rot = isLeft ? (t.amid - 180) : (t.amid > 180 ? t.amid - 360 : t.amid);
+        const anchor = isLeft ? 'end' : 'start';
+        const lines = wrapLabelLines(t.label, 20);
+        const maxLen = lines.reduce(function (m, s) { return Math.max(m, s.length); }, 0);
+        const boxW = maxLen * 7.2 + 8;
+        const boxH = lines.length * 15 + 6;
+
+        const lg = svgEl('g', {
+          transform: 'translate(' + lp[0].toFixed(2) + ',' + lp[1].toFixed(2) + ') rotate(' + rot.toFixed(2) + ')'
+        });
+        lg.appendChild(svgEl('rect', {
+          x: isLeft ? (-boxW).toFixed(1) : '0',
+          y: (-boxH * 0.5).toFixed(1),
+          width: boxW.toFixed(1),
+          height: boxH.toFixed(1),
+          fill: '#000000',
+          'fill-opacity': '0'
+        }));
+
+        if (lines.length === 1) {
+          const tx = svgEl('text', {
+            x: '0',
+            y: '4.1',
+            'text-anchor': anchor,
             fill: '#18150F',
             'font-family': "'Source Serif 4', Georgia, serif",
-            'font-size': '13',
-            class: 'rn-sat-label'
+            'font-size': '12.5'
           });
-          t.textContent = meta.label;
-          ng.appendChild(t);
+          tx.textContent = lines[0];
+          lg.appendChild(tx);
+        } else {
+          const tx = svgEl('text', {
+            'text-anchor': anchor,
+            fill: '#18150F',
+            'font-family': "'Source Serif 4', Georgia, serif",
+            'font-size': '12.1'
+          });
+          const ts1 = svgEl('tspan', { x: '0', y: '-2.2' });
+          ts1.textContent = lines[0];
+          const ts2 = svgEl('tspan', { x: '0', y: '11.4' });
+          ts2.textContent = lines[1];
+          tx.appendChild(ts1);
+          tx.appendChild(ts2);
+          lg.appendChild(tx);
         }
-        gNodes.appendChild(ng);
+        tg.appendChild(lg);
+        gTopics.appendChild(tg);
       });
 
       /* -----------------------------------------------------------------------
-         2. RENDER MOBILE 1x4 STACKED RADIAL CARDS (viewBox 0 0 380 230)
+         2. RENDER MOBILE 4-CARD QUARTER-CIRCLE SPLIT (viewBox="0 0 380 215")
          ----------------------------------------------------------------------- */
-      data.clusters.forEach(function (cl) {
-        const card = document.createElement('div');
-        card.className = 'rn-mobile-card';
-        card.id = 'rn-card-' + cl.id;
-        card.setAttribute('data-cluster', cl.id);
-
-        const topBar = document.createElement('div');
-        topBar.className = 'rn-mobile-card-bar';
-        topBar.style.background = cl.color;
-        card.appendChild(topBar);
-
-        const headBtn = document.createElement('button');
-        headBtn.type = 'button';
-        headBtn.className = 'rn-mobile-card-head';
-        headBtn.style.color = cl.color;
-        headBtn.setAttribute('data-cluster', cl.id);
-        headBtn.textContent = cl.title;
-        card.appendChild(headBtn);
-
-        const svgWrap = document.createElement('div');
-        svgWrap.className = 'rn-mobile-svg-wrap';
-        const mSvg = svgEl('svg', {
-          viewBox: '0 0 380 230',
-          role: 'img',
-          'aria-label': cl.title + ' local radial network'
-        });
-        mSvg.appendChild(svgEl('rect', { x: 0, y: 0, width: 380, height: 230, fill: '#000000', 'fill-opacity': '0', class: 'rn-bg-hit' }));
-        mSvg.appendChild(svgEl('path', {
-          d: 'M 20 30 C 3 70, 3 160, 20 200',
-          fill: 'none',
-          stroke: cl.color,
-          'stroke-width': '5.5',
-          'stroke-linecap': 'round',
-          'stroke-opacity': '0.85',
-          class: 'rn-arc-group',
-          'data-cluster': cl.id
-        }));
-
-        const mIntraG = svgEl('g', {});
-        const mNodeG = svgEl('g', {});
-        mSvg.appendChild(mIntraG);
-        mSvg.appendChild(mNodeG);
-
-        const hx = 50, hy = 115, hr = radiusForWeight(3, true);
-        const mPos = {};
-        mPos[cl.hub.id] = { x: hx, y: hy, r: hr };
-
-        const sats = cl.satellites;
-        const n = sats.length;
-        sats.forEach(function (sat, i) {
-          const ySpan = n >= 5 ? 178 : 138;
-          const yStart = 115 - ySpan / 2;
-          const y = n > 1 ? (yStart + (i / (n - 1)) * ySpan) : 115;
-          const dy = (y - hy) * 0.65;
-          const x = hx + Math.sqrt(Math.max(320, 79 * 79 - dy * dy));
-          mPos[sat.id] = { x: x, y: y, r: radiusForWeight(sat.weight, true) };
-        });
-
-        // Mobile intra-cluster edges
-        intraPairs.forEach(function (edge) {
-          if (edge.clusterId !== cl.id) return;
-          const pa = mPos[edge.source], pb = mPos[edge.target];
-          if (!pa || !pb) return;
-          const qx = edge.isNeighbor ? ((pa.x + pb.x) * 0.5 + 4) : ((pa.x + pb.x) * 0.5);
-          const qy = edge.isNeighbor ? ((pa.y + pb.y) * 0.5) : ((pa.y + pb.y) * 0.5 + (pb.y - pa.y) * 0.12);
-          mIntraG.appendChild(svgEl('path', {
-            d: 'M ' + pa.x.toFixed(1) + ' ' + pa.y.toFixed(1) + ' Q ' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + pb.x.toFixed(1) + ' ' + pb.y.toFixed(1),
-            fill: 'none',
-            stroke: cl.color,
-            'stroke-width': edge.isNeighbor ? '1.0' : '1.35',
-            'stroke-dasharray': edge.isNeighbor ? '2 2' : null,
-            class: 'rn-intra-edge' + (edge.isNeighbor ? ' rn-intra-neighbor' : ''),
-            'data-source': edge.source,
-            'data-target': edge.target,
-            'data-cluster': cl.id
+      function buildQuarterIconSvg(activeQuad, activeColor) {
+        const icon = svgEl('svg', { viewBox: '0 0 24 24', class: 'cc-quarter-icon', 'aria-hidden': 'true' });
+        const quads = [
+          { q: 1, a0: 186, a1: 264 }, // Top-Left
+          { q: 2, a0: 276, a1: 354 }, // Top-Right
+          { q: 3, a0: 6,   a1: 84  }, // Bottom-Right
+          { q: 4, a0: 96,  a1: 174 }  // Bottom-Left
+        ];
+        quads.forEach(function (qd) {
+          const isAct = qd.q === activeQuad;
+          icon.appendChild(svgEl('path', {
+            d: annularSectorPath(12, 12, isAct ? 5.2 : 6.0, isAct ? 10.8 : 9.8, qd.a0, qd.a1),
+            fill: isAct ? activeColor : '#D4C9B8'
           }));
         });
+        return icon;
+      }
 
-        // Mobile Hub node
-        const hubG = svgEl('g', {
-          class: 'rn-node',
-          'data-id': cl.hub.id,
-          'data-cluster': cl.id,
-          tabindex: '0',
-          role: 'button',
-          'aria-label': cl.hub.label
-        });
-        hubG.appendChild(svgEl('circle', {
-          cx: hx, cy: hy, r: hr,
-          fill: cl.color, stroke: '#18150F', 'stroke-width': '1.5',
-          class: 'rn-node-circle'
-        }));
-        const hLines = wrapHubLines(cl.hub.label, 11);
-        const hlh = 11.8;
-        const hy0 = hy - (hLines.length - 1) * (hlh / 2) + 3.4;
-        hLines.forEach(function (ln, k) {
-          const t = svgEl('text', {
-            x: hx, y: (hy0 + k * hlh).toFixed(1),
-            'text-anchor': 'middle',
-            fill: '#FAF7F2',
-            'font-family': "'Source Serif 4', Georgia, serif",
-            'font-size': '10.2',
-            'font-weight': '600'
-          });
-          t.textContent = ln;
-          hubG.appendChild(t);
-        });
-        mNodeG.appendChild(hubG);
+      const MCX = 190, MCY = 200;
+      const MR_STUB = 84;
+      const MR_DOM_IN = 88, MR_DOM_OUT = 101;
+      const MR_TOP_IN = 105, MR_TOP_OUT = 113;
 
-        // Mobile Satellite nodes (legible >= 12px text, zero overlap)
-        sats.forEach(function (sat) {
-          const p = mPos[sat.id];
-          const sg = svgEl('g', {
-            class: 'rn-node',
-            'data-id': sat.id,
-            'data-cluster': cl.id,
+      function archPolar(r, phiDeg) {
+        return polar(MCX, MCY, r, 270 + phiDeg);
+      }
+
+      data.domains.forEach(function (dom) {
+        const card = document.createElement('div');
+        card.className = 'cc-quarter-card';
+        card.id = 'cc-card-' + dom.id;
+        card.setAttribute('data-domain', dom.id);
+
+        // 1. Header strip with miniature 4-quadrant ring icon + uppercase domain title
+        const headBtn = document.createElement('button');
+        headBtn.type = 'button';
+        headBtn.className = 'cc-quarter-head';
+        headBtn.setAttribute('data-domain', dom.id);
+        headBtn.appendChild(buildQuarterIconSvg(dom.quadrant, dom.color));
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'cc-quarter-title';
+        titleSpan.style.color = dom.color;
+        titleSpan.textContent = dom.title;
+        headBtn.appendChild(titleSpan);
+        card.appendChild(headBtn);
+
+        // 2. Quarter-Circle Arch SVG (viewBox="0 0 380 215")
+        const svgWrap = document.createElement('div');
+        svgWrap.className = 'cc-quarter-svg-wrap';
+        const mSvg = svgEl('svg', {
+          viewBox: '0 0 380 215',
+          role: 'img',
+          'aria-label': dom.title + ' quarter-circle chord arch'
+        });
+        mSvg.appendChild(svgEl('rect', { x: 0, y: 0, width: 380, height: 215, fill: '#000000', 'fill-opacity': '0', class: 'cc-bg-hit' }));
+
+        const mDefs = svgEl('defs', {});
+        const mGradId = 'cc-mgrad-' + dom.id;
+        const mGrad = svgEl('linearGradient', { id: mGradId, x1: '0', y1: '0', x2: '0', y2: '1' });
+        mGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': dom.color, 'stop-opacity': '0.38' }));
+        mGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': dom.color, 'stop-opacity': '0.02' }));
+        mDefs.appendChild(mGrad);
+        mSvg.appendChild(mDefs);
+
+        const phi0 = -48, phi1 = 48;
+        const mStubG = svgEl('g', {});
+        const mDomPath = svgEl('path', {
+          d: annularSectorPath(MCX, MCY, MR_DOM_IN, MR_DOM_OUT, 270 + phi0, 270 + phi1),
+          fill: dom.color,
+          class: 'cc-mob-domain',
+          'data-domain': dom.id
+        });
+        const mTopicG = svgEl('g', {});
+        mSvg.appendChild(mStubG);
+        mSvg.appendChild(mDomPath);
+        mSvg.appendChild(mTopicG);
+
+        const n = dom.topics.length;
+        const mGap = 1.5;
+        const avail = (phi1 - phi0) - mGap * (n - 1);
+        let totW = 0;
+        dom.topics.forEach(function (t) { totW += t.weight; });
+        let cur = phi0;
+        const mTopics = [];
+        dom.topics.forEach(function (t) {
+          const sp = avail * (t.weight / totW);
+          mTopics.push({ t: t, a0: cur, a1: cur + sp, pmid: cur + sp * 0.5 });
+          cur += sp + mGap;
+        });
+
+        const topicGroupEls = {};
+        mTopics.forEach(function (mt) {
+          const incCnt = topicMap[mt.t.id].incidents.length;
+          const stubHalf = Math.min((mt.a1 - mt.a0) * 0.38, 2.0 + incCnt * 0.85);
+          const s0 = archPolar(MR_STUB, mt.pmid - stubHalf);
+          const s1 = archPolar(MR_STUB, mt.pmid + stubHalf);
+          const tx0 = MCX + Math.sin((mt.pmid - stubHalf) * D2R) * 12;
+          const tx1 = MCX + Math.sin((mt.pmid + stubHalf) * D2R) * 12;
+          const ty = MCY - 12;
+          const ctrlX = MCX + Math.sin(mt.pmid * D2R) * 28;
+          const ctrlY = MCY - 46;
+          const sd = 'M ' + s0[0].toFixed(1) + ' ' + s0[1].toFixed(1) +
+                     ' A ' + MR_STUB + ' ' + MR_STUB + ' 0 0 1 ' + s1[0].toFixed(1) + ' ' + s1[1].toFixed(1) +
+                     ' Q ' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + tx1.toFixed(1) + ' ' + ty.toFixed(1) +
+                     ' L ' + tx0.toFixed(1) + ' ' + ty.toFixed(1) +
+                     ' Q ' + ctrlX.toFixed(1) + ' ' + ctrlY.toFixed(1) + ' ' + s0[0].toFixed(1) + ' ' + s0[1].toFixed(1) + ' Z';
+          mStubG.appendChild(svgEl('path', {
+            d: sd,
+            fill: 'url(#' + mGradId + ')',
+            class: 'cc-mob-stub',
+            'data-topic': mt.t.id,
+            'data-domain': dom.id
+          }));
+
+          const tg = svgEl('g', {
+            class: 'cc-mob-topic',
+            'data-topic': mt.t.id,
+            'data-domain': dom.id,
             tabindex: '0',
             role: 'button',
-            'aria-label': sat.label
+            'aria-label': mt.t.label
           });
-          sg.appendChild(svgEl('rect', {
-            x: (p.x - p.r - 4).toFixed(1),
-            y: (p.y - 13).toFixed(1),
-            width: (376 - (p.x - p.r - 4)).toFixed(1),
-            height: '26',
+          tg.appendChild(svgEl('path', {
+            d: annularSectorPath(MCX, MCY, MR_TOP_IN - 4, MR_TOP_OUT + 6, 270 + mt.a0, 270 + mt.a1),
             fill: '#000000',
             'fill-opacity': '0'
           }));
-          sg.appendChild(svgEl('circle', {
-            cx: p.x.toFixed(1),
-            cy: p.y.toFixed(1),
-            r: p.r.toFixed(1),
-            fill: tintHex(cl.color, 0.22, [250, 247, 242]),
-            stroke: cl.color,
-            'stroke-width': '1.5',
-            class: 'rn-node-circle'
+          tg.appendChild(svgEl('path', {
+            d: annularSectorPath(MCX, MCY, MR_TOP_IN, MR_TOP_OUT, 270 + mt.a0, 270 + mt.a1),
+            fill: dom.color
           }));
-          const t = svgEl('text', {
-            x: (p.x + p.r + 8).toFixed(1),
-            y: (p.y + 4.2).toFixed(1),
-            'text-anchor': 'start',
-            fill: '#18150F',
-            'font-family': "'Source Serif 4', Georgia, serif",
-            'font-size': '12.4',
-            class: 'rn-sat-label'
-          });
-          t.textContent = sat.label;
-          sg.appendChild(t);
-          mNodeG.appendChild(sg);
+          mTopicG.appendChild(tg);
+          topicGroupEls[mt.t.id] = tg;
         });
+
+        // Mathematically bounded non-overlapping horizontal callout labels (>= 11.5px, x in 8..372)
+        const archPts = [];
+        for (let p = -49; p <= 49; p += 2) archPts.push(archPolar(MR_TOP_OUT + 3, p));
+        const splitK = Math.floor(n / 2);
+        const leftList = mTopics.slice(0, splitK);
+        const rightList = mTopics.slice(splitK);
+
+        function placeArchSide(items, isLeft) {
+          const ordered = isLeft ? items.slice().reverse() : items.slice();
+          const kCnt = ordered.length;
+          const ySlots = [];
+          for (let i = 0; i < kCnt; i++) {
+            ySlots.push(kCnt >= 3 ? (26 + i * 36) : (36 + i * 42));
+          }
+          ordered.forEach(function (mt, idx) {
+            const tg = topicGroupEls[mt.t.id];
+            const ap = archPolar(MR_TOP_OUT + 1.5, mt.pmid);
+            const ty = ySlots[idx];
+            const lines = wrapLabelLines(mt.t.label, 14);
+            const maxChars = lines.reduce(function (m, s) { return Math.max(m, s.length); }, 0);
+            const lw = maxChars * 6.55;
+            let elbowX, lx, anchor;
+            if (isLeft) {
+              let archBound = ap[0] - 8;
+              archPts.forEach(function (pt) {
+                if (pt[0] <= MCX && pt[1] <= ty + 15) archBound = Math.min(archBound, pt[0]);
+              });
+              elbowX = Math.min(ap[0] - 4, archBound - 8);
+              elbowX = Math.max(elbowX, 9 + lw + 4);
+              lx = elbowX - 4;
+              anchor = 'end';
+            } else {
+              let archBound = ap[0] + 8;
+              archPts.forEach(function (pt) {
+                if (pt[0] >= MCX && pt[1] <= ty + 15) archBound = Math.max(archBound, pt[0]);
+              });
+              elbowX = Math.max(ap[0] + 4, archBound + 8);
+              elbowX = Math.min(elbowX, 371 - lw - 4);
+              lx = elbowX + 4;
+              anchor = 'start';
+            }
+
+            const midR = archPolar(MR_TOP_OUT + 7, mt.pmid);
+            tg.appendChild(svgEl('polyline', {
+              points: ap[0].toFixed(1) + ',' + ap[1].toFixed(1) + ' ' + midR[0].toFixed(1) + ',' + midR[1].toFixed(1) + ' ' + elbowX.toFixed(1) + ',' + ty.toFixed(1),
+              fill: 'none',
+              stroke: dom.color,
+              'stroke-width': '1.05',
+              'stroke-opacity': '0.58'
+            }));
+            tg.appendChild(svgEl('rect', {
+              x: (isLeft ? lx - lw - 2 : lx - 2).toFixed(1),
+              y: (ty - 12).toFixed(1),
+              width: (lw + 6).toFixed(1),
+              height: (lines.length * 13 + 8).toFixed(1),
+              fill: '#000000',
+              'fill-opacity': '0'
+            }));
+
+            if (lines.length === 1) {
+              const tx = svgEl('text', {
+                x: lx.toFixed(1),
+                y: (ty + 3.8).toFixed(1),
+                'text-anchor': anchor,
+                fill: '#18150F',
+                'font-family': "'Source Serif 4', Georgia, serif",
+                'font-size': '11.8'
+              });
+              tx.textContent = lines[0];
+              tg.appendChild(tx);
+            } else {
+              const tx = svgEl('text', {
+                'text-anchor': anchor,
+                fill: '#18150F',
+                'font-family': "'Source Serif 4', Georgia, serif",
+                'font-size': '11.6'
+              });
+              const ts1 = svgEl('tspan', { x: lx.toFixed(1), y: (ty - 1.8).toFixed(1) });
+              ts1.textContent = lines[0];
+              const ts2 = svgEl('tspan', { x: lx.toFixed(1), y: (ty + 10.8).toFixed(1) });
+              ts2.textContent = lines[1];
+              tx.appendChild(ts1);
+              tx.appendChild(ts2);
+              tg.appendChild(tx);
+            }
+          });
+        }
+
+        placeArchSide(leftList, true);
+        placeArchSide(rightList, false);
 
         svgWrap.appendChild(mSvg);
         card.appendChild(svgWrap);
 
-        // Cross-Domain Couplings interactive chip row
-        const linkedRemoteIds = [];
-        const seenRemote = new Set();
-        data.ribbons.forEach(function (rb) {
-          const ma = nodeMeta[rb.source], mb = nodeMeta[rb.target];
-          if (!ma || !mb) return;
-          if (ma.clusterId === cl.id && mb.clusterId !== cl.id && !seenRemote.has(mb.id)) {
-            seenRemote.add(mb.id);
-            linkedRemoteIds.push(mb.id);
-          } else if (mb.clusterId === cl.id && ma.clusterId !== cl.id && !seenRemote.has(ma.id)) {
-            seenRemote.add(ma.id);
-            linkedRemoteIds.push(ma.id);
+        // 3. Interactive Cross-Domain Chords list (chips linked to the other 3 quarters)
+        const chordsBox = document.createElement('div');
+        chordsBox.className = 'cc-quarter-chords';
+        const chordsLbl = document.createElement('span');
+        chordsLbl.className = 'cc-quarter-chords-label';
+        chordsLbl.textContent = 'Cross-Domain Chords';
+        chordsBox.appendChild(chordsLbl);
+
+        const chipList = document.createElement('div');
+        chipList.className = 'cc-chord-chips';
+
+        const groupedRemote = [];
+        const remoteMap = {};
+        data.chords.forEach(function (ch, idx) {
+          const ts = topicMap[ch.source], tt = topicMap[ch.target];
+          if (!ts || !tt || ts.domainId === tt.domainId) return;
+          let localTopic = null, remoteTopic = null;
+          if (ts.domainId === dom.id) { localTopic = ts; remoteTopic = tt; }
+          else if (tt.domainId === dom.id) { localTopic = tt; remoteTopic = ts; }
+          if (!localTopic || !remoteTopic) return;
+          if (!remoteMap[remoteTopic.id]) {
+            remoteMap[remoteTopic.id] = { remote: remoteTopic, pairs: [] };
+            groupedRemote.push(remoteMap[remoteTopic.id]);
           }
+          remoteMap[remoteTopic.id].pairs.push({ idx: idx, localId: localTopic.id, localLabel: localTopic.label, desc: ch.desc });
         });
 
-        const coupBox = document.createElement('div');
-        coupBox.className = 'rn-mobile-couplings';
-        const coupLbl = document.createElement('span');
-        coupLbl.className = 'rn-couplings-label';
-        coupLbl.textContent = 'Cross-Domain Couplings';
-        coupBox.appendChild(coupLbl);
-
-        const chipRow = document.createElement('div');
-        chipRow.className = 'rn-couplings-chips';
-        linkedRemoteIds.forEach(function (rid) {
-          const rMeta = nodeMeta[rid];
+        groupedRemote.forEach(function (grp) {
+          const remoteTopic = grp.remote;
           const chip = document.createElement('button');
           chip.type = 'button';
-          chip.className = 'rn-coupling-chip';
-          chip.setAttribute('data-target-node', rid);
-          chip.setAttribute('data-target-cluster', rMeta.clusterId);
+          chip.className = 'cc-chord-chip';
+          chip.setAttribute('data-chord-idxs', grp.pairs.map(function (p) { return String(p.idx); }).join(','));
+          chip.setAttribute('data-local-topics', grp.pairs.map(function (p) { return p.localId; }).join(','));
+          chip.setAttribute('data-remote-topic', remoteTopic.id);
+          chip.setAttribute('data-remote-domain', remoteTopic.domainId);
+          chip.setAttribute('title', grp.pairs.map(function (p) {
+            return p.localLabel + ' ↔ ' + remoteTopic.label + ': ' + p.desc;
+          }).join(' | '));
+
           const dot = document.createElement('span');
-          dot.className = 'rn-chip-dot';
-          dot.style.background = rMeta.color;
+          dot.className = 'cc-chip-dot';
+          dot.style.background = remoteTopic.color;
           chip.appendChild(dot);
-          chip.appendChild(document.createTextNode(rMeta.label));
-          chipRow.appendChild(chip);
+          chip.appendChild(document.createTextNode(remoteTopic.label));
+          chipList.appendChild(chip);
         });
-        coupBox.appendChild(chipRow);
-        card.appendChild(coupBox);
+
+        chordsBox.appendChild(chipList);
+        card.appendChild(chordsBox);
         mobileStack.appendChild(card);
       });
 
       /* -----------------------------------------------------------------------
-         3. UNIFIED EGO-NETWORK & CLUSTER HIGHLIGHT INTERACTIVITY
+         3. UNIFIED DESKTOP & MOBILE INTERACTIVITY + DYNAMIC STATUS BAR
          ----------------------------------------------------------------------- */
-      const allNodeEls = wrapper.querySelectorAll('.rn-node');
-      const allArcEls = wrapper.querySelectorAll('.rn-arc-group');
-      const allIntraEls = wrapper.querySelectorAll('.rn-intra-edge');
-      const allRibbonEls = wrapper.querySelectorAll('.rn-ribbon');
-      const allChipEls = wrapper.querySelectorAll('.rn-coupling-chip');
+      const desktopDomains = desktopSvg.querySelectorAll('.cc-domain');
+      const desktopTopics = desktopSvg.querySelectorAll('.cc-topic');
+      const desktopRibbons = desktopSvg.querySelectorAll('.cc-ribbon');
+      const mobDomains = mobileStack.querySelectorAll('.cc-mob-domain');
+      const mobTopics = mobileStack.querySelectorAll('.cc-mob-topic');
+      const mobStubs = mobileStack.querySelectorAll('.cc-mob-stub');
+      const mobChips = mobileStack.querySelectorAll('.cc-chord-chip');
 
-      let pinnedSelection = null; // { type: 'node' | 'cluster', id: string }
+      let pinned = null; // { type: 'topic' | 'domain' | 'chord', id: string | number }
 
-      function renderDefaultStatus() {
-        statusBar.style.borderLeftColor = 'var(--muted)';
-        statusText.innerHTML = '';
+      function setStatus(color, lead, body) {
+        statusMain.innerHTML = '';
         const dot = document.createElement('span');
-        dot.className = 'rn-status-dot';
-        statusText.appendChild(dot);
+        dot.className = 'cc-status-dot';
+        if (color) dot.style.background = color;
+        statusMain.appendChild(dot);
+        if (lead) {
+          const st = document.createElement('strong');
+          st.textContent = lead;
+          statusMain.appendChild(st);
+        }
         const sp = document.createElement('span');
-        sp.textContent = 'Hover or tap any node to inspect cross-domain research coupling';
-        statusText.appendChild(sp);
+        sp.textContent = lead ? ('— ' + body) : body;
+        statusMain.appendChild(sp);
       }
 
-      function renderActiveStatus(color, titleText, domainText, detailText) {
-        statusBar.style.borderLeftColor = color;
-        statusText.innerHTML = '';
-        const dot = document.createElement('span');
-        dot.className = 'rn-status-dot';
-        dot.style.background = color;
-        statusText.appendChild(dot);
-        const st = document.createElement('strong');
-        st.textContent = titleText;
-        statusText.appendChild(st);
-        if (domainText) {
-          const dm = document.createElement('span');
-          dm.className = 'rn-status-domain';
-          dm.textContent = '· ' + domainText;
-          statusText.appendChild(dm);
+      function chipMatchesChordSet(el, chordSet) {
+        const parts = (el.getAttribute('data-chord-idxs') || '').split(',');
+        for (let i = 0; i < parts.length; i++) {
+          if (chordSet.has(parts[i])) return true;
         }
-        if (detailText) {
-          const dt = document.createElement('span');
-          dt.textContent = '— ' + detailText;
-          statusText.appendChild(dt);
-        }
+        return false;
       }
 
-      function clearVisualHighlight() {
-        wrapper.classList.toggle('has-selection', !!pinnedSelection);
-        allNodeEls.forEach(function (el) { el.classList.remove('rn-dimmed', 'rn-focus'); });
-        allArcEls.forEach(function (el) { el.classList.remove('rn-dimmed'); });
-        allIntraEls.forEach(function (el) { el.classList.remove('rn-dimmed', 'rn-active'); });
-        allRibbonEls.forEach(function (el) { el.classList.remove('rn-dimmed', 'rn-active'); });
-        allChipEls.forEach(function (el) { el.classList.remove('rn-dimmed', 'rn-chip-active'); });
-        renderDefaultStatus();
+      function clearAllHighlights() {
+        wrapper.classList.toggle('has-pin', !!pinned);
+        desktopDomains.forEach(function (el) { el.classList.remove('is-dimmed'); });
+        desktopTopics.forEach(function (el) { el.classList.remove('is-dimmed', 'is-focus'); });
+        desktopRibbons.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
+        mobDomains.forEach(function (el) { el.classList.remove('is-dimmed'); });
+        mobTopics.forEach(function (el) { el.classList.remove('is-dimmed', 'is-focus', 'is-pulse'); });
+        mobStubs.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
+        mobChips.forEach(function (el) { el.classList.remove('is-dimmed', 'is-active'); });
+        setStatus(null, null, DEFAULT_STATUS);
       }
 
-      function applyNodeHighlight(nid) {
-        const meta = nodeMeta[nid];
-        if (!meta) return;
-        wrapper.classList.toggle('has-selection', !!pinnedSelection);
+      function highlightTopic(tid) {
+        const t = topicMap[tid];
+        if (!t) return;
+        wrapper.classList.toggle('has-pin', !!pinned);
 
-        const neighbors = adjacency[nid] || new Set();
-        const activeClusters = new Set([meta.clusterId]);
-        neighbors.forEach(function (nb) { if (nodeMeta[nb]) activeClusters.add(nodeMeta[nb].clusterId); });
-
-        allNodeEls.forEach(function (el) {
-          const id = el.getAttribute('data-id');
-          const isSelf = id === nid;
-          const isNeighbor = neighbors.has(id);
-          el.classList.toggle('rn-focus', isSelf);
-          el.classList.toggle('rn-dimmed', !(isSelf || isNeighbor));
+        const partnerTopics = new Set([tid]);
+        const activeDomains = new Set([t.domainId]);
+        const activeChordIdxs = new Set();
+        t.incidents.forEach(function (inc) {
+          partnerTopics.add(inc.other);
+          activeDomains.add(topicMap[inc.other].domainId);
+          activeChordIdxs.add(String(inc.idx));
         });
 
-        allArcEls.forEach(function (el) {
-          el.classList.toggle('rn-dimmed', !activeClusters.has(el.getAttribute('data-cluster')));
+        desktopDomains.forEach(function (el) {
+          el.classList.toggle('is-dimmed', !activeDomains.has(el.getAttribute('data-domain')));
+        });
+        desktopTopics.forEach(function (el) {
+          const id = el.getAttribute('data-topic');
+          el.classList.toggle('is-focus', id === tid);
+          el.classList.toggle('is-dimmed', !partnerTopics.has(id));
+        });
+        desktopRibbons.forEach(function (el) {
+          const hit = activeChordIdxs.has(el.getAttribute('data-chord-idx'));
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
         });
 
-        allIntraEls.forEach(function (el) {
-          const hit = el.getAttribute('data-source') === nid || el.getAttribute('data-target') === nid;
-          el.classList.toggle('rn-active', hit);
-          el.classList.toggle('rn-dimmed', !hit);
+        mobDomains.forEach(function (el) {
+          el.classList.toggle('is-dimmed', !activeDomains.has(el.getAttribute('data-domain')));
+        });
+        mobTopics.forEach(function (el) {
+          const id = el.getAttribute('data-topic');
+          el.classList.toggle('is-focus', id === tid);
+          el.classList.toggle('is-dimmed', !partnerTopics.has(id));
+        });
+        mobStubs.forEach(function (el) {
+          const id = el.getAttribute('data-topic');
+          el.classList.toggle('is-active', id === tid);
+          el.classList.toggle('is-dimmed', !partnerTopics.has(id));
+        });
+        mobChips.forEach(function (el) {
+          const hit = chipMatchesChordSet(el, activeChordIdxs);
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
         });
 
-        allRibbonEls.forEach(function (el) {
-          const hit = el.getAttribute('data-source') === nid || el.getAttribute('data-target') === nid;
-          el.classList.toggle('rn-active', hit);
-          el.classList.toggle('rn-dimmed', !hit);
-        });
-
-        allChipEls.forEach(function (el) {
-          const tid = el.getAttribute('data-target-node');
-          const hit = tid === nid || neighbors.has(tid);
-          el.classList.toggle('rn-chip-active', tid === nid);
-          el.classList.toggle('rn-dimmed', !hit);
-        });
-
-        // Build concise connected topics summary (prioritizing cross-domain links first)
-        const crossLabels = [];
-        const localLabels = [];
-        neighbors.forEach(function (nb) {
-          const nm = nodeMeta[nb];
-          if (!nm) return;
-          if (nm.clusterId !== meta.clusterId) crossLabels.push(nm.label);
-          else localLabels.push(nm.label);
-        });
-        const summaryList = crossLabels.concat(localLabels).slice(0, 5);
-        const extra = (crossLabels.length + localLabels.length) - summaryList.length;
-        const detail = 'Coupled with: ' + summaryList.join(', ') + (extra > 0 ? ' (+' + extra + ' more)' : '');
-        renderActiveStatus(meta.color, meta.label, meta.clusterTitle, detail);
-      }
-
-      function applyClusterHighlight(cid) {
-        const cl = clusterMeta[cid];
-        if (!cl) return;
-        wrapper.classList.toggle('has-selection', !!pinnedSelection);
-
-        const activeNodes = new Set();
-        Object.keys(nodeMeta).forEach(function (nid) {
-          if (nodeMeta[nid].clusterId === cid) activeNodes.add(nid);
-        });
-        let crossCount = 0;
-        data.ribbons.forEach(function (rb) {
-          const ma = nodeMeta[rb.source], mb = nodeMeta[rb.target];
-          if (!ma || !mb) return;
-          if (ma.clusterId === cid) { activeNodes.add(mb.id); crossCount++; }
-          else if (mb.clusterId === cid) { activeNodes.add(ma.id); crossCount++; }
-        });
-
-        const activeClusters = new Set([cid]);
-        activeNodes.forEach(function (nid) { activeClusters.add(nodeMeta[nid].clusterId); });
-
-        allNodeEls.forEach(function (el) {
-          const id = el.getAttribute('data-id');
-          el.classList.toggle('rn-focus', nodeMeta[id] && nodeMeta[id].clusterId === cid);
-          el.classList.toggle('rn-dimmed', !activeNodes.has(id));
-        });
-
-        allArcEls.forEach(function (el) {
-          el.classList.toggle('rn-dimmed', !activeClusters.has(el.getAttribute('data-cluster')));
-        });
-
-        allIntraEls.forEach(function (el) {
-          const hit = el.getAttribute('data-cluster') === cid;
-          el.classList.toggle('rn-active', hit);
-          el.classList.toggle('rn-dimmed', !hit);
-        });
-
-        allRibbonEls.forEach(function (el) {
-          const hit = el.getAttribute('data-source-cluster') === cid || el.getAttribute('data-target-cluster') === cid;
-          el.classList.toggle('rn-active', hit);
-          el.classList.toggle('rn-dimmed', !hit);
-        });
-
-        allChipEls.forEach(function (el) {
-          const tid = el.getAttribute('data-target-node');
-          el.classList.toggle('rn-chip-active', false);
-          el.classList.toggle('rn-dimmed', !activeNodes.has(tid));
-        });
-
-        const topicCount = 1 + cl.satellites.length;
-        renderActiveStatus(cl.color, cl.title, null, topicCount + ' domain topics · ' + crossCount + ' cross-domain couplings');
-      }
-
-      function restorePinnedOrReset() {
-        if (!pinnedSelection) {
-          clearVisualHighlight();
-        } else if (pinnedSelection.type === 'node') {
-          applyNodeHighlight(pinnedSelection.id);
+        if (t.incidents.length === 1) {
+          const only = t.incidents[0];
+          setStatus(t.color, t.label + ' ↔ ' + topicMap[only.other].label, only.desc);
+        } else if (t.incidents.length === 2) {
+          const detail = t.incidents.map(function (inc) {
+            return topicMap[inc.other].label + ' (' + inc.desc + ')';
+          }).join(' · ');
+          setStatus(t.color, t.label, detail);
         } else {
-          applyClusterHighlight(pinnedSelection.id);
+          const partners = t.incidents.map(function (inc) { return topicMap[inc.other].label; });
+          setStatus(t.color, t.label + ' [' + t.domainTitle + ']', 'Coupled with: ' + partners.join(' · '));
         }
       }
 
-      // Hover & click/tap bindings on nodes
-      allNodeEls.forEach(function (el) {
-        const nid = el.getAttribute('data-id');
+      function highlightDomain(did) {
+        const dom = domainMap[did];
+        if (!dom) return;
+        wrapper.classList.toggle('has-pin', !!pinned);
+
+        const activeTopics = new Set();
+        const activeDomains = new Set([did]);
+        const activeChordIdxs = new Set();
+        dom.topics.forEach(function (t) { activeTopics.add(t.id); });
+
+        data.chords.forEach(function (ch, idx) {
+          const ts = topicMap[ch.source], tt = topicMap[ch.target];
+          if (!ts || !tt) return;
+          if (ts.domainId === did || tt.domainId === did) {
+            activeChordIdxs.add(String(idx));
+            activeTopics.add(ts.id);
+            activeTopics.add(tt.id);
+            activeDomains.add(ts.domainId);
+            activeDomains.add(tt.domainId);
+          }
+        });
+
+        desktopDomains.forEach(function (el) {
+          el.classList.toggle('is-dimmed', !activeDomains.has(el.getAttribute('data-domain')));
+        });
+        desktopTopics.forEach(function (el) {
+          const id = el.getAttribute('data-topic');
+          el.classList.toggle('is-focus', topicMap[id] && topicMap[id].domainId === did);
+          el.classList.toggle('is-dimmed', !activeTopics.has(id));
+        });
+        desktopRibbons.forEach(function (el) {
+          const hit = activeChordIdxs.has(el.getAttribute('data-chord-idx'));
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+
+        mobDomains.forEach(function (el) {
+          el.classList.toggle('is-dimmed', !activeDomains.has(el.getAttribute('data-domain')));
+        });
+        mobTopics.forEach(function (el) {
+          const id = el.getAttribute('data-topic');
+          el.classList.toggle('is-focus', topicMap[id] && topicMap[id].domainId === did);
+          el.classList.toggle('is-dimmed', !activeTopics.has(id));
+        });
+        mobStubs.forEach(function (el) {
+          const d = el.getAttribute('data-domain');
+          el.classList.toggle('is-active', d === did);
+          el.classList.toggle('is-dimmed', !activeTopics.has(el.getAttribute('data-topic')));
+        });
+        mobChips.forEach(function (el) {
+          const hit = chipMatchesChordSet(el, activeChordIdxs);
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+
+        setStatus(dom.color, dom.title, dom.topics.length + ' sub-topics · ' + activeChordIdxs.size + ' multidisciplinary chord couplings');
+      }
+
+      function highlightChord(cIdx) {
+        const ch = data.chords[cIdx];
+        if (!ch) return;
+        const ts = topicMap[ch.source], tt = topicMap[ch.target];
+        if (!ts || !tt) return;
+        wrapper.classList.toggle('has-pin', !!pinned);
+
+        const idxStr = String(cIdx);
+        const ends = new Set([ts.id, tt.id]);
+        const doms = new Set([ts.domainId, tt.domainId]);
+
+        desktopDomains.forEach(function (el) {
+          el.classList.toggle('is-dimmed', !doms.has(el.getAttribute('data-domain')));
+        });
+        desktopTopics.forEach(function (el) {
+          const hit = ends.has(el.getAttribute('data-topic'));
+          el.classList.toggle('is-focus', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+        desktopRibbons.forEach(function (el) {
+          const hit = el.getAttribute('data-chord-idx') === idxStr;
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+
+        mobDomains.forEach(function (el) {
+          el.classList.toggle('is-dimmed', !doms.has(el.getAttribute('data-domain')));
+        });
+        mobTopics.forEach(function (el) {
+          const hit = ends.has(el.getAttribute('data-topic'));
+          el.classList.toggle('is-focus', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+        mobStubs.forEach(function (el) {
+          const hit = ends.has(el.getAttribute('data-topic'));
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+        const singleSet = new Set([idxStr]);
+        mobChips.forEach(function (el) {
+          const hit = chipMatchesChordSet(el, singleSet);
+          el.classList.toggle('is-active', hit);
+          el.classList.toggle('is-dimmed', !hit);
+        });
+
+        setStatus(ts.color, ts.label + ' ↔ ' + tt.label, ch.desc);
+      }
+
+      function bindInteractive(el, type, getId, applyFn) {
         el.addEventListener('mouseenter', function () {
-          if (!pinnedSelection) applyNodeHighlight(nid);
+          if (!pinned) applyFn(getId());
         });
         el.addEventListener('mouseleave', function () {
-          if (!pinnedSelection) clearVisualHighlight();
+          if (!pinned) clearAllHighlights();
         });
         el.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (pinnedSelection && pinnedSelection.type === 'node' && pinnedSelection.id === nid) {
-            pinnedSelection = null;
-            clearVisualHighlight();
+          const id = getId();
+          if (pinned && pinned.type === type && pinned.id === id) {
+            pinned = null;
+            clearAllHighlights();
           } else {
-            pinnedSelection = { type: 'node', id: nid };
-            applyNodeHighlight(nid);
-          }
-        });
-        el.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            el.dispatchEvent(new MouseEvent('click', { bubbles: false }));
-          }
-        });
-      });
-
-      // Cluster perimeter arc, desktop corner title & mobile card header bindings
-      function bindClusterTrigger(el) {
-        const cid = el.getAttribute('data-cluster');
-        if (!cid) return;
-        el.addEventListener('click', function (e) {
-          e.stopPropagation();
-          if (pinnedSelection && pinnedSelection.type === 'cluster' && pinnedSelection.id === cid) {
-            pinnedSelection = null;
-            clearVisualHighlight();
-          } else {
-            pinnedSelection = { type: 'cluster', id: cid };
-            applyClusterHighlight(cid);
+            pinned = { type: type, id: id };
+            applyFn(id);
           }
         });
         el.addEventListener('keydown', function (e) {
@@ -1880,44 +1970,78 @@
           }
         });
       }
-      allArcEls.forEach(bindClusterTrigger);
-      wrapper.querySelectorAll('.rn-mobile-card-head').forEach(bindClusterTrigger);
 
-      // Mobile cross-domain coupling chip: smooth scroll to target cluster & highlight target node
-      allChipEls.forEach(function (chip) {
+      desktopTopics.forEach(function (el) {
+        bindInteractive(el, 'topic', function () { return el.getAttribute('data-topic'); }, highlightTopic);
+      });
+      mobTopics.forEach(function (el) {
+        bindInteractive(el, 'topic', function () { return el.getAttribute('data-topic'); }, highlightTopic);
+      });
+      desktopDomains.forEach(function (el) {
+        bindInteractive(el, 'domain', function () { return el.getAttribute('data-domain'); }, highlightDomain);
+      });
+      wrapper.querySelectorAll('.cc-quarter-head').forEach(function (el) {
+        bindInteractive(el, 'domain', function () { return el.getAttribute('data-domain'); }, highlightDomain);
+      });
+      desktopRibbons.forEach(function (el) {
+        bindInteractive(el, 'chord', function () { return Number(el.getAttribute('data-chord-idx')); }, highlightChord);
+      });
+
+      // Mobile cross-domain chip tap: smooth scroll to target quarter-circle card & briefly highlight linked topic arc
+      let pulseTimer = null;
+      mobChips.forEach(function (chip) {
         chip.addEventListener('click', function (e) {
           e.stopPropagation();
-          const targetNode = chip.getAttribute('data-target-node');
-          const targetCluster = chip.getAttribute('data-target-cluster');
-          pinnedSelection = { type: 'node', id: targetNode };
-          applyNodeHighlight(targetNode);
-          const targetCard = document.getElementById('rn-card-' + targetCluster);
+          const remoteTopic = chip.getAttribute('data-remote-topic');
+          const remoteDomain = chip.getAttribute('data-remote-domain');
+          const idxs = (chip.getAttribute('data-chord-idxs') || '').split(',').map(Number);
+          const locals = (chip.getAttribute('data-local-topics') || '').split(',');
+          let chosenIdx = idxs[0];
+          if (pinned && pinned.type === 'topic') {
+            const matchPos = locals.indexOf(String(pinned.id));
+            if (matchPos >= 0 && idxs[matchPos] !== undefined) chosenIdx = idxs[matchPos];
+          }
+          pinned = { type: 'topic', id: remoteTopic };
+          highlightTopic(remoteTopic);
+          const ch = data.chords[chosenIdx];
+          if (ch) {
+            const ts = topicMap[ch.source], tt = topicMap[ch.target];
+            setStatus(topicMap[remoteTopic].color, ts.label + ' ↔ ' + tt.label, ch.desc);
+          }
+          mobTopics.forEach(function (el) {
+            el.classList.toggle('is-pulse', el.getAttribute('data-topic') === remoteTopic);
+          });
+          if (pulseTimer) clearTimeout(pulseTimer);
+          pulseTimer = setTimeout(function () {
+            mobTopics.forEach(function (el) { el.classList.remove('is-pulse'); });
+          }, 1500);
+          const targetCard = document.getElementById('cc-card-' + remoteDomain);
           if (targetCard) {
             targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         });
       });
 
-      // Reset on empty background click, Reset button, or Escape key
-      wrapper.querySelectorAll('.rn-bg-hit').forEach(function (bg) {
+      // Empty background click, Reset button, or Escape key clears selection
+      wrapper.querySelectorAll('.cc-bg-hit').forEach(function (bg) {
         bg.addEventListener('click', function () {
-          pinnedSelection = null;
-          clearVisualHighlight();
+          pinned = null;
+          clearAllHighlights();
         });
       });
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
-          pinnedSelection = null;
-          clearVisualHighlight();
+          pinned = null;
+          clearAllHighlights();
         });
       }
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && pinnedSelection) {
-          pinnedSelection = null;
-          restorePinnedOrReset();
+        if (e.key === 'Escape' && pinned) {
+          pinned = null;
+          clearAllHighlights();
         }
       });
-    })(RESEARCH_NETWORK_DATA);
+    })(CIRCOS_RESEARCH_DATA);
   </script>
   <script>
     (function () {
