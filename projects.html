@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R&D Projects — Bruno Storti</title>
+  <meta name="description" content="Chronological R&amp;D project timeline of Bruno A. Storti, PhD — spanning ML-based FE² composite micromechanics, laser-assisted AFP radiative-conductive FEM, conformal cooling topology optimization, Chimera overset HPC algorithms, and aerodynamic CFD." />
+  <title>R&amp;D Projects — Bruno A. Storti</title>
+  <link rel="icon" type="image/png" href="./images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css" />
   <style>
     :root {
       /* FLAG TO TOGGLE PARTNER LOGOS: Set to 'flex' to activate, or 'none' to deactivate */
-      --show-partner-logos: none; 
+      --show-partner-logos: none;
+      /* FLAG TO TOGGLE VISIT COUNTER: Set to 'inline-flex' to activate, or 'none' to deactivate */
+      --show-visit-counter: none;
 
       --cream:     #f5f0e8;
       --paper:     #faf7f2;
@@ -53,15 +58,24 @@
     .nav-logo span { color: var(--sand); }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--hero-mut); text-decoration: none; padding: 1.35rem 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
-    .nav-links a:hover { color: var(--sand); border-color: var(--sand); }
+    .nav-links a:hover, .nav-links a.active { color: var(--sand); border-color: var(--sand); }
+    .mobile-only { display: none; }
 
     /* PAGE HERO */
     .page-hero { background: var(--hero-bg); padding: 3.5rem 4rem 3rem; border-bottom: 3px solid var(--accent); }
     .page-hero-kicker { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sand); margin-bottom: .8rem; }
     .page-hero-kicker a { color: var(--hero-mut); text-decoration: none; }
     .page-hero-kicker a:hover { color: var(--sand); }
-    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3.2rem); color: var(--hero-text); font-weight: 400; line-height: 1.15; max-width: 24ch; margin-bottom: 1rem; }
-    .page-hero p { color: var(--hero-mut); max-width: 60ch; font-size: 1.05rem; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3.2rem); color: var(--hero-text); font-weight: 400; line-height: 1.15; max-width: 24ch; margin-bottom: 1rem; text-align: left; }
+    .page-hero p {
+      color: var(--hero-mut);
+      max-width: 60ch;
+      font-size: 1.05rem;
+      text-align: justify;
+      -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+      hyphens: auto;
+    }
 
     /* MAIN CONTAINER */
     .project-body { max-width: 1000px; margin: 0 auto; padding: 4rem; }
@@ -70,30 +84,39 @@
     .timeline-wrap { border-left: 2px solid var(--rule); margin-left: 1rem; padding-left: 3rem; display: flex; flex-direction: column; gap: 4rem; position: relative; }
     .timeline-item { position: relative; display: flex; flex-direction: column; color: inherit; border-bottom: 1px solid var(--rule); padding-bottom: 3rem; }
     .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
-    
+
     /* Timeline Node */
     .timeline-item::before { content: ''; position: absolute; left: -3rem; top: 0.5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); transform: translateX(-50%); transition: background 0.3s, transform 0.3s; z-index: 2; }
     .timeline-item:hover::before { background: var(--accent); transform: translateX(-50%) scale(1.3); }
-    
+
     /* Summary Section */
     .timeline-summary { display: flex; gap: 2.5rem; align-items: flex-start; }
-    
+
     /* Image Thumbnail */
     .timeline-img-wrap { width: 220px; aspect-ratio: 4/3; flex-shrink: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--cream); border-radius: 6px; }
     .timeline-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%); transition: transform 0.5s, filter 0.5s; display: block; }
     .timeline-item:hover .timeline-img { transform: scale(1.05); filter: grayscale(0%); }
-    
+
     /* Summary Text */
     .timeline-content { display: flex; flex-direction: column; justify-content: center; flex: 1; }
     .timeline-year { font-family: 'JetBrains Mono', monospace; font-size: .65rem; letter-spacing: .15em; color: var(--accent); margin-bottom: .4rem; display: flex; align-items: center; }
     .proj-flag { font-size: 1.1rem; border-radius: 2px; margin-left: 8px; letter-spacing: normal; }
-    .port-item-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); font-weight: 400; margin-bottom: .5rem; }
+    .port-item-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); font-weight: 400; margin-bottom: .5rem; text-align: left; }
     .port-item-tags { display: flex; flex-wrap: wrap; gap: .32rem; margin-bottom: .8rem; }
     .port-tag { font-family: 'JetBrains Mono', monospace; font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; background: var(--tag-bg); color: var(--muted); padding: .18rem .48rem; border: 1px solid var(--rule); }
-    
-    /* Desc adjusted to remove bottom margin so logos fit tightly below */
-    .port-item-desc { font-size: .95rem; color: var(--ink2); line-height: 1.65; margin-bottom: 0.6rem; text-align: justify; }
-    
+
+    /* Desc justified with auto-hyphenation */
+    .port-item-desc {
+      font-size: .95rem;
+      color: var(--ink2);
+      line-height: 1.65;
+      margin-bottom: 0.6rem;
+      text-align: justify;
+      -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+      hyphens: auto;
+    }
+
     /* COMPACT INLINE PARTNER LOGOS */
     .partner-inline-logos { display: var(--show-partner-logos); gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
     .partner-logo-compact { height: 24px; object-fit: contain; filter: grayscale(100%) opacity(60%); transition: filter 0.3s; }
@@ -106,58 +129,107 @@
     /* EXTENDED SECTION */
     .timeline-extended { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease-out; }
     .timeline-item.expanded .timeline-extended { grid-template-rows: 1fr; }
-    
+
     .extended-inner { overflow: hidden; padding-top: 0; transition: padding 0.4s ease-out; }
     .timeline-item.expanded .extended-inner { padding-top: 2rem; }
-    
-    .extended-inner h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.8rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin-top: 1.5rem; }
+
+    .extended-inner h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.8rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin-top: 1.5rem; text-align: left; }
     .extended-inner h4:first-child { margin-top: 0; }
-    .extended-inner p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.7; text-align: justify; }
-    
+    .extended-inner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      text-align: justify;
+      -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+      hyphens: auto;
+    }
+
     /* Expanded Gallery - Swipeable Row (Supports Images & Videos) */
-    .mini-gallery { 
-      display: flex; 
-      flex-wrap: nowrap; 
-      overflow-x: auto; 
-      gap: 12px; 
-      margin-bottom: 1.5rem; 
-      padding-bottom: 10px; 
+    .mini-gallery {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 10px;
       scroll-behavior: smooth;
     }
-    
-    .mini-gallery a, 
-    .mini-gallery video { 
-      flex: 0 0 160px; 
-      aspect-ratio: 4/3; 
-      overflow: hidden; 
-      border-radius: 4px; 
-      border: 1px solid var(--rule); 
+
+    .mini-gallery a {
+      position: relative;
+      flex: 0 0 160px;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
       background: var(--cream);
       cursor: pointer;
-    }
-    
-    .mini-gallery img, 
-    .mini-gallery video { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
-      transition: transform 0.3s; 
-    }
-    
-    .mini-gallery a:hover img,
-    .mini-gallery video:hover { 
-      transform: scale(1.1); 
+      display: block;
     }
 
-    /* Expanded Links */
-    .resource-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .mini-gallery img,
+    .mini-gallery video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+      display: block;
+    }
+
+    .mini-gallery a:hover img,
+    .mini-gallery a:hover video {
+      transform: scale(1.08);
+    }
+
+    /* Subtle Editorial Play Badge on Video Thumbnails */
+    .mini-gallery a.video-thumb::after {
+      content: '▶ VIDEO';
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(24, 21, 15, 0.82);
+      color: var(--hero-text);
+      border: 1px solid rgba(200, 153, 122, 0.55);
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.52rem;
+      letter-spacing: 0.12em;
+      line-height: 1.3;
+      pointer-events: none;
+      z-index: 3;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .mini-gallery a.video-thumb:hover::after {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Expanded Links & Status Badge */
+    .resource-links { display: flex; gap: 1rem 1.4rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
     .resource-links a { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--accent2); text-decoration: none; border-bottom: 1px dotted var(--accent2); transition: color 0.2s; }
     .resource-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      padding: .3rem .75rem;
+    }
 
     /* FOOTER */
-    footer { background: var(--hero-bg); border-top: 1px solid rgba(255,255,255,.07); padding: 1.8rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+    footer { background: var(--hero-bg); border-top: 1px solid rgba(255,255,255,.07); padding: 1.8rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
     .footer-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--hero-text); }
     .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--hero-mut); letter-spacing: .1em; }
+    .footer-visits { display: var(--show-visit-counter); align-items: center; gap: .35rem; font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--hero-mut); letter-spacing: .1em; }
+    .footer-visits:empty { display: none; }
     .footer-top { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: var(--hero-mut); text-decoration: none; transition: color .2s; }
     .footer-top:hover { color: var(--sand); }
 
@@ -166,8 +238,23 @@
     .fade.visible { opacity: 1; transform: none; }
 
     @media (max-width: 960px) {
-      nav { padding: 0 1.5rem; }
-      .nav-links { display: none; }
+      .nav-logo { display: none; }
+      .mobile-only { display: inline-block; }
+      nav { padding: 0; justify-content: flex-start; }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        gap: 1.5rem;
+        padding: 1rem 1.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { padding: 0.2rem 0; white-space: nowrap; }
+
       .page-hero { padding: 2.5rem 1.5rem 2rem; }
       .project-body { padding: 2.5rem 1.5rem; }
       .timeline-wrap { margin-left: .5rem; padding-left: 2rem; gap: 3rem; }
@@ -180,14 +267,15 @@
 </head>
 <body>
 
-  <div class="top-rule"></div>
+  <div class="top-rule" id="top"></div>
 
   <nav>
     <a href="index.html" class="nav-logo">Bruno <span>Storti</span></a>
     <ul class="nav-links">
+      <li class="mobile-only"><a href="index.html">Home</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#skills">Skills</a></li>
-      <li><a href="index.html#portfolio">R&D Projects</a></li>
+      <li><a href="projects.html" class="active">R&amp;D Projects</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
@@ -195,29 +283,65 @@
 
   <header class="page-hero">
     <p class="page-hero-kicker">← <a href="index.html">Home</a> &nbsp;/&nbsp; Complete Portfolio</p>
-    <h1>R&D Projects Timeline</h1>
-    <p>A comprehensive look at my engineering and research trajectory, from undergraduate prototypes to doctoral and postdoctoral HPC simulations across France and Spain.</p>
+    <h1>R&amp;D Projects Timeline</h1>
+    <p>A chronological record of my computational engineering and R&amp;D trajectory, from aerodynamic CFD prototypes and finite element machine design to doctoral and postdoctoral HPC frameworks across Argentina, France, and Spain.</p>
   </header>
 
   <main class="project-body">
     <div class="timeline-wrap fade">
-      
+
+      <!-- 1. FE2 SURROGATE MODELS (2026 - present) -->
+      <div class="timeline-item" id="proj-fe2">
+        <div class="timeline-summary">
+          <div class="timeline-img-wrap">
+            <img src="./images/fe2.png" alt="3D periodic composite RVE mesh for FE² surrogate modeling" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">2026 — present <span class="fi fi-es proj-flag" title="Spain"></span></span>
+            <h3 class="port-item-title">Machine Learning-Based FE² Surrogate Models for Composites</h3>
+            <div class="port-item-tags"><span class="port-tag">Machine Learning</span><span class="port-tag">Micromechanics</span><span class="port-tag">Multiscale FE²</span><span class="port-tag">RVE</span><span class="port-tag">RNN</span></div>
+            <p class="port-item-desc">Recurrent neural network surrogate modeling trained on high-fidelity micromechanical RVE simulations to accelerate nonlinear multiscale FE² analyses of composite structures.</p>
+
+            <button class="expand-btn">Read more ↓</button>
+          </div>
+        </div>
+        <div class="timeline-extended">
+          <div class="extended-inner">
+            <h4>Abstract &amp; Details</h4>
+            <p>Conducted at the International Center for Numerical Methods in Engineering (CIMNE, Barcelona), this ongoing research develops data-driven constitutive surrogates for two-scale FE² finite element analysis of heterogeneous composite materials. High-fidelity Representative Volume Element (RVE) finite element homogenizations under non-proportional, multi-axial strain trajectories are used to train Recurrent Neural Network (RNN) architectures capable of capturing history-dependent inelasticity and damage evolution, replacing costly nested RVE solves at macroscale Gauss points while preserving micromechanical accuracy.</p>
+
+            <h4>Media Gallery</h4>
+            <div class="mini-gallery">
+              <a href="./images/fe2.png" class="glightbox" data-gallery="proj-fe2" data-title="3D periodic Representative Volume Element (RVE) finite element discretization of a unidirectional fiber-reinforced composite used for computational homogenization and RNN surrogate training.">
+                <img src="./images/fe2.png" alt="3D periodic Representative Volume Element finite element mesh of unidirectional fiber-reinforced composite" loading="lazy" />
+              </a>
+            </div>
+
+            <h4>Status</h4>
+            <div class="resource-links">
+              <span class="status-pill">Ongoing Research — Manuscript in Preparation (CIMNE, Barcelona)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MATCH II (2023 - 2025) -->
       <div class="timeline-item" id="proj-match">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/matchiib.png" alt="MATCH II" class="timeline-img">
+            <img src="./images/matchiib.png" alt="3D thermal field during laser-assisted AFP consolidation in MATCH II" class="timeline-img" />
           </div>
           <div class="timeline-content">
             <span class="timeline-year">2023 — 2025 <span class="fi fi-fr proj-flag" title="France"></span></span>
-            <h3 class="port-item-title">MATCH II: Advanced Manufacturing of High-performance Thermoplastic Composites</h3>
-            <div class="port-item-tags"><span class="port-tag">Composites</span><span class="port-tag">AFP Process</span><span class="port-tag">Multiscale</span><span class="port-tag">Multiscale</span><span class="port-tag">HPC</span></div>
-            <p class="port-item-desc">Radiative–conductive 2D & 3D microscale thermal FEM modeling with experimental validation for the Automated Fiber Placement (AFP) process.</p>
-            
+            <h3 class="port-item-title">MATCH II: Advanced Manufacturing of High-Performance Thermoplastic Composites</h3>
+            <div class="port-item-tags"><span class="port-tag">Composites</span><span class="port-tag">AFP Process</span><span class="port-tag">Multiscale</span><span class="port-tag">Radiative Transfer</span><span class="port-tag">HPC</span></div>
+            <p class="port-item-desc">Radiative–conductive 2D &amp; 3D microscale thermal FEM modeling with experimental validation for the Automated Fiber Placement (AFP) process.</p>
+
             <div class="partner-inline-logos">
-              <img src="./images/lten.bmp" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université">
-              <img src="./images/cnrs.png" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université">
-              <img src="./images/nantesuniversite.png" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université">
-              <img src="./images/irt.jpg" alt="IRT Jules Verne" class="partner-logo-compact" title="IRT Jules Verne">
+              <img src="./images/logos/lten.png" alt="LTEN" class="partner-logo-compact" title="LTEN — Laboratoire de Thermique et Énergie de Nantes" />
+              <img src="./images/logos/cnrs.png" alt="CNRS" class="partner-logo-compact" title="CNRS" />
+              <img src="./images/logos/nantesuniversite.png" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université" />
+              <img src="./images/logos/irt.jpg" alt="IRT Jules Verne" class="partner-logo-compact" title="IRT Jules Verne" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -225,111 +349,119 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>During my postdoctoral fellowship at Nantes Université, funded by the Institut de Recherche Technologique (IRT) Jules Verne, I worked on the Manufacturing of Advanced Thermoplastic Composites with High Thickness II (MATCH II) project. My main tasks included adapting a radiative heat transfer FEM code for the AFP process in an HPC environment, creating 2D macroscale thermal modeling of a lab-scale setup, and developing a 3D multiscale Eulerian FEM framework for in-situ consolidation modeling. I also implemented an ALE+Active–Inactive elements approach to accurately simulate roller displacement.</p>
+            <h4>Abstract &amp; Details</h4>
+            <p>During my postdoctoral fellowship at LTEN (CNRS–Nantes Université), funded by the Institut de Recherche Technologique (IRT) Jules Verne, I contributed to the Manufacturing of Advanced Thermoplastic Composites with High Thickness II (MATCH II) project. Key developments included parallelizing a 3D Radiative Transfer Equation (RTE) FEM solver for fiber-scale laser–matter interaction on HPC clusters, building 2D coupled radiative–conductive macroscale models validated against an instrumented lab-scale laser-assisted AFP bench, and formulating a 3D multiscale Eulerian FEM framework with an ALE and active–inactive element scheme to simulate roller compaction and in-situ thermoplastic tape consolidation.</p>
 
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="./images/matchii/amatch1.jpg" class="glightbox" data-gallery="proj-match" data-title="Mesh Topology">
-                <img src="./images/matchii/amatch1.jpg" alt="Mesh Topology">
+              <a href="./images/matchii/amatch1.jpg" class="glightbox" data-gallery="proj-match" data-title="Schematic of the instrumented lab-scale laser-assisted AFP experimental bench showing pull/rotation rollers, NIR laser beam incidence (α), moving and fixed thermocouples (TC1–TC3), and water-regulated heated frame.">
+                <img src="./images/matchii/amatch1.jpg" alt="Schematic of instrumented lab-scale laser-assisted AFP experimental bench" loading="lazy" />
               </a>
-              <a href="./images/matchii/output2.mp4" class="glightbox" data-gallery="proj-match" data-title="Simulation Video">
-                <video src="./images/matchii/output2.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/matchii/output2.mp4" class="glightbox video-thumb" data-gallery="proj-match" data-title="Transient coupled radiative–conductive FEM simulation of laser-assisted AFP heating across roller thermocouple angular positions and thermoplastic composite substrate (Composites Part A, 2026).">
+                <video src="./images/matchii/output2.mp4" poster="./images/matchii/posters/output2.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/matchii/amatch2.jpg" class="glightbox" data-gallery="proj-match" data-title="Velocity Fields">
-                <img src="./images/matchii/amatch2.jpg" alt="Velocity Fields">
+              <a href="./images/matchii/amatch2.jpg" class="glightbox" data-gallery="proj-match" data-title="Experimental lab-scale AFP bench at LTEN: (a) instrumented compaction roller, NIR laser diode optics, and heated interpulse frame; (b) composite tape pulling mechanism detail.">
+                <img src="./images/matchii/amatch2.jpg" alt="Photographs of lab-scale laser-assisted AFP experimental bench and tape pulling mechanism" loading="lazy" />
               </a>
-              <a href="./images/matchii/amatch3.jpg" class="glightbox" data-gallery="proj-match" data-title="Velocity Fields">
-                <img src="./images/matchii/amatch3.jpg" alt="Velocity Fields">
+              <a href="./images/matchii/amatch3.jpg" class="glightbox" data-gallery="proj-match" data-title="Geometric parametrization of the AFP nip-point consolidation region illustrating roller thermocouple sweep angles (γ = 0°–50°) and NIR laser incidence angles (α = 67.5°–75.0°).">
+                <img src="./images/matchii/amatch3.jpg" alt="Geometric parametrization of AFP roller-tape nip region and laser incidence angles" loading="lazy" />
               </a>
-              <a href="./images/matchii/amatch4.jpg" class="glightbox" data-gallery="proj-match" data-title="Velocity Fields">
-                <img src="./images/matchii/amatch4.jpg" alt="Velocity Fields">
+              <a href="./images/matchii/amatch4.jpg" class="glightbox" data-gallery="proj-match" data-title="Coupled boundary-value problem formulation: (a) radiative domain (Ωʳ) with collimated laser beam input and specularly reflecting cavity boundaries; (b) conductive thermal domain (Ωᶜ) across roller, tape, and tool.">
+                <img src="./images/matchii/amatch4.jpg" alt="Radiative and conductive computational domains and boundary conditions for AFP modeling" loading="lazy" />
+              </a>
+              <a href="./images/matchii/amatch5.jpg" class="glightbox" data-gallery="proj-match" data-title="Finite element discretization of the AFP nip zone: (a) coupled radiative and conductive meshes and (b) boundary-layer mesh refinement across the roller–tape–air interface.">
+                <img src="./images/matchii/amatch5.jpg" alt="Finite element mesh detail at the AFP roller-tape-air interface" loading="lazy" />
+              </a>
+              <a href="./images/matchii/amatch6.jpg" class="glightbox" data-gallery="proj-match" data-title="Experimental vs. coupled radiative–conductive FEM validation of transient temperature evolution ΔT(t) across thermocouple positions (γ = 0°–50°) and laser angles (α = 67.5°–75.0°).">
+                <img src="./images/matchii/amatch6.jpg" alt="Experimental versus numerical FEM temperature profiles across laser angles and thermocouple positions" loading="lazy" />
               </a>
             </div>
-            
+
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="https://doi.org/10.1016/j.compositesa.2026.109647">View Publication / DOI →</a>
-              <a href="https://www.irt-jules-verne.fr/en/projets/solutions-for-the-manufacturing-of-thick-thermoplastic-composite-parts/">Link to Project Webpage →</a>
-              <a href="https://mrforum.com/product/9781644903599-67/"> ESAFORM Conference Communication →</a>
-              <a href="https://doi.org/10.25855/SFT2025-109"> SFT Conference Communication →</a>
+              <a href="https://doi.org/10.1016/j.compositesa.2026.109647" target="_blank" rel="noopener noreferrer">DOI: Composites Part A (2026) →</a>
+              <a href="https://www.irt-jules-verne.fr/en/projets/solutions-for-the-manufacturing-of-thick-thermoplastic-composite-parts/" target="_blank" rel="noopener noreferrer">IRT Jules Verne Project Webpage →</a>
+              <a href="https://doi.org/10.21741/9781644903599-67" target="_blank" rel="noopener noreferrer">DOI: ESAFORM 2025 →</a>
+              <a href="https://doi.org/10.25855/SFT2025-109" target="_blank" rel="noopener noreferrer">DOI: SFT 2025 →</a>
+              <a href="https://doi.org/10.60691/yj56-np80" target="_blank" rel="noopener noreferrer">DOI: ECCM 21 (2024) →</a>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 3. SAMFAST (2021 - 2023) -->
       <div class="timeline-item" id="proj-samfast">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/samfast.png" alt="SAMFAST" class="timeline-img">
+            <img src="./images/samfast.png" alt="Additively manufactured composite injection mold with conformal cooling channels" class="timeline-img" />
           </div>
           <div class="timeline-content">
             <span class="timeline-year">2021 — 2023 <span class="fi fi-fr proj-flag" title="France"></span></span>
             <h3 class="port-item-title">SAMFAST: Additive Manufacturing of Composite Injection Molds</h3>
             <div class="port-item-tags"><span class="port-tag">3D Printing</span><span class="port-tag">Topology Opt.</span><span class="port-tag">Injection Molding</span><span class="port-tag">Conformal Cooling</span><span class="port-tag">3D FEM</span></div>
-            <p class="port-item-desc">High-fidelity 3D FEM modeling of heat transfer and 3D cooling channel optimization using a stochastic approach and overset mesh FEM strategy.</p>
-            
-           <div class="partner-inline-logos">
-              <img src="./images/lten.bmp" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université">
-              <img src="./images/nantesuniversite.png" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université">
-              <img src="./images/cnrs.png" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université">
-           </div>
+            <p class="port-item-desc">High-fidelity 3D FEM modeling of cyclic heat transfer and 3D conformal cooling channel optimization using stochastic algorithms and an overset-mesh FEM strategy.</p>
+
+            <div class="partner-inline-logos">
+              <img src="./images/logos/lten.png" alt="LTEN" class="partner-logo-compact" title="LTEN — Laboratoire de Thermique et Énergie de Nantes" />
+              <img src="./images/logos/nantesuniversite.png" alt="Nantes Université" class="partner-logo-compact" title="Nantes Université" />
+              <img src="./images/logos/cnrs.png" alt="CNRS" class="partner-logo-compact" title="CNRS" />
+            </div>
 
             <button class="expand-btn">Read more ↓</button>
           </div>
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>Funded by the Banque Publique d'Investissement (BPI) of France, the SAMFAST project focused on the rapid additive manufacturing of plastic injection mold inserts. My research centered on 1D transient heat transfer analysis to compare cooling times in steel and thermoplastic molds. I utilized an overset mesh FEM strategy to entirely eliminate the need for remeshing during the optimization phase, and performed multi-material topology optimization to significantly enhance thermal performance.</p>
+            <h4>Abstract &amp; Details</h4>
+            <p>Funded by Bpifrance, the SAMFAST project investigated rapid additive manufacturing of short-fiber thermoplastic composite injection mold inserts. Because polymer-matrix tooling exhibits substantially lower thermal conductivity than conventional tool steel, my work quantified multi-cycle transient thermal response across 1D, 2D, and full 3D mold assemblies. Using a remeshing-free overset-mesh FEM framework coupled with stochastic 3D geometric optimization and multi-material topology optimization, we designed conformal cooling architectures and conductive inserts that mitigate cycle-to-cycle heat accumulation and homogenize cavity surface temperatures.</p>
 
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="./images/samfast.png" class="glightbox" data-gallery="proj-samfast" data-title="Mesh Topology">
-                <img src="./images/samfast.png" alt="Mesh Topology">
+              <a href="./images/samfast.png" class="glightbox" data-gallery="proj-samfast" data-title="3D cutaway of an additively manufactured composite injection mold insert illustrating the tetrahedral background FEM mesh and internal 3D overset conformal cooling channels.">
+                <img src="./images/samfast.png" alt="3D cutaway FEM mesh of composite injection mold with internal conformal cooling channels" loading="lazy" />
               </a>
-              <a href="./images/samfast/01_FULLMOLD-STEEL.mp4" class="glightbox" data-gallery="proj-samfast" data-title="Simulation Video">
-                <video src="./images/samfast/01_FULLMOLD-STEEL.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/samfast/01_FULLMOLD-STEEL.mp4" class="glightbox video-thumb" data-gallery="proj-samfast" data-title="Full 3D transient FEM cyclic injection molding simulation in a conventional tool-steel mold, showing high thermal diffusivity and rapid cycle-to-cycle heat extraction into the cooling circuit.">
+                <video src="./images/samfast/01_FULLMOLD-STEEL.mp4" poster="./images/samfast/posters/01_FULLMOLD-STEEL.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/samfast.png" class="glightbox" data-gallery="proj-samfast" data-title="Velocity Fields">
-                <img src="./images/samfast.png" alt="Velocity Fields">
+              <a href="./images/samfast/03_FULLMOLD-PC10CF.mp4" class="glightbox video-thumb" data-gallery="proj-samfast" data-title="Full 3D transient FEM cyclic thermal simulation of a 3D-printed carbon-fiber-reinforced polycarbonate (PC-10CF) mold insert, highlighting localized thermal confinement near the cavity and conformal channel heat removal.">
+                <video src="./images/samfast/03_FULLMOLD-PC10CF.mp4" poster="./images/samfast/posters/03_FULLMOLD-PC10CF.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/samfast.png" class="glightbox" data-gallery="proj-samfast" data-title="Velocity Fields">
-                <img src="./images/samfast.png" alt="Velocity Fields">
+              <a href="./images/samfast/04_STEEL-2D.mp4" class="glightbox video-thumb" data-gallery="proj-samfast" data-title="2D cross-sectional transient FEM thermal analysis of a steel injection mold cavity with circular cooling channels under repeated polymer injection cycles.">
+                <video src="./images/samfast/04_STEEL-2D.mp4" poster="./images/samfast/posters/04_STEEL-2D.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/samfast/01_FULLMOLD-STEEL.mp4" class="glightbox" data-gallery="proj-samfast" data-title="Simulation Video">
-                <video src="./images/samfast/04_STEEL-2D.mp4" autoplay loop muted playsinline></video>
-              </a>
-              <a href="./images/samfast.png" class="glightbox" data-gallery="proj-samfast" data-title="Velocity Fields">
-                <img src="./images/samfast.png" alt="Velocity Fields">
+              <a href="./images/samfast/05_PLASTIC-2D.mp4" class="glightbox video-thumb" data-gallery="proj-samfast" data-title="2D cross-sectional transient FEM thermal analysis of an additively manufactured thermoplastic composite mold insert, demonstrating steeper thermal gradients and extended cooling time compared to steel tooling.">
+                <video src="./images/samfast/05_PLASTIC-2D.mp4" poster="./images/samfast/posters/05_PLASTIC-2D.jpg" preload="metadata" muted loop playsinline></video>
               </a>
             </div>
-            
+
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="https://doi.org/10.1016/j.applthermaleng.2023.121988">View Publication / DOI →</a>
-              <a href="https://compositic.fr/en/r%C3%A9alisations/sam-fast-fabrication-additive-rapide-dempreintes-doutillages-dinjection-plastique/">Link to Project Webpage →</a>
-              <a href="10.1615/IHTC17.210-10">IHTC Conference Communication →</a>
-              <a href="https://mrforum.com/product/9781644903131-297/">ESAFORM Conference Communication →</a>
+              <a href="https://doi.org/10.1016/j.applthermaleng.2023.121988" target="_blank" rel="noopener noreferrer">DOI: Applied Thermal Engineering (2024) →</a>
+              <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2023.124238" target="_blank" rel="noopener noreferrer">DOI: Int. J. Heat Mass Transfer (2023) →</a>
+              <a href="https://doi.org/10.1615/IHTC17.210-10" target="_blank" rel="noopener noreferrer">DOI: IHTC-17 (2023) →</a>
+              <a href="https://doi.org/10.21741/9781644903131-297" target="_blank" rel="noopener noreferrer">DOI: ESAFORM 2024 →</a>
+              <a href="https://compositic.fr/en/r%C3%A9alisations/sam-fast-fabrication-additive-rapide-dempreintes-doutillages-dinjection-plastique/" target="_blank" rel="noopener noreferrer">SAMFAST Project Webpage →</a>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 4. NRG-STORAGE (2020 - 2021) -->
       <div class="timeline-item" id="proj-nrg">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/nrgstorage.png" alt="NRG STORAGE" class="timeline-img">
+            <img src="./images/nrgstorage.png" alt="3D porous cementitious nanocomposite RVE in NRG-STORAGE" class="timeline-img" />
           </div>
           <div class="timeline-content">
             <span class="timeline-year">2020 — 2021 <span class="fi fi-ar proj-flag" title="Argentina"></span><span class="fi fi-de proj-flag" title="Germany"></span></span>
-            <h3 class="port-item-title">NRG-STORAGE: Porous Nanocomposites for Thermal Energy Storage</h3>
-            <div class="port-item-tags"><span class="port-tag">CONICET</span><span class="port-tag">Energy Plus</span><span class="port-tag">Debugging</span><span class="port-tag">Phase Change</span><span class="port-tag">RVE</span></div>
-            <p class="port-item-desc">High-fidelity thermal simulations, topology optimization, and building energy modeling of phase change and porous materials.</p>
-            
+            <h3 class="port-item-title">NRG-STORAGE: Porous Cementitious Nanocomposites for Thermal Energy Storage</h3>
+            <div class="port-item-tags"><span class="port-tag">Porous Nanocomposites</span><span class="port-tag">Phase Change (PCM)</span><span class="port-tag">Homogenization</span><span class="port-tag">RVE</span><span class="port-tag">EnergyPlus</span></div>
+            <p class="port-item-desc">Computational homogenization of high-fidelity porous RVEs, topology optimization, and building-scale phase-change thermal energy storage modeling.</p>
+
             <div class="partner-inline-logos">
-              <img src="/api/placeholder/80/24" alt="CONICET" class="partner-logo-compact" title="CONICET">
-              <img src="/api/placeholder/80/24" alt="EU Horizon 2020" class="partner-logo-compact" title="European Union Horizon 2020">
+              <img src="./images/logos/conicet.png" alt="CONICET" class="partner-logo-compact" title="CONICET" />
+              <img src="./images/logos/cimec.png" alt="CIMEC" class="partner-logo-compact" title="CIMEC" />
+              <img src="./images/logos/unl.png" alt="UNL" class="partner-logo-compact" title="Universidad Nacional del Litoral" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -337,50 +469,43 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>As a Postdoctoral Researcher at CONICET, I contributed to the European Union H2020 NRG-STORAGE project. My work focused heavily on phase change materials (PCMs), determining effective thermal conductivity, and characterizing porous materials. I conducted high-fidelity thermal simulations using the Finite Element Method, performed advanced topology optimization, and utilized EnergyPlus for comprehensive building energy modeling.</p>
-            
+            <h4>Abstract &amp; Details</h4>
+            <p>As a Postdoctoral Researcher at CIMEC (CONICET–UNL), in collaboration with Technische Universität Darmstadt within the European Union Horizon 2020 NRG-STORAGE consortium, I investigated cementitious foams and phase-change nanocomposites for building-envelope thermal energy storage. The work encompassed automated generation and FEM computational homogenization of 3D polydisperse porous Representative Volume Elements (RVEs) to predict effective thermal conductivity, transient latent-heat PCM modeling, and whole-building energy performance simulations in EnergyPlus.</p>
+
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="./images/nrgstorage.png" class="glightbox" data-gallery="proj-nrg" data-title="Mesh Topology">
-                <img src="./images/nrgstorage.png" alt="Mesh Topology">
-              </a>
-              <a href="./images/nrgstorage.png" class="glightbox" data-gallery="proj-nrg" data-title="Velocity Fields">
-                <img src="./images/nrgstorage.png" alt="Velocity Fields">
-              </a>
-              <a href="./images/nrgstorage.png" class="glightbox" data-gallery="proj-nrg" data-title="Velocity Fields">
-                <img src="./images/nrgstorage.png" alt="Velocity Fields">
-              </a>
-              <a href="./images/nrgstorage.png" class="glightbox" data-gallery="proj-nrg" data-title="Velocity Fields">
-                <img src="./images/nrgstorage.png" alt="Velocity Fields">
+              <a href="./images/nrgstorage.png" class="glightbox" data-gallery="proj-nrg" data-title="High-fidelity 3D Representative Volume Element (RVE) of porous foamed cementitious composite with polydisperse spherical pore distribution for computational homogenization of effective thermal conductivity.">
+                <img src="./images/nrgstorage.png" alt="High-fidelity 3D Representative Volume Element of porous foamed concrete" loading="lazy" />
               </a>
             </div>
 
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="https://nrg-storage.eu/" target="_blank">Project Website →</a>
-              <a href="https://doi.org/10.1617/s11527-024-02395-x">View Publication / DOI →</a>
-              <a href="https://doi.org/10.70567/rmc.v1i22.232">MECOM Conference Communication →</a>
+              <a href="https://nrg-storage.eu/" target="_blank" rel="noopener noreferrer">EU H2020 Project Webpage →</a>
+              <a href="https://doi.org/10.1617/s11527-023-02253-2" target="_blank" rel="noopener noreferrer">DOI: Materials and Structures (2023) →</a>
+              <a href="https://doi.org/10.1617/s11527-024-02395-x" target="_blank" rel="noopener noreferrer">DOI: Materials and Structures (2024) →</a>
+              <a href="https://doi.org/10.70567/rmc.v1i22.232" target="_blank" rel="noopener noreferrer">DOI: MECOM 2024 →</a>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 5. CHIMERA OVERLAPPING-MESH ALGORITHM (2015 - 2020) -->
       <div class="timeline-item" id="proj-chimera">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/chimera.png" alt="Chimera Algorithm" class="timeline-img">
+            <img src="./images/chimera.png" alt="Dirichlet-Dirichlet Chimera overlapping-mesh domain decomposition schematic" class="timeline-img" />
           </div>
           <div class="timeline-content">
             <span class="timeline-year">2015 — 2020 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
             <h3 class="port-item-title">Chimera-FEM Overlapping Meshes Coupling Algorithm</h3>
-            <div class="port-item-tags"><span class="port-tag">PhD Thesis</span><span class="port-tag">Optimization</span><span class="port-tag">HPC</span><span class="port-tag">C++/Python</span><span class="port-tag">MPI</span></div>
-            <p class="port-item-desc">Development of an overlapping-mesh technique for simulating complex moving geometries running on Linux-based HPC clusters.</p>
-            
+            <div class="port-item-tags"><span class="port-tag">PhD Thesis</span><span class="port-tag">Overset FEM</span><span class="port-tag">Optimization</span><span class="port-tag">HPC</span><span class="port-tag">C++/Python</span><span class="port-tag">MPI</span></div>
+            <p class="port-item-desc">Development of a matrix-free overlapping-mesh FEM technique for simulating moving boundaries, concentrated heat sources, and parallel shape optimization on Linux HPC clusters.</p>
+
             <div class="partner-inline-logos">
-              <img src="./images/cimec.png" alt="CIMEC" class="partner-logo-compact" title="CIMEC">
-              <img src="./images/conicet.png" alt="CONICET" class="partner-logo-compact" title="CONICET">
-              <img src="./images/unl.png" alt="UTN" class="partner-logo-compact" title="UTN">
+              <img src="./images/logos/cimec.png" alt="CIMEC" class="partner-logo-compact" title="CIMEC" />
+              <img src="./images/logos/conicet.png" alt="CONICET" class="partner-logo-compact" title="CONICET" />
+              <img src="./images/logos/unl.png" alt="UNL" class="partner-logo-compact" title="Universidad Nacional del Litoral" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -388,63 +513,69 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>This doctoral research focused on particle methods, immersed-boundary techniques, and a Chimera overlapping-mesh algorithm for complex fluid-structure interaction (FSI) problems. The methodology allows for large relative displacements between solid bodies without the need for computationally expensive mesh-updating or remeshing procedures. The algorithms were parallelized and run on High-Performance Computing (HPC) environments utilizing Code Saturne and PETSc-FEM.</p>
+            <h4>Abstract &amp; Details</h4>
+            <p>My doctoral thesis at CIMEC focused on formulating and parallelizing a matrix-free Chimera (overset) finite element coupling algorithm based on iterative Dirichlet–Dirichlet inter-grid transfer and pasting penalization operators. By decoupling moving foreground component meshes from fixed background grids, the framework handles arbitrary relative motion, moving concentrated heat sources, and hundreds of candidate geometry evaluations without mesh distortion or remeshing overhead. Implemented in C++/Python with MPI on distributed-memory HPC clusters (`PETSc-FEM` and `Code_Saturne`), the method was validated across conjugate turbine-blade cooling optimization, transient conformal cooling, arc welding, and unsteady advection–diffusion benchmarks.</p>
 
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="./images/chimera.png" class="glightbox" data-gallery="proj-chimera" data-title="Mesh Topology">
-                <img src="./images/chimera.png" alt="Mesh Topology">
+              <a href="./images/chimera.png" class="glightbox" data-gallery="proj-chimera" data-title="Schematic of the matrix-free Dirichlet–Dirichlet Chimera domain decomposition scheme showing background mesh (Ω₁), overlapping foreground mesh (Ω₂), hole region (Ω₀), and inter-grid coupling boundaries (∂Ω₁, ∂Ω₂).">
+                <img src="./images/chimera.png" alt="Dirichlet-Dirichlet Chimera domain decomposition schematic" loading="lazy" />
               </a>
-              <a href="./images/chimera/C3X_PSO.mp4" class="glightbox" data-gallery="proj-chimera" data-title="Simulation Video">
-                <video src="./images/chimera/C3X_PSO.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/chimera/c3x_cfd.png" class="glightbox" data-gallery="proj-chimera" data-title="Conjugate aero-thermal CFD/FEM analysis of the internally cooled NASA C3X gas turbine vane: external transonic flow velocity magnitude (left) and blade solid temperature distribution (right).">
+                <img src="./images/chimera/c3x_cfd.png" alt="Conjugate heat transfer CFD velocity and temperature fields on NASA C3X turbine vane" loading="lazy" />
               </a>
-              <a href="./images/chimera/011_3Dopt_PSO_SPHERES.mp4" class="glightbox" data-gallery="proj-chimera" data-title="Simulation Video">
-                <video src="./images/chimera/011_3Dopt_PSO_SPHERES.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/chimera/01_C3X_PSO.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="Parallel Particle Swarm Optimization (PSO) of 10 internal cooling passage positions inside the NASA C3X turbine vane using overset Chimera–FEM evaluations without remeshing (FEAD, 2020).">
+                <video src="./images/chimera/01_C3X_PSO.mp4" poster="./images/chimera/posters/01_C3X_PSO.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/chimera/weldcase2.mp4" class="glightbox" data-gallery="proj-chimera" data-title="Simulation Video">
-                <video src="./images/chimera/weldcase2.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/chimera/02_Transient_conformal_cooling.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="3D transient heat conduction simulation of conformal cooling channels embedded via overlapping Chimera meshes in a cyclic molding block.">
+                <video src="./images/chimera/02_Transient_conformal_cooling.mp4" poster="./images/chimera/posters/02_Transient_conformal_cooling.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/chimera/ADVEC-CHIM-SOURCE.mp4" class="glightbox" data-gallery="proj-chimera" data-title="Simulation Video">
-                <video src="./images/chimera/ADVEC-CHIM-SOURCE.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/chimera/03_ADVEC-CHIM-SOURCE.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="Transient advection–diffusion benchmark with moving localized Gaussian sources discretized on overset Chimera patches coupled to a fixed background mesh (FEAD, 2022).">
+                <video src="./images/chimera/03_ADVEC-CHIM-SOURCE.mp4" poster="./images/chimera/posters/03_ADVEC-CHIM-SOURCE.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/chimera/ADVEC-CHIM-BOUND.mp4" class="glightbox" data-gallery="proj-chimera" data-title="Simulation Video">
-                <video src="./images/chimera/ADVEC-CHIM-BOUND.mp4" autoplay loop muted playsinline></video>
-              </a>       
-              <a href="./images/chimera.png" class="glightbox" data-gallery="proj-chimera" data-title="Velocity Fields">
-                <img src="./images/chimera.png" alt="Velocity Fields">
+              <a href="./images/chimera/04_ADVEC-CHIM-BOUND.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="Transient advection–diffusion benchmark with rotating internal Dirichlet boundaries resolved via matrix-free Chimera overlapping grids.">
+                <video src="./images/chimera/04_ADVEC-CHIM-BOUND.mp4" poster="./images/chimera/posters/04_ADVEC-CHIM-BOUND.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/chimera.png" class="glightbox" data-gallery="proj-chimera" data-title="Velocity Fields">
-                <img src="./images/chimera.png" alt="Velocity Fields">
+              <a href="./images/chimera/05_scalar2d20-fine-rand-win2.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="2D scalar transport benchmark across multiple independently moving overset patch meshes ('Chimera windows'), demonstrating seamless C⁰ continuity across dynamic inter-grid interfaces (CAMWA, 2020).">
+                <video src="./images/chimera/05_scalar2d20-fine-rand-win2.mp4" poster="./images/chimera/posters/05_scalar2d20-fine-rand-win2.jpg" preload="metadata" muted loop playsinline></video>
               </a>
-              <a href="./images/chimera.png" class="glightbox" data-gallery="proj-chimera" data-title="Velocity Fields">
-                <img src="./images/chimera.png" alt="Velocity Fields">
+              <a href="./images/chimera/06_WELDING_SIMULATION.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="3D transient arc-welding thermal simulation using a locally refined moving Chimera overset mesh to track steep temperature gradients around a travelling Goldak heat source.">
+                <video src="./images/chimera/06_WELDING_SIMULATION.mp4" poster="./images/chimera/posters/06_WELDING_SIMULATION.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/chimera/07_profiles2.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="Unsteady 2D incompressible flow over articulating multi-element airfoil profiles computed via dynamic Dirichlet–Dirichlet overlapping Chimera meshes (Ω₁, Ω₂).">
+                <video src="./images/chimera/07_profiles2.mp4" poster="./images/chimera/posters/07_profiles2.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/chimera/011_3Dopt_PSO_SPHERES.mp4" class="glightbox video-thumb" data-gallery="proj-chimera" data-title="3D parallel Particle Swarm Optimization (PSO) of internal spherical heat-sink locations within a 3D conductive domain using remeshing-free overset Chimera–FEM solves.">
+                <video src="./images/chimera/011_3Dopt_PSO_SPHERES.mp4" poster="./images/chimera/posters/011_3Dopt_PSO_SPHERES.jpg" preload="metadata" muted loop playsinline></video>
               </a>
             </div>
-            
+
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="#">View Publication / DOI →</a>
-              <a href="#">Simulation Video (YouTube) →</a>
+              <a href="https://doi.org/10.1016/j.finel.2022.103789" target="_blank" rel="noopener noreferrer">DOI: Finite Elem. Anal. Des. (2022) →</a>
+              <a href="https://doi.org/10.1016/j.finel.2020.103423" target="_blank" rel="noopener noreferrer">DOI: Finite Elem. Anal. Des. (2020) →</a>
+              <a href="https://doi.org/10.1016/j.camwa.2020.01.021" target="_blank" rel="noopener noreferrer">DOI: Comput. Math. Appl. (2020) →</a>
+              <a href="https://doi.org/10.1016/j.cma.2023.116574" target="_blank" rel="noopener noreferrer">DOI: Comput. Methods Appl. Mech. Eng. (2024) →</a>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 6. VAWT DEFLECTOR OPTIMISATION (2017 - 2019) -->
       <div class="timeline-item" id="proj-vawt">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/vawt/vawt2.png" alt="VAWT Optimisation" class="timeline-img">
+            <img src="./images/vawt/vawt2.png" alt="Velocity magnitude field around optimized Savonius VAWT with upstream deflectors" class="timeline-img" />
           </div>
           <div class="timeline-content">
             <span class="timeline-year">2017 — 2019 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
             <h3 class="port-item-title">VAWT Deflector Optimisation</h3>
             <div class="port-item-tags"><span class="port-tag">Wind Energy</span><span class="port-tag">Shape Optimisation</span><span class="port-tag">Neural Networks</span><span class="port-tag">CFD</span><span class="port-tag">Code_Saturne</span></div>
-            <p class="port-item-desc">Numerical shape optimisation of deflectors for a Vertical Axis Wind Turbine using adjoint methods and neural networks.</p>
-            
+            <p class="port-item-desc">Metamodel-assisted CFD shape optimisation of upstream deflector plates for a multi-blade Savonius Vertical Axis Wind Turbine using Artificial Neural Networks and Genetic Algorithms.</p>
+
             <div class="partner-inline-logos">
-              <img src="/api/placeholder/80/24" alt="CIMEC" class="partner-logo-compact" title="CIMEC">
-              <img src="/api/placeholder/80/24" alt="UTN" class="partner-logo-compact" title="UTN">
+              <img src="./images/logos/cimec.png" alt="CIMEC" class="partner-logo-compact" title="CIMEC" />
+              <img src="./images/logos/utn.png" alt="UTN" class="partner-logo-compact" title="Universidad Tecnológica Nacional" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -452,41 +583,54 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>To improve the efficiency of a Savonius wind turbine, we designed a set of deflector plates using a metamodel-based optimization approach. The project utilized Computational Fluid Dynamics (CFD) combined with Artificial Neural Networks to rapidly evaluate the aerodynamic performance of thousands of potential deflector shapes, ultimately yielding a configuration that significantly increased the power coefficient.</p>
-            
+            <h4>Abstract &amp; Details</h4>
+            <p>To increase the aerodynamic power coefficient of an eight-bladed Savonius Vertical Axis Wind Turbine (VAWT), we designed an upstream two-plate deflector system via surrogate-based optimization. Latin Hypercube Sampling (LHS) of geometric parameters was evaluated through unsteady RANS sliding-mesh CFD simulations in `Code_Saturne` to train an Artificial Neural Network (ANN) metamodel. Coupled with a Genetic Algorithm (GA) and validated in 2D and 3D CFD, the optimal deflector geometry shielded the returning blades from negative drag and focused accelerated flow onto the advancing blades, boosting net power output by approximately 30%.</p>
+
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="./images/vawt/avawt1.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Savonius rotor"><img src="./images/vawt/avawt1.jpg" alt="Gallery Image 1"></a>
-              <a href="./images/vawt/avawt2.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Savonius rotor"><img src="./images/vawt/avawt2.jpg" alt="Gallery Image 2"></a>
-              <a href="./images/vawt/avawt3.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Savonius rotor"><img src="./images/vawt/avawt3.jpg" alt="Gallery Image 3"></a>
-              <a href="./images/vawt/avawt4.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Savonius rotor"><img src="./images/vawt/avawt4.jpg" alt="Gallery Image 4"></a>
-              <a href="./images/vawt/VAWT_HC300.mp4" class="glightbox" data-gallery="proj-vawt" data-title="Simulation Video">
-                <video src="./images/VAWT_HC300.mp4" autoplay loop muted playsinline></video>
+              <a href="./images/vawt/avawt1.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Eight-bladed Savonius VAWT rotor configuration: (a) 2D cross-sectional geometric parameters and 3D CAD model; (b–c) wind-tunnel experimental rotor assembly.">
+                <img src="./images/vawt/avawt1.jpg" alt="Eight-bladed Savonius VAWT CAD schematic and wind-tunnel prototype" loading="lazy" />
+              </a>
+              <a href="./images/vawt/avawt2.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Surrogate-based aerodynamic optimization workflow coupling Latin Hypercube Sampling (LHS), URANS CFD (Code_Saturne), Artificial Neural Network (ANN) metamodeling, and Genetic Algorithm (GA) search.">
+                <img src="./images/vawt/avawt2.jpg" alt="Flowchart of LHS-CFD-ANN-GA metamodel optimization methodology" loading="lazy" />
+              </a>
+              <a href="./images/vawt/avawt3.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Geometric parametrization of the upstream deflector plate pair (position offsets, orientation angles, and lengths) relative to the Savonius rotor and prevailing wind direction.">
+                <img src="./images/vawt/avawt3.jpg" alt="Geometric parametrization of Savonius VAWT upstream deflector plates" loading="lazy" />
+              </a>
+              <a href="./images/vawt/avawt4.jpg" class="glightbox" data-gallery="proj-vawt" data-title="Multi-block structured/unstructured CFD mesh featuring refined boundary layers on the deflector plates and a sliding-mesh rotating inner subdomain enclosing the eight rotor blades.">
+                <img src="./images/vawt/avawt4.jpg" alt="Multi-zone sliding-mesh CFD discretization of Savonius rotor and deflectors" loading="lazy" />
+              </a>
+              <a href="./images/vawt/vawt_opti.png" class="glightbox" data-gallery="proj-vawt" data-title="Instantaneous velocity magnitude contours and rotor torque comparison between the bare Savonius VAWT (top/red curve) and the optimal deflector-augmented configuration (bottom/blue curve), with 3D CAD inset.">
+                <img src="./images/vawt/vawt_opti.png" alt="Comparison of velocity magnitude contours and torque curves with and without optimized VAWT deflectors" loading="lazy" />
+              </a>
+              <a href="./images/vawt/VAWT_HC300.mp4" class="glightbox video-thumb" data-gallery="proj-vawt" data-title="Unsteady RANS CFD simulation (Code_Saturne) comparing wake dynamics and instantaneous aerodynamic torque [Nm] of the bare Savonius turbine (top) versus the ANN/GA-optimized deflector design (bottom).">
+                <video src="./images/vawt/VAWT_HC300.mp4" poster="./images/vawt/posters/VAWT_HC300.jpg" preload="metadata" muted loop playsinline></video>
               </a>
             </div>
 
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="https://doi.org/10.1016/j.energy.2019.07.144" target="_blank">DOI: Energy Journal →</a>
+              <a href="https://doi.org/10.1016/j.energy.2019.07.144" target="_blank" rel="noopener noreferrer">DOI: Energy (2019) →</a>
+              <a href="https://cimec.org.ar/ojs/index.php/mc/article/view/5387" target="_blank" rel="noopener noreferrer">ENIEF 2017 Conference Article →</a>
             </div>
           </div>
         </div>
       </div>
 
-            <div class="timeline-item" id="proj-wind">
+      <!-- 7. ENGINEERING MECHANICS & SIMULATION INSTRUCTION (2015 - 2022) -->
+      <div class="timeline-item" id="proj-teaching">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/windturbine/wt5_small.png" alt="Wind Turbine" class="timeline-img">
+            <img src="./images/solidworks.png" alt="SolidWorks Motion multibody suspension simulation taught at UTN" class="timeline-img" />
           </div>
           <div class="timeline-content">
-            <span class="timeline-year">2014 - 2015 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
-            <h3 class="port-item-title">Wind Turbine CFD</h3>
-            <div class="port-item-tags"><span class="port-tag">HAWT</span><span class="port-tag">Degree Thesis</span><span class="port-tag">CFD</span><span class="port-tag">IFEM</span><span class="port-tag">ANSYS</span><span class="port-tag">Qblade</span></div>
-            <p class="port-item-desc">Aerodynamic optimisation of an urban medium-scale Horizontal Axis Wind Turbine — culminating in my engineering degree thesis.</p>
-            
+            <span class="timeline-year">2015 — 2022 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
+            <h3 class="port-item-title">Engineering Mechanics &amp; Simulation Instruction</h3>
+            <div class="port-item-tags"><span class="port-tag">Assistant Professor</span><span class="port-tag">UTN</span><span class="port-tag">Fluid Mechanics</span><span class="port-tag">SolidWorks Motion</span></div>
+            <p class="port-item-desc">Led undergraduate problem-solving recitations in Fluid Mechanics and delivered specialized SolidWorks Motion multibody simulation courses for engineers and industry practitioners.</p>
+
             <div class="partner-inline-logos">
-              <img src="/api/placeholder/80/24" alt="UTN" class="partner-logo-compact" title="UTN">
+              <img src="./images/logos/utn.png" alt="UTN" class="partner-logo-compact" title="Universidad Tecnológica Nacional" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -494,39 +638,34 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>My final degree thesis involved the rigorous aerodynamic optimization of a low-power, horizontal-axis wind turbine designed for urban environments. Utilizing CFD tools, the blade profiles and twist distributions were analyzed and optimized to operate efficiently within the turbulent, low-speed wind conditions typical of city landscapes.</p>
-            
+            <h4>Abstract &amp; Details</h4>
+            <p>As an Assistant Professor at the Universidad Tecnológica Nacional — Facultad Regional Santa Fe (UTN-FRSF), I conducted practical problem-solving sessions in undergraduate Fluid Mechanics covering dimensional analysis, internal pipe networks, boundary-layer theory, and turbomachinery fundamentals. In parallel, I designed and taught professional continuing-education courses on multibody kinematics, dynamic load extraction, and coupled motion–FEM structural verification using SolidWorks Motion and Simulation.</p>
+
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="/api/placeholder/800/600" class="glightbox" data-gallery="proj-wind" data-title="Caption 1"><img src="/api/placeholder/200/150" alt="Gallery Image"></a>
-              <a href="/api/placeholder/800/600" class="glightbox" data-gallery="proj-wind" data-title="Caption 2"><img src="/api/placeholder/200/150" alt="Gallery Image"></a>
-              <a href="/api/placeholder/800/600" class="glightbox" data-gallery="proj-wind" data-title="Caption 3"><img src="/api/placeholder/200/150" alt="Gallery Image"></a>
-            </div>
-
-            <h4>Resources</h4>
-            <div class="resource-links">
-              <a href="https://es.scribd.com/document/330744880/Aerodinamica-de-Turbinas-Eolicas" target="_blank">Read Thesis Document →</a>
+              <a href="./images/solidworks.png" class="glightbox" data-gallery="proj-teaching" data-title="Multibody kinematic and dynamic assembly model of an automotive double-wishbone suspension mechanism developed in SolidWorks Motion for engineering simulation training at UTN.">
+                <img src="./images/solidworks.png" alt="SolidWorks Motion multibody kinematic simulation of automotive suspension assembly" loading="lazy" />
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-
+      <!-- 8. PNEUMATIC PULSE-WIND HARVESTER (2014 - 2015) -->
       <div class="timeline-item" id="proj-olive">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/harvester/h4.png" alt="Olive Harvester" class="timeline-img">
+            <img src="./images/harvester/h4.png" alt="3D CAD model of self-propelled straddle pneumatic pulse-wind harvester" class="timeline-img" />
           </div>
           <div class="timeline-content">
             <span class="timeline-year">2014 — 2015 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
             <h3 class="port-item-title">Pneumatic Pulse-Wind Harvester</h3>
-            <div class="port-item-tags"><span class="port-tag">Internship</span><span class="port-tag">Mechanical Design</span><span class="port-tag">Prototyping</span><span class="port-tag">SolidWorks Motion</span><span class="port-tag">FEM</span></div>
-            <p class="port-item-desc">Full design, FEM structural analysis, and construction of an air-pulse harvester prototype that detaches olives without damaging the trees.</p>
-            
+            <div class="port-item-tags"><span class="port-tag">R&amp;D Internship</span><span class="port-tag">Mechanical Design</span><span class="port-tag">Prototyping</span><span class="port-tag">SolidWorks Motion</span><span class="port-tag">FEM</span></div>
+            <p class="port-item-desc">Mechanical design, multibody kinematic simulation, FEM structural verification, and prototype construction of a non-contact pulsating air-jet fruit harvester.</p>
+
             <div class="partner-inline-logos">
-              <img src="/api/placeholder/80/24" alt="CIMEC" class="partner-logo-compact" title="CIMEC">
-              <img src="/api/placeholder/80/24" alt="CONICET" class="partner-logo-compact" title="CONICET">
+              <img src="./images/logos/cimec.png" alt="CIMEC" class="partner-logo-compact" title="CIMEC" />
+              <img src="./images/logos/conicet.png" alt="CONICET" class="partner-logo-compact" title="CONICET" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -534,37 +673,83 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>During my Research Engineering Internship at CIMEC - CONICET, I adapted a previously developed olive harvester to a new application for blueberry harvesting. The work combined mechanical design, numerical analysis, and prototype construction. I created detailed 3D CAD models of the machine structure, performed kinematic analyses in SolidWorks Motion, and conducted FEM simulations to evaluate stress and deformation in critical components like the scissor lift mechanism.</p>
-            
+            <h4>Abstract &amp; Details</h4>
+            <p>Developed at CIMEC (CONICET–UNL) in collaboration with industrial partners Angers SRL and MEGBA SRL, this system detaches olives and blueberries without physical canopy contact by sweeping controlled-frequency pulsating air jets (up to 200 km/h) across the natural resonance modes of the fruit–stem joint. During my engineering research internship, I adapted the olive-harvester platform to narrower blueberry plantations by designing a variable-track self-propelled straddle AISI 1020 steel portal chassis equipped with a hydraulic top scissor linkage, rocker-arm terrain suspension (`balancín`), and self-aligning caster forks (`horquillas`), verified via coupled SolidWorks Motion multibody dynamics and transient FEM stress analyses.</p>
+
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="/api/placeholder/800/600" class="glightbox" data-gallery="proj-olive" data-title="CAD Model"><img src="/api/placeholder/200/150" alt="Gallery Image 1"></a>
-              <a href="/api/placeholder/800/600" class="glightbox" data-gallery="proj-olive" data-title="Manufactured Prototype"><img src="/api/placeholder/200/150" alt="Gallery Image 2"></a>
-              <a href="/api/placeholder/800/600" class="glightbox" data-gallery="proj-olive" data-title="Field Testing"><img src="/api/placeholder/200/150" alt="Gallery Image 3"></a>
+              <a href="./images/harvester/h2.png" class="glightbox" data-gallery="proj-olive" data-title="3D CAD assembly of the aerodynamic air-pulse generator unit comprising an axial fan stage and downstream slotted rotary chopper producing controlled-frequency air jets up to 200 km/h.">
+                <img src="./images/harvester/h2.png" alt="3D CAD assembly of rotary air-pulse generator turbine and chopper rotor" loading="lazy" />
+              </a>
+              <a href="./images/harvester/COSECHADORA-ARANDANOS-ISO.jpg" class="glightbox" data-gallery="proj-olive" data-title="Isometric 3D CAD structural assembly of the AISI 1020 tubular steel straddle chassis, upper hydraulic scissor mechanism (160×200×6.35 mm sections), and dual-level pulse generators.">
+                <img src="./images/harvester/COSECHADORA-ARANDANOS-ISO.jpg" alt="Isometric 3D CAD model of AISI 1020 steel straddle harvester structure" loading="lazy" />
+              </a>
+              <a href="./images/harvester/h3.png" class="glightbox" data-gallery="proj-olive" data-title="Front-elevation CAD comparison of the variable-track hydraulic scissor portal between maximum open harvesting span (80°, 3584 mm inner clearance) and narrow transport configuration (16°).">
+                <img src="./images/harvester/h3.png" alt="Front CAD comparison of variable-track scissor portal in open and closed positions" loading="lazy" />
+              </a>
+              <a href="./images/harvester/Cosechadora-abierta.jpg" class="glightbox" data-gallery="proj-olive" data-title="Front CAD elevation in wide-track harvesting configuration (80° scissor angle, 5788 mm overall width, 3584 mm inner portal span).">
+                <img src="./images/harvester/Cosechadora-abierta.jpg" alt="Front CAD elevation of harvester in open wide-track configuration" loading="lazy" />
+              </a>
+              <a href="./images/harvester/Cosechadora-cerrada.jpg" class="glightbox" data-gallery="proj-olive" data-title="Front CAD elevation in retracted headland/transport configuration (16° scissor angle, 3176 mm overall width, 996 mm inner clearance).">
+                <img src="./images/harvester/Cosechadora-cerrada.jpg" alt="Front CAD elevation of harvester in closed narrow-track configuration" loading="lazy" />
+              </a>
+              <a href="./images/harvester/h4.png" class="glightbox" data-gallery="proj-olive" data-title="3D CAD operational model of the self-propelled straddle harvester straddling a plantation row with four staggered conical pulse-jet units.">
+                <img src="./images/harvester/h4.png" alt="3D CAD model of self-propelled straddle harvester operating over plantation rows" loading="lazy" />
+              </a>
+              <a href="./images/harvester/cosechadora_campo.jpg" class="glightbox" data-gallery="proj-olive" data-title="Isometric CAD layout of row-spacing clearances, operator cab placement, and lateral pulse-generator attack angles along raised berry beds.">
+                <img src="./images/harvester/cosechadora_campo.jpg" alt="Isometric field-layout CAD model of straddle harvester over berry rows" loading="lazy" />
+              </a>
+              <a href="./images/harvester/BALANCIN.jpg" class="glightbox" data-gallery="proj-olive" data-title="3D CAD detail of the AISI 1020 welded box-section rocker-beam suspension (balancín, 250×120×6.35 mm) accommodating uneven orchard terrain.">
+                <img src="./images/harvester/BALANCIN.jpg" alt="3D CAD detail of AISI 1020 steel rocker-beam suspension" loading="lazy" />
+              </a>
+              <a href="./images/harvester/HORQUILLA.jpg" class="glightbox" data-gallery="proj-olive" data-title="3D CAD detail of the 8 mm AISI 1020 welded steel caster wheel fork (horquilla) with vertical kingpin trail offset for self-aligning maneuvers.">
+                <img src="./images/harvester/HORQUILLA.jpg" alt="3D CAD detail of welded steel caster wheel fork" loading="lazy" />
+              </a>
+              <a href="./images/harvester/FEM-TIJERAS_stress.mp4" class="glightbox video-thumb" data-gallery="proj-olive" data-title="Coupled SolidWorks Motion–FEM transient von Mises stress analysis of the articulated scissor linkage during hydraulic closure, verifying safety factors around pin-joint stress concentrators.">
+                <video src="./images/harvester/FEM-TIJERAS_stress.mp4" poster="./images/harvester/posters/FEM-TIJERAS_stress.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/harvester/FEM-TIJERAS.mp4" class="glightbox video-thumb" data-gallery="proj-olive" data-title="Transient FEM elastic displacement simulation [mm] of the upper scissor arms under time-dependent hydraulic actuation loads to prevent guide-rail binding.">
+                <video src="./images/harvester/FEM-TIJERAS.mp4" poster="./images/harvester/posters/FEM-TIJERAS.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/harvester/CIERRE-APERTURAS-TIJERAS.mp4" class="glightbox video-thumb" data-gallery="proj-olive" data-title="SolidWorks Motion multibody kinematic simulation of full-stroke hydraulic track-width adjustment between narrow and wide straddle spans.">
+                <video src="./images/harvester/CIERRE-APERTURAS-TIJERAS.mp4" poster="./images/harvester/posters/CIERRE-APERTURAS-TIJERAS.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/harvester/Direccion-4-ruedas-B.mp4" class="glightbox video-thumb" data-gallery="proj-olive" data-title="Plan-view SolidWorks Motion kinematic simulation of the zero-radius four-wheel-steering headland maneuver within a 4 m row-end access lane.">
+                <video src="./images/harvester/Direccion-4-ruedas-B.mp4" poster="./images/harvester/posters/Direccion-4-ruedas-B.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/harvester/TEST-LOMADA-1.mp4" class="glightbox video-thumb" data-gallery="proj-olive" data-title="Full-vehicle multibody dynamic stability simulation (SolidWorks Motion) traversing undulating ground obstacles (lomadas) with full engine, cab, and turbine mass properties.">
+                <video src="./images/harvester/TEST-LOMADA-1.mp4" poster="./images/harvester/posters/TEST-LOMADA-1.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/harvester/h5.png" class="glightbox" data-gallery="proj-olive" data-title="Prototype fabrication and workshop assembly: machined axial fan rotor, structural steel portal welding, and dual vertical air-pulse ducts.">
+                <img src="./images/harvester/h5.png" alt="Workshop fabrication photographs of axial fan rotor and steel harvester frame" loading="lazy" />
+              </a>
+              <a href="./images/harvester/h6.png" class="glightbox" data-gallery="proj-olive" data-title="Completed full-scale self-propelled pneumatic pulse-wind harvester prototype showing elevated operator cabin, lateral pulse-jet housings, and wheeled undercarriage.">
+                <img src="./images/harvester/h6.png" alt="Completed full-scale pneumatic pulse-wind harvester prototype in workshop" loading="lazy" />
+              </a>
             </div>
 
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="#">View Document (PDF) →</a>
+              <a href="./pdfs/INFORME-PPS-2015.pdf" target="_blank" rel="noopener noreferrer">Technical Report — INFORME PPS 2015 (PDF) →</a>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="timeline-item" id="proj-solar">
+      <!-- 9. WIND TURBINE CFD (2014 - 2015) -->
+      <div class="timeline-item" id="proj-wind">
         <div class="timeline-summary">
           <div class="timeline-img-wrap">
-            <img src="./images/solarcar/SC2_small.jpg" alt="Solar Car" class="timeline-img">
+            <img src="./images/windturbine/wt5_small.png" alt="Spanwise CFD static pressure contour planes on HAWT rotor blade" class="timeline-img" />
           </div>
           <div class="timeline-content">
-            <span class="timeline-year">2013 - 2014 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
-            <h3 class="port-item-title">Aerodynamic Design of an Electric Solar Car</h3>
-            <div class="port-item-tags"><span class="port-tag">CFD</span><span class="port-tag">Aerodynamics</span><span class="port-tag">ANSYS</span></div>
-            <p class="port-item-desc">CFD-driven aerodynamic design of a solar vehicle body to compete in the Atacama Solar Challenge in Chile.</p>
-            
+            <span class="timeline-year">2014 — 2015 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
+            <h3 class="port-item-title">Wind Turbine CFD &amp; Inverse Aeroelastic Blade Design</h3>
+            <div class="port-item-tags"><span class="port-tag">HAWT</span><span class="port-tag">Degree Thesis</span><span class="port-tag">CFD</span><span class="port-tag">IFEM</span><span class="port-tag">ANSYS CFX</span><span class="port-tag">QBlade</span></div>
+            <p class="port-item-desc">3D RANS-SST aerodynamic optimization, winglet parametric analysis, and Inverse Finite Element Method (IFEM) aeroelastic composite blade design for a medium-scale Horizontal Axis Wind Turbine.</p>
+
             <div class="partner-inline-logos">
-              <img src="/api/placeholder/80/24" alt="UTN Santa Fe" class="partner-logo-compact" title="UTN Santa Fe">
+              <img src="./images/logos/utn.png" alt="UTN" class="partner-logo-compact" title="Universidad Tecnológica Nacional" />
             </div>
 
             <button class="expand-btn">Read more ↓</button>
@@ -572,22 +757,126 @@
         </div>
         <div class="timeline-extended">
           <div class="extended-inner">
-            <h4>Abstract & Details</h4>
-            <p>During my third year of engineering, I joined the Flowmeter Laboratory at UTN Santa Fe to work on a solar-powered vehicle for the Atacama Solar Challenge. Using ANSYS CFX, we developed and iteratively optimized the car's external shape to strictly minimize aerodynamic drag while maintaining stability under racing conditions in the desert.</p>
-            
+            <h4>Abstract &amp; Details</h4>
+            <p>Completed at the Flowmeter Laboratory (UTN-FRSF) and CIMEC as my Mechanical Engineering degree thesis, this project combined 3D RANS-SST CFD in ANSYS CFX/ICEM with aeroelastic inverse structural modeling. After validating 5.8M-element periodic General Grid Interface (GGI) CFD models against wind-tunnel measurements of the 12 m NREL Combined Experiment Rotor (&lt;2% error) and the AeroStar Fleet 6 turbine, we performed parametric CFD evaluations of Sharklet, Ogee, and Tip-Vane winglets (achieving up to 8% power gain at 5° pitch) and designed a custom low-wind blade ("StorFleet") from modified Selig–Giguère SG604x airfoils. Finally, a MITC4 composite-shell Inverse Finite Element Method (IFEM) determined the undeformed manufacturing layup geometry that deforms under rated aerodynamic and centrifugal loads into the exact optimal aerodynamic shape, complemented by 65 km/h gust clearance verification and active pitch/yaw CAD mechanisms.</p>
+
             <h4>Media Gallery</h4>
             <div class="mini-gallery">
-              <a href="./images/solarcar/SC1.jpg" class="glightbox" data-gallery="proj-solar" data-title="Solar Car CFD 1"><img src="./images/solarcar/SC1.jpg" alt="Gallery Image 1"></a>
-              <a href="./images/solarcar/SC2.jpg" class="glightbox" data-gallery="proj-solar" data-title="Solar Car CFD 2"><img src="./images/solarcar/SC2.jpg" alt="Gallery Image 2"></a>
-              <a href="./images/solarcar/SC3.jpg" class="glightbox" data-gallery="proj-solar" data-title="Solar Car CFD 3"><img src="./images/solarcar/SC3.jpg" alt="Gallery Image 3"></a>
-              <a href="./images/solarcar/SC4.jpg" class="glightbox" data-gallery="proj-solar" data-title="Solar Car CFD 4"><img src="./images/solarcar/SC4.jpg" alt="Gallery Image 4"></a>
-              <a href="./images/solarcar/SC5.jpg" class="glightbox" data-gallery="proj-solar" data-title="Solar Car CFD 5"><img src="./images/solarcar/SC5.jpg" alt="Gallery Image 5"></a>
-              <a href="./images/solarcar/SC6.png" class="glightbox" data-gallery="proj-solar" data-title="Solar Car CFD 6"><img src="./images/solarcar/SC6.png" alt="Gallery Image 6"></a>
+              <a href="./images/windturbine/dominio.png" class="glightbox" data-gallery="proj-wind" data-title="120° periodic cylindrical CFD computational domain (4R radius, 12R length) coupling the stationary outer wind-tunnel region and inner rotating rotor subdomain.">
+                <img src="./images/windturbine/dominio.png" alt="120-degree periodic cylindrical CFD computational domain for HAWT simulation" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/dominiomovil.png" class="glightbox" data-gallery="proj-wind" data-title="Inner rotating CFD subdomain (72 rpm) illustrating the no-slip blade boundary, periodic sector planes, and fluid–fluid General Grid Interface (GGI) Frozen Rotor coupling surface.">
+                <img src="./images/windturbine/dominiomovil.png" alt="Rotating inner CFD subdomain and General Grid Interface boundary conditions" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/malla.jpg" class="glightbox" data-gallery="proj-wind" data-title="Unstructured tetrahedral surface and volume mesh (~5.8M elements, 10 mm blade surface sizing) refined over the three-bladed HAWT hub and root fillets.">
+                <img src="./images/windturbine/malla.jpg" alt="Unstructured tetrahedral CFD surface mesh around wind turbine hub and blade roots" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/mallanrelfront2.png" class="glightbox" data-gallery="proj-wind" data-title="Cross-sectional view of the 6-layer near-wall boundary-layer mesh refinement surrounding the twisted NREL CER blade airfoil.">
+                <img src="./images/windturbine/mallanrelfront2.png" alt="Cross-sectional boundary-layer mesh refinement around NREL blade airfoil" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/WT4.png" class="glightbox" data-gallery="proj-wind" data-title="High-density ANSYS ICEM surface mesh discretization across the twisted three-bladed HAWT rotor and nose cone.">
+                <img src="./images/windturbine/wt4_small.png" alt="High-density ANSYS ICEM surface mesh on three-bladed HAWT rotor" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/nrelrootandtip.png" class="glightbox" data-gallery="proj-wind" data-title="3D CAD reconstruction of the tapered NREL Combined Experiment Rotor blade (S804/S801/S803 airfoils) illustrating nonlinear spanwise twist angle (ϑ) distribution from root to tip.">
+                <img src="./images/windturbine/nrelrootandtip.png" alt="3D CAD geometry of twisted NREL blade showing spanwise airfoil sections and twist angle" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/WT5.png" class="glightbox" data-gallery="proj-wind" data-title="Spanwise 3D RANS-SST static pressure contour planes along the AeroStar Fleet 6 rotor blade illustrating leading-edge stagnation and suction-side pressure drop.">
+                <img src="./images/windturbine/wt5_small.png" alt="Spanwise static pressure contour planes along HAWT rotor blade" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/NREL_pitch5_V10_pressure_planes.jpg" class="glightbox" data-gallery="proj-wind" data-title="Cross-sectional static pressure distribution planes (−100 to +80 Pa) along the NREL CER blade at 5° pitch angle and 10 m/s freestream wind speed.">
+                <img src="./images/windturbine/NREL_pitch5_V10_pressure_planes.jpg" alt="Static pressure contour planes along NREL CER blade at 5-degree pitch and 10 m/s wind speed" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/WT7.png" class="glightbox" data-gallery="proj-wind" data-title="3D velocity streamlines (0–81 m/s) across the rotating HAWT blades and nacelle showing attached flow and downstream helical wake structure.">
+                <img src="./images/windturbine/wt7_small.png" alt="3D CFD velocity streamlines across rotating HAWT rotor and nacelle" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/storfleetcp.png" class="glightbox" data-gallery="proj-wind" data-title="Aerodynamic efficiency curves (η_A vs. tip-speed ratio λ) demonstrating superior peak performance of the custom StorFleet SG604x blade over the baseline NREL rotor at 0° and −3° pitch.">
+                <img src="./images/windturbine/storfleetcp.png" alt="Aerodynamic efficiency versus tip-speed ratio comparing StorFleet and NREL blades" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/WT8.png" class="glightbox" data-gallery="proj-wind" data-title="MITC4 composite-shell Inverse Finite Element Method (IFEM) results: undeformed manufacturing blade geometry vs. target optimal aerodynamic shape (left, 0.317 m tip pre-bend) and direct FEM deflection under an instantaneous 65 km/h gust (right, 0.516 m displacement).">
+                <img src="./images/windturbine/wt8_small.png" alt="Inverse Finite Element Method manufacturing geometry and 65 km/h gust deformation of composite blade" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/Nrel_2_v7_AutomaticPitch_400fr_2s_006.mp4" class="glightbox video-thumb" data-gallery="proj-wind" data-title="Transient CFD simulation of automatic blade-pitch feathering on the NREL rotor at V = 7 m/s, illustrating dynamic velocity wake response during active pitch regulation.">
+                <video src="./images/windturbine/Nrel_2_v7_AutomaticPitch_400fr_2s_006.mp4" poster="./images/windturbine/posters/Nrel_2_v7_AutomaticPitch_400fr_2s_006.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/windturbine/Pitch_System.mp4" class="glightbox video-thumb" data-gallery="proj-wind" data-title="3D SolidWorks kinematic animation of the active electromechanical collective blade-pitch control linkage inside the StorFleet rotor hub and nacelle.">
+                <video src="./images/windturbine/Pitch_System.mp4" poster="./images/windturbine/posters/Pitch_System.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/windturbine/Yaw_System.mp4" class="glightbox video-thumb" data-gallery="proj-wind" data-title="3D SolidWorks kinematic animation of the active nacelle yaw-alignment drive (DC motor, planetary reducer, and slewing bearing).">
+                <video src="./images/windturbine/Yaw_System.mp4" poster="./images/windturbine/posters/Yaw_System.jpg" preload="metadata" muted loop playsinline></video>
+              </a>
+              <a href="./images/windturbine/WT9.png" class="glightbox" data-gallery="proj-wind" data-title="Architectural integration rendering of the medium-scale urban/coastal HAWT sited along the Santa Fe waterfront.">
+                <img src="./images/windturbine/wt9_small.png" alt="Photorealistic rendering of medium-scale HAWT along Santa Fe waterfront" loading="lazy" />
+              </a>
+              <a href="./images/windturbine/poster-1.png" class="glightbox" data-gallery="proj-wind" data-title="Conference research poster summarizing 3D RANS-SST CFD validation, wall shear stress distributions, and power curves for the NREL CER and AeroStar Fleet 6 turbines.">
+                <img src="./images/windturbine/poster-1.png" alt="Scientific conference poster on CFD aerodynamics of low-power wind turbines" loading="lazy" />
+              </a>
             </div>
 
             <h4>Resources</h4>
             <div class="resource-links">
-              <a href="https://cimec.org.ar/ojs/index.php/mc/article/download/4493/4423" target="_blank">Read Article (PDF) →</a>
+              <a href="./pdfs/thesis.pdf" target="_blank" rel="noopener noreferrer">Engineering Degree Thesis (PDF) →</a>
+              <a href="./pdfs/CAIM_FLOW2014.pdf" target="_blank" rel="noopener noreferrer">CAIM 2014 Winglet CFD Paper (PDF) →</a>
+              <a href="./pdfs/POSTER_FINAL_JITS.pdf" target="_blank" rel="noopener noreferrer">Conference Poster (PDF) →</a>
+              <a href="https://doi.org/10.1016/j.compstruct.2016.11.039" target="_blank" rel="noopener noreferrer">DOI: Composite Structures IFEM Article (2017) →</a>
+              <a href="https://es.scribd.com/document/330744880/Aerodinamica-de-Turbinas-Eolicas" target="_blank" rel="noopener noreferrer">Online Thesis Archive →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. SOLAR CAR AERODYNAMICS (2013 - 2014) -->
+      <div class="timeline-item" id="proj-solar">
+        <div class="timeline-summary">
+          <div class="timeline-img-wrap">
+            <img src="./images/solarcar/SC2_small.jpg" alt="Boundary-layer prism and tetrahedral CFD mesh around solar racing car" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">2013 — 2014 <span class="fi fi-ar proj-flag" title="Argentina"></span></span>
+            <h3 class="port-item-title">Solar Car Aerodynamics</h3>
+            <div class="port-item-tags"><span class="port-tag">CFD</span><span class="port-tag">Aerodynamics</span><span class="port-tag">Drag Minimization</span><span class="port-tag">ANSYS CFX</span></div>
+            <p class="port-item-desc">Parametric RANS-SST CFD aerodynamic design and drag minimization of a solar racing vehicle body achieving a 17.7% reduction in drag area (Cd·A = 0.0867 m²).</p>
+
+            <div class="partner-inline-logos">
+              <img src="./images/logos/utn.png" alt="UTN" class="partner-logo-compact" title="Universidad Tecnológica Nacional — Facultad Regional Santa Fe" />
+            </div>
+
+            <button class="expand-btn">Read more ↓</button>
+          </div>
+        </div>
+        <div class="timeline-extended">
+          <div class="extended-inner">
+            <h4>Abstract &amp; Details</h4>
+            <p>At the Flowmeter Laboratory (UTN-FRSF), we performed a parametric 3D CFD aerodynamic optimization of a four-wheeled solar electric vehicle (4.5 m × 1.8 m) designed to cruise at 25 m/s (90 km/h, Re = 7.8 × 10⁶) on under 2 kW of propulsive power. Using 7M-element half-symmetry tetrahedral grids with 5 near-wall prism inflation layers and the k–ω SST turbulence model in ANSYS CFX, we systematically varied solar-deck curvature, longitudinal canopy placement, ground clearance, and wheel-fairing length, spacing, and leading/trailing angles—reducing total aerodynamic drag area Cd·A from 0.1112 m² to 0.0867 m² (17.7% improvement) while satisfying cockpit visibility and stability regulations.</p>
+
+            <h4>Media Gallery</h4>
+            <div class="mini-gallery">
+              <a href="./images/solarcar/SC1.jpg" class="glightbox" data-gallery="proj-solar" data-title="Half-symmetry 3D CFD virtual wind-tunnel domain (~7M tetrahedral elements) showing velocity inlet (25 m/s), atmospheric pressure outlet, no-slip ground/body walls, and wake refinement zone.">
+                <img src="./images/solarcar/SC1_small.jpg" alt="Half-symmetry 3D CFD computational wind-tunnel domain for solar vehicle" loading="lazy" />
+              </a>
+              <a href="./images/solarcar/SC2.jpg" class="glightbox" data-gallery="proj-solar" data-title="Symmetry-plane unstructured tetrahedral volume mesh and 5-layer prism boundary-layer inflation grid resolving viscous shear around the cockpit canopy and underbody.">
+                <img src="./images/solarcar/SC2_small.jpg" alt="Symmetry-plane tetrahedral and prism boundary-layer CFD mesh around solar car" loading="lazy" />
+              </a>
+              <a href="./images/solarcar/malla-fina3.jpg" class="glightbox" data-gallery="proj-solar" data-title="ANSYS ICEM surface mesh detail (10 mm target element size) across the canopy–deck fillet, upper solar array curvature, and front wheel-fairing leading edge.">
+                <img src="./images/solarcar/malla-fina3.jpg" alt="ANSYS ICEM high-resolution surface mesh detail on solar car canopy and fairing" loading="lazy" />
+              </a>
+              <a href="./images/solarcar/SC3.jpg" class="glightbox" data-gallery="proj-solar" data-title="3D RANS-SST velocity streamlines (up to 36.1 m/s) and body total-pressure distribution (−526 to +417 Pa) at 25 m/s cruising speed.">
+                <img src="./images/solarcar/SC3_small.jpg" alt="3D velocity streamlines and surface pressure contours on optimized solar vehicle" loading="lazy" />
+              </a>
+              <a href="./images/solarcar/SC4.jpg" class="glightbox" data-gallery="proj-solar" data-title="Symmetry-plane velocity streamlines illustrating smooth flow acceleration over the bubble canopy and attached trailing-edge pressure recovery without vortex shedding.">
+                <img src="./images/solarcar/SC4_small.jpg" alt="Symmetry-plane velocity streamlines around solar car canopy and wake" loading="lazy" />
+              </a>
+              <a href="./images/solarcar/SC5.jpg" class="glightbox" data-gallery="proj-solar" data-title="Surface static pressure contours and underbody/deck streamlines for the final optimized vehicle configuration achieving Cd·A = 0.0867 m² (17.7% drag reduction over baseline).">
+                <img src="./images/solarcar/SC5_small.jpg" alt="Surface static pressure contours and streamlines on final low-drag solar car body" loading="lazy" />
+              </a>
+              <a href="./images/solarcar/SC6.png" class="glightbox" data-gallery="proj-solar" data-title="Isometric view of surface mesh discretization overlaid with 3D velocity streamlines across the optimized solar array deck and wheel fairings.">
+                <img src="./images/solarcar/SC6_small.png" alt="Isometric surface mesh and 3D flow streamlines over solar racing vehicle" loading="lazy" />
+              </a>
+            </div>
+
+            <h4>Resources</h4>
+            <div class="resource-links">
+              <a href="https://cimec.org.ar/ojs/index.php/mc/article/download/4493/4423" target="_blank" rel="noopener noreferrer">ENIEF 2013 Conference Article (PDF) →</a>
+              <a href="./pdfs/Presentacion-ENIEF2013.pdf" target="_blank" rel="noopener noreferrer">ENIEF 2013 Presentation Slides (PDF) →</a>
             </div>
           </div>
         </div>
@@ -599,12 +888,12 @@
   <footer>
     <span class="footer-name">Bruno Alberto Storti</span>
     <span class="footer-copy">© 2026 — All rights reserved</span>
-    <a href="#" class="footer-top">↑ Top</a>
+    <span class="footer-visits" aria-live="polite"></span>
+    <a href="#top" class="footer-top">↑ Top</a>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
-  
+
   <script>
     // Fade-in on scroll
     const obs = new IntersectionObserver(entries => {
@@ -622,50 +911,83 @@
       button.addEventListener('click', function() {
         const item = this.closest('.timeline-item');
         item.classList.toggle('expanded');
-        
-        // Change button text based on state
+
         if (item.classList.contains('expanded')) {
           this.innerHTML = 'Close ↑';
         } else {
           this.innerHTML = 'Read more ↓';
+          item.querySelectorAll('video').forEach(v => v.pause());
         }
       });
+    });
+
+    // Subtle hover video preview without stalling initial page load
+    document.querySelectorAll('.mini-gallery a.video-thumb').forEach(link => {
+      const vid = link.querySelector('video');
+      if (!vid) return;
+      link.addEventListener('mouseenter', () => { vid.play().catch(() => {}); });
+      link.addEventListener('mouseleave', () => { vid.pause(); });
     });
 
     // Auto-expand and scroll to linked project from homepage
     window.addEventListener('load', () => {
       const hash = window.location.hash;
-      
+
       if (hash) {
         const targetProject = document.querySelector(hash);
-        
+
         if (targetProject) {
-          const expandBtn = targetProject.querySelector('.expand-btn'); 
-          
+          const expandBtn = targetProject.querySelector('.expand-btn');
+
           if (expandBtn && !targetProject.classList.contains('expanded')) {
-            expandBtn.click(); 
+            expandBtn.click();
           }
-          
+
           setTimeout(() => {
-            const headerOffset = 80; 
+            const headerOffset = 80;
             const elementPosition = targetProject.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      
+
             window.scrollTo({
-                 top: offsetPosition,
-                 behavior: "smooth"
+              top: offsetPosition,
+              behavior: 'smooth'
             });
-          }, 300); 
+          }, 300);
         }
       }
     });
 
-    // --- Initialize GLightbox ---
+    // Initialize GLightbox (pure vanilla JS)
     const lightbox = GLightbox({
       selector: '.glightbox',
       touchNavigation: true,
       loop: true
     });
   </script>
+  <script>
+    (function () {
+      const el = document.querySelector('.footer-visits');
+      if (!el) return;
+      const flag = getComputedStyle(document.documentElement).getPropertyValue('--show-visit-counter').trim();
+      if (!flag || flag === 'none') return;
+      const gcCode = 'YOUR_GOATCOUNTER_CODE';
+      if (location.protocol === 'file:' || gcCode === 'YOUR_' + 'GOATCOUNTER_CODE') {
+        el.style.display = 'none';
+        return;
+      }
+      fetch('https://' + gcCode + '.goatcounter.com/counter/TOTAL.json')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          if (d && d.count != null) {
+            el.textContent = 'Visits: ' + String(d.count).trim();
+          } else {
+            el.style.display = 'none';
+          }
+        })
+        .catch(function () { el.style.display = 'none'; });
+    })();
+  </script>
+  <script data-goatcounter="https://YOUR_GOATCOUNTER_CODE.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
